@@ -2197,6 +2197,21 @@ msgstr "Personalizado ({label})"
 msgid "juizi-custom-class"
 msgstr "Nome de estilo adicional (para a sua equipa web)"
 
+#. Default: "Custom height"
+#: components/Blocks/_shared/messages
+msgid "juizi-custom-height"
+msgstr "Altura personalizada"
+
+#. Default: "Between {min} and {max}. The width follows, so each picture keeps its shape."
+#: components/Blocks/_shared/messages
+msgid "juizi-custom-height-help"
+msgstr "Entre {min} e {max}. A largura acompanha, por isso cada imagem mantém a sua forma."
+
+#. Default: "Height in pixels"
+#: components/Blocks/_shared/messages
+msgid "juizi-custom-height-px"
+msgstr "Altura em píxeis"
+
 #. Default: "Add colour"
 #: components/Dashboard/messages
 msgid "juizi-dashboard-add-color"
@@ -3146,6 +3161,16 @@ msgstr "Passo atual"
 #: extensions/donationBlock/messages
 msgid "juizi-donation-step-color-help"
 msgstr "O círculo com o número do passo em que o doador está, no topo do formulário."
+
+#. Default: "Extra extra large"
+#: components/Blocks/_shared/messages
+msgid "juizi-extra-extra-large"
+msgstr "Extra extra grande"
+
+#. Default: "Extra large"
+#: components/Blocks/_shared/messages
+msgid "juizi-extra-large"
+msgstr "Extra grande"
 
 #. Default: "Extra spacious"
 #: components/Blocks/_shared/messages

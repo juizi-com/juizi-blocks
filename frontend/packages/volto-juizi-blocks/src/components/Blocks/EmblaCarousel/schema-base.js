@@ -12,6 +12,7 @@ import {
   msToSeconds,
   secondsLabel,
   withSavedChoice,
+  CUSTOM_SIZE,
 } from '../_shared/choices';
 import { translator } from '../_shared/i18n';
 import shared from '../_shared/messages';
@@ -40,7 +41,11 @@ const LOGO_SIZES = [
   [32, shared.small],
   [48, shared.medium],
   [64, shared.large],
+  [80, shared.extraLarge],
+  [96, shared.extraExtraLarge],
 ];
+const LOGO_CUSTOM_MIN = 16;
+const LOGO_CUSTOM_MAX = 240;
 const LOGO_GAPS = [
   [16, messages.tight],
   [32, shared.normal],
@@ -66,6 +71,9 @@ const px = (value) => `${value}px`;
 // ─── Schema ────────────────────────────────────────────────────────────────
 const emblaCarouselSchema = ({ formData, intl } = {}) => {
   const t = translator(intl);
+  // "Custom height" is its own choice, not an odd saved number
+  const savedLogoHeight =
+    formData?.logoHeight === CUSTOM_SIZE ? undefined : formData?.logoHeight;
   const labelled = (choices) =>
     choices.map(([value, label]) => [value, t(label)]);
   const noneChoice = ['transparent', t(shared.none)];
@@ -170,6 +178,9 @@ const emblaCarouselSchema = ({ formData, intl } = {}) => {
               fields: [
                 'marqueeSpeed',
                 'logoHeight',
+                ...(formData?.logoHeight === CUSTOM_SIZE
+                  ? ['logoHeightCustom']
+                  : []),
                 'logoGap',
                 'logoPadding',
                 'logoAlignment',
@@ -606,12 +617,21 @@ const emblaCarouselSchema = ({ formData, intl } = {}) => {
       logoHeight: {
         title: t(messages.logoSize),
         widget: 'select',
-        choices: withSavedChoice(
-          labelled(LOGO_SIZES),
-          formData?.logoHeight,
-          px,
-          t,
-        ),
+        choices: [
+          ...withSavedChoice(labelled(LOGO_SIZES), savedLogoHeight, px, t),
+          [CUSTOM_SIZE, t(shared.customHeight)],
+        ],
+        default: 48,
+      },
+      logoHeightCustom: {
+        title: t(shared.customHeightPx),
+        description: t(shared.customHeightHelp, {
+          min: LOGO_CUSTOM_MIN,
+          max: LOGO_CUSTOM_MAX,
+        }),
+        type: 'integer',
+        minimum: LOGO_CUSTOM_MIN,
+        maximum: LOGO_CUSTOM_MAX,
         default: 48,
       },
       logoGap: {

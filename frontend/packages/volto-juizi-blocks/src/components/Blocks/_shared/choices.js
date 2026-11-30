@@ -69,6 +69,30 @@ export const getVerticalChoices = (t = translator()) => [
  * label of a string value (see withStringChoiceValues in BlockEdit.jsx).
  * Views read them with parseInt, so saved numbers and strings both work.
  */
+/** The "Custom height" choice in a size list. With it, the height comes
+ * from a number field beside the select (logoHeightCustom,
+ * thumbnailHeightCustom); width stays auto, so pictures keep their shape. */
+export const CUSTOM_SIZE = 'custom';
+
+/**
+ * The height in pixels a size select gives: a named size, the custom number
+ * when "Custom height" is picked, or `fallback` when neither is usable
+ * (custom picked but left empty, or nothing saved). Clamped to `min`–`max`
+ * so a typo can't make a picture vanish or fill the screen.
+ */
+export const sizeFromChoice = (
+  choice,
+  custom,
+  fallback,
+  min = 16,
+  max = 600,
+) => {
+  const value =
+    choice === CUSTOM_SIZE ? parseInt(custom, 10) : parseInt(choice, 10);
+  if (!value || value < 0) return fallback;
+  return Math.min(max, Math.max(min, value));
+};
+
 export const withSavedChoice = (
   choices,
   savedValue,

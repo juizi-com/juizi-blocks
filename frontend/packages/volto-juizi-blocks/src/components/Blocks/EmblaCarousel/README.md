@@ -111,6 +111,7 @@ With filter buttons, phones get a native dropdown labelled "Show:" instead of th
 
 - Shows the heading and intro text above the logos.
 - Scrolls only when the logos don't all fit across. `View.jsx` adds up the logos' own widths (the still row wraps, so its own width can't be used), again as each picture loads and when the strip resizes.
+- **Logo size** (`logoHeight`): Small 32, Medium 48 (default), Large 64, Extra large 80, Extra extra large 96 (px), or **Custom height**, which shows **Height in pixels** (`logoHeightCustom`, 16 to 240). Only the height is set; each logo's width follows its own shape.
 - While it fits, **Logo alignment** (`logoAlignment`: left, centre (default) or right) places the still row.
 - Editors see a note when the strip is still because everything fits, and when their own device's reduce-motion setting is pausing it for them.
 - Logos use the slide heading as alt text (set it to the organisation's name) and, with a link, open in a new tab.

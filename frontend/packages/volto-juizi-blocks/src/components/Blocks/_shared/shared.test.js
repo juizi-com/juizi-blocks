@@ -3,6 +3,7 @@ import {
   getOptionalPaddingProperties,
   msToSeconds,
   paddingClasses,
+  sizeFromChoice,
   withSavedChoice,
 } from './choices';
 import { formatDate, formatNumber, toLocale } from './format';
@@ -114,6 +115,30 @@ describe('isExternalHref', () => {
     expect(isExternalHref('#top')).toBe(false);
     expect(isExternalHref('mailto:a@b.org')).toBe(false);
     expect(isExternalHref('')).toBe(false);
+  });
+});
+
+describe('sizeFromChoice', () => {
+  it('reads a named size, saved as a number or a string', () => {
+    expect(sizeFromChoice(64, undefined, 48)).toBe(64);
+    expect(sizeFromChoice('96', undefined, 48)).toBe(96);
+  });
+
+  it('reads the custom height when "Custom height" is picked', () => {
+    expect(sizeFromChoice('custom', 72, 48)).toBe(72);
+    expect(sizeFromChoice('custom', '130', 48, 16, 240)).toBe(130);
+  });
+
+  it('falls back when nothing usable is saved', () => {
+    expect(sizeFromChoice(undefined, undefined, 48)).toBe(48);
+    expect(sizeFromChoice('custom', undefined, 48)).toBe(48);
+    expect(sizeFromChoice('custom', '', 90)).toBe(90);
+    expect(sizeFromChoice('custom', -20, 90)).toBe(90);
+  });
+
+  it('keeps a custom height within its limits', () => {
+    expect(sizeFromChoice('custom', 4, 48, 16, 240)).toBe(16);
+    expect(sizeFromChoice('custom', 5000, 48, 16, 240)).toBe(240);
   });
 });
 
