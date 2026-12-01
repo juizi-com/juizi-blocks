@@ -634,6 +634,8 @@
   "juizi-form-add-text": "Añada el texto de este lado en la barra lateral, en “Texto junto al formulario”.",
   "juizi-form-cancel-button": "Botones Cancelar y Volver",
   "juizi-form-cancel-button-help": "El botón Cancelar, si el formulario lo muestra, y el botón que vuelve a mostrar el formulario después de enviarlo. Déjelo vacío para el botón habitual del sitio.",
+  "juizi-form-half-width": "Media anchura",
+  "juizi-form-half-width-help": "Se coloca junto al siguiente campo de media anchura en la página publicada, p. ej. Nombre y Apellido. Apilados en móviles y en este editor.",
   "juizi-form-help-below": "Debajo del campo",
   "juizi-form-help-color": "Color del texto de ayuda",
   "juizi-form-help-color-help": "Déjelo vacío para un gris suave.",

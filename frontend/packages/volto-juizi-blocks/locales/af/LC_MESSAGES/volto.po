@@ -3192,6 +3192,16 @@ msgstr "Kanselleer- en terugknoppies"
 msgid "juizi-form-cancel-button-help"
 msgstr "Die Kanselleer-knoppie, as die vorm een wys, en die knoppie wat die vorm terugbring nadat dit gestuur is. Laat leeg vir die webwerf se gewone knoppie."
 
+#. Default: "Half width"
+#: extensions/formBlock/messages
+msgid "juizi-form-half-width"
+msgstr "Halwe breedte"
+
+#. Default: "Sits beside the next half-width field on the published page, e.g. First name and Surname. Stacked on phones, and in this editor."
+#: extensions/formBlock/messages
+msgid "juizi-form-half-width-help"
+msgstr "Staan langs die volgende veld met halwe breedte op die gepubliseerde bladsy, bv. Voornaam en Van. Onder mekaar op fone, en in hierdie redigeerder."
+
 #. Default: "Below the field"
 #: extensions/formBlock/messages
 msgid "juizi-form-help-below"

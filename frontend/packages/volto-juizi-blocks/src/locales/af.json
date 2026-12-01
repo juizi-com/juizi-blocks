@@ -634,6 +634,8 @@
   "juizi-form-add-text": "Voeg die teks vir hierdie kant in die sybalk by, onder “Teks langs die vorm”.",
   "juizi-form-cancel-button": "Kanselleer- en terugknoppies",
   "juizi-form-cancel-button-help": "Die Kanselleer-knoppie, as die vorm een wys, en die knoppie wat die vorm terugbring nadat dit gestuur is. Laat leeg vir die webwerf se gewone knoppie.",
+  "juizi-form-half-width": "Halwe breedte",
+  "juizi-form-half-width-help": "Staan langs die volgende veld met halwe breedte op die gepubliseerde bladsy, bv. Voornaam en Van. Onder mekaar op fone, en in hierdie redigeerder.",
   "juizi-form-help-below": "Onder die veld",
   "juizi-form-help-color": "Kleur van die hulpteks",
   "juizi-form-help-color-help": "Laat leeg vir ’n sagte grys.",

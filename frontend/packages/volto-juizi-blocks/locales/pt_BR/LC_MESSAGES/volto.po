@@ -3192,6 +3192,16 @@ msgstr "Botões Cancelar e Voltar"
 msgid "juizi-form-cancel-button-help"
 msgstr "O botão Cancelar, se o formulário mostrar um, e o botão que traz o formulário de volta depois do envio. Deixe vazio para o botão habitual do site."
 
+#. Default: "Half width"
+#: extensions/formBlock/messages
+msgid "juizi-form-half-width"
+msgstr "Meia largura"
+
+#. Default: "Sits beside the next half-width field on the published page, e.g. First name and Surname. Stacked on phones, and in this editor."
+#: extensions/formBlock/messages
+msgid "juizi-form-half-width-help"
+msgstr "Fica ao lado do próximo campo de meia largura na página publicada, por exemplo Nome e Sobrenome. Empilhados em celulares e neste editor."
+
 #. Default: "Below the field"
 #: extensions/formBlock/messages
 msgid "juizi-form-help-below"

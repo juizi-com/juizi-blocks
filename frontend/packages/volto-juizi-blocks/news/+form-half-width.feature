@@ -1,0 +1,1 @@
+Form block: a Half width option on each field, so two fields such as First name and Surname sit side by side on the published page (stacked on phones). Off by default, so existing forms are unchanged. Moved from the juizi2026 site, keeping its saved setting.

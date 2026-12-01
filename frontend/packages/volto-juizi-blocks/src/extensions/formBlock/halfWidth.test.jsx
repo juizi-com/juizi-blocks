@@ -1,0 +1,180 @@
+import React from 'react';
+import { render } from '@testing-library/react';
+import {
+  HALF_WIDTH,
+  fieldName,
+  halfWidthCss,
+  withHalfWidthField,
+  withHalfWidthView,
+} from './halfWidth';
+import installFormBlockExtension from './index';
+
+jest.mock('@plone/volto/registry', () => ({ settings: {} }));
+jest.mock('react-intl', () => ({
+  ...jest.requireActual('react-intl'),
+  useIntl: () =>
+    jest.requireActual('react-intl').createIntl({ locale: 'en', messages: {} }),
+}));
+
+// The shape of volto-form-block's field schema: the type's own options, then
+// Required, then the visibility conditions.
+const FieldSchema = (props) => ({
+  title: props?.label || '',
+  fieldsets: [
+    {
+      id: 'default',
+      title: 'Default',
+      fields: [
+        'label',
+        'description',
+        'field_type',
+        ...(props?.field_type === 'static_text'
+          ? []
+          : [`required-${props?.field_id}`]),
+        'visibility_conditions',
+      ],
+    },
+  ],
+  properties: { label: {}, field_type: {} },
+  required: ['label', 'field_type'],
+});
+const schema = withHalfWidthField(FieldSchema);
+
+describe('Form block: half-width fields', () => {
+  it('adds Half width above Required, unticked', () => {
+    const result = schema({ field_type: 'text', field_id: 'a1' });
+    expect(result.fieldsets[0].fields).toEqual([
+      'label',
+      'description',
+      'field_type',
+      HALF_WIDTH,
+      'required-a1',
+      'visibility_conditions',
+    ]);
+    expect(result.properties[HALF_WIDTH]).toMatchObject({
+      title: 'Half width',
+      type: 'boolean',
+    });
+    expect(result.properties[HALF_WIDTH].default).toBeUndefined();
+    expect(result.required).toEqual(['label', 'field_type']);
+  });
+
+  it('adds it once when a site add-on already adds it (juizi2026)', () => {
+    const twice = withHalfWidthField(schema);
+    const fields = twice({ field_type: 'text', field_id: 'a1' }).fieldsets[0]
+      .fields;
+    expect(fields.filter((f) => f === HALF_WIDTH)).toHaveLength(1);
+  });
+
+  it('leaves hidden fields and static text full width', () => {
+    ['hidden', 'static_text'].forEach((field_type) => {
+      const result = schema({ field_type, field_id: 'a1' });
+      expect(result.fieldsets[0].fields).not.toContain(HALF_WIDTH);
+      expect(result.properties[HALF_WIDTH]).toBeUndefined();
+    });
+  });
+
+  it('names fields as volto-form-block does', () => {
+    expect(fieldName('First name', 'abc')).toBe('first_name_abc');
+    expect(fieldName('', 'abc')).toBe('abc');
+    expect(fieldName(undefined, 'abc')).toBe('abc');
+  });
+
+  it("builds a rule for this form's half-width fields only", () => {
+    const css = halfWidthCss('b1', [
+      {
+        id: 'first',
+        label: 'First name',
+        field_type: 'text',
+        half_width: true,
+      },
+      { id: 'last', label: 'Surname', field_type: 'text', half_width: true },
+      { id: 'mail', label: 'Email', field_type: 'from' },
+      { id: 'h', label: 'Hidden', field_type: 'hidden', half_width: true },
+    ]);
+    expect(css).toBe(
+      '@media (min-width:576px){#form-b1 > .ui.grid{column-gap:16px}' +
+        '#form-b1 > .ui.grid > .row:has(.field-wrapper-first_name_first),' +
+        '#form-b1 > .ui.grid > .row:has(.field-wrapper-surname_last)' +
+        '{width:calc(50% - 8px)!important}}',
+    );
+  });
+
+  it('builds nothing without half-width fields or a block id', () => {
+    expect(
+      halfWidthCss('b1', [{ id: 'a', label: 'A', field_type: 'text' }]),
+    ).toBe('');
+    expect(halfWidthCss('b1')).toBe('');
+    expect(
+      halfWidthCss(undefined, [{ id: 'a', label: 'A', half_width: true }]),
+    ).toBe('');
+  });
+
+  it('keeps selectors safe from odd ids', () => {
+    const css = halfWidthCss('b1}body{x', [
+      { id: 'a"}', label: 'A', field_type: 'text', half_width: true },
+    ]);
+    expect(css).not.toMatch(/body\{|"/);
+    expect(css).toContain('#form-b1bodyx');
+  });
+
+  it('adds the rule before the view, and nothing for a saved form without it', () => {
+    const View = () => <form id="form-b1" />;
+    View.juiziSideText = true;
+    const Wrapped = withHalfWidthView(View);
+    expect(Wrapped.juiziSideText).toBe(true);
+    const half = [
+      { id: 'a', label: 'A', field_type: 'text', half_width: true },
+    ];
+    const { container, rerender } = render(
+      <Wrapped id="b1" data={{ subblocks: half }} />,
+    );
+    expect(container.querySelector('style').textContent).toContain(
+      '.field-wrapper-a_a',
+    );
+    expect(container.querySelector('form#form-b1')).not.toBeNull();
+    rerender(
+      <Wrapped
+        id="b1"
+        data={{ subblocks: [{ id: 'a', label: 'A', field_type: 'text' }] }}
+      />,
+    );
+    expect(container.querySelector('style')).toBeNull();
+  });
+
+  it('installs with the extension, once, and copes without a field schema', () => {
+    const view = () => null;
+    const config = {
+      blocks: {
+        blocksConfig: {
+          form: {
+            view,
+            edit: () => null,
+            formSchema: jest.fn(),
+            fieldSchema: FieldSchema,
+          },
+        },
+      },
+    };
+    installFormBlockExtension(config);
+    const { form } = config.blocks.blocksConfig;
+    expect(
+      form.fieldSchema({ field_type: 'from', field_id: 'x' }).properties[
+        HALF_WIDTH
+      ],
+    ).toBeDefined();
+    const wrapped = form.fieldSchema;
+    installFormBlockExtension(config);
+    expect(form.fieldSchema).toBe(wrapped);
+
+    const noFields = {
+      blocks: {
+        blocksConfig: {
+          form: { view, edit: () => null, formSchema: jest.fn() },
+        },
+      },
+    };
+    installFormBlockExtension(noFields);
+    expect(noFields.blocks.blocksConfig.form.fieldSchema).toBeUndefined();
+  });
+});

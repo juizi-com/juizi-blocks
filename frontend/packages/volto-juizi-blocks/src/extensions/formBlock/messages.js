@@ -174,6 +174,16 @@ export default defineMessages({
     defaultMessage:
       "Another block is already the main heading for this page. Untick 'This is the primary page heading' on one of them.",
   },
+  // A field's "Half width" option (halfWidth.jsx).
+  halfWidth: {
+    id: 'juizi-form-half-width',
+    defaultMessage: 'Half width',
+  },
+  halfWidthHelp: {
+    id: 'juizi-form-half-width-help',
+    defaultMessage:
+      'Sits beside the next half-width field on the published page, e.g. First name and Surname. Stacked on phones, and in this editor.',
+  },
   // Shown above the page's Title block in the editor (style.css).
   titleHiddenNote: {
     id: 'juizi-form-title-hidden-note',

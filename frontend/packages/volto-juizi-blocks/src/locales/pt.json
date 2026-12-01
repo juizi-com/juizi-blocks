@@ -634,6 +634,8 @@
   "juizi-form-add-text": "Adicione o texto deste lado na barra lateral, em “Texto ao lado do formulário”.",
   "juizi-form-cancel-button": "Botões Cancelar e Voltar",
   "juizi-form-cancel-button-help": "O botão Cancelar, se o formulário o mostrar, e o botão que traz o formulário de volta depois de enviado. Deixe vazio para o botão habitual do site.",
+  "juizi-form-half-width": "Meia largura",
+  "juizi-form-half-width-help": "Fica ao lado do campo de meia largura seguinte na página publicada, p. ex. Nome próprio e Apelido. Empilhados nos telemóveis e neste editor.",
   "juizi-form-help-below": "Abaixo do campo",
   "juizi-form-help-color": "Cor do texto de ajuda",
   "juizi-form-help-color-help": "Deixe vazio para um cinzento suave.",

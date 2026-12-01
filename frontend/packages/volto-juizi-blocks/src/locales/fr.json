@@ -634,6 +634,8 @@
   "juizi-form-add-text": "Ajoutez le texte de ce côté dans la barre latérale, sous « Texte à côté du formulaire ».",
   "juizi-form-cancel-button": "Boutons Annuler et Retour",
   "juizi-form-cancel-button-help": "Le bouton Annuler, si le formulaire en affiche un, et le bouton qui ramène le formulaire après l’envoi. Laissez vide pour le bouton habituel du site.",
+  "juizi-form-half-width": "Demi-largeur",
+  "juizi-form-half-width-help": "Se place à côté du champ demi-largeur suivant sur la page publiée, par ex. Prénom et Nom. Empilés sur mobile et dans cet éditeur.",
   "juizi-form-help-below": "Sous le champ",
   "juizi-form-help-color": "Couleur du texte d’aide",
   "juizi-form-help-color-help": "Laissez vide pour un gris doux.",

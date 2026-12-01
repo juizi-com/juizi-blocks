@@ -3189,6 +3189,16 @@ msgstr ""
 msgid "juizi-form-cancel-button-help"
 msgstr ""
 
+#. Default: "Half width"
+#: extensions/formBlock/messages
+msgid "juizi-form-half-width"
+msgstr ""
+
+#. Default: "Sits beside the next half-width field on the published page, e.g. First name and Surname. Stacked on phones, and in this editor."
+#: extensions/formBlock/messages
+msgid "juizi-form-half-width-help"
+msgstr ""
+
 #. Default: "Below the field"
 #: extensions/formBlock/messages
 msgid "juizi-form-help-below"

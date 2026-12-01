@@ -3192,6 +3192,16 @@ msgstr "Boutons Annuler et Retour"
 msgid "juizi-form-cancel-button-help"
 msgstr "Le bouton Annuler, si le formulaire en affiche un, et le bouton qui ramène le formulaire après l’envoi. Laissez vide pour le bouton habituel du site."
 
+#. Default: "Half width"
+#: extensions/formBlock/messages
+msgid "juizi-form-half-width"
+msgstr "Demi-largeur"
+
+#. Default: "Sits beside the next half-width field on the published page, e.g. First name and Surname. Stacked on phones, and in this editor."
+#: extensions/formBlock/messages
+msgid "juizi-form-half-width-help"
+msgstr "Se place à côté du champ demi-largeur suivant sur la page publiée, par ex. Prénom et Nom. Empilés sur mobile et dans cet éditeur."
+
 #. Default: "Below the field"
 #: extensions/formBlock/messages
 msgid "juizi-form-help-below"
