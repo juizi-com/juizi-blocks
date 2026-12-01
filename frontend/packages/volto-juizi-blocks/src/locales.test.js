@@ -28,6 +28,8 @@ const VALUES = {
   kinds: 'Event, Talk',
   label: 'Gold',
   lists: 'Tags, Track',
+  max: 240,
+  min: 16,
   month: 'November 2026',
   name: 'gold',
   names: 'Year, Price',
