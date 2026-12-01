@@ -121,7 +121,7 @@ For a band further down the page: add a Hero, choose **Section (content band)**,
 
 ## Known issues
 
-- The TOC mode finds headings by climbing the DOM from the block (`useBlockLayoutHeadingTOC`); in unusual layouts it can fall back to the whole page.
+- The TOC mode searches the whole page's blocks (Volto's `#page-document` in view, `#page-edit` / `#page-add` in edit; `tocContainer` in `tocHeadings.js`), so headings in other Light Theme background groups count too. Without those containers (a custom view) it climbs from the block to the first container holding another heading, falling back to the whole page.
 - Changing saved pages: a listing or search block's headline now becomes a button (it's that block's title); before, every listing and search heading was skipped. Item titles that used to appear (carousel slides, content row cards, map list headings) disappear.
 
 ## Side image on the left

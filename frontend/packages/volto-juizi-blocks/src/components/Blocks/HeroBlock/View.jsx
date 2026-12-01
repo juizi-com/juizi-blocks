@@ -21,7 +21,7 @@ import { formatDate } from '../_shared/format';
 import shared from '../_shared/messages';
 import { cssString } from '../_shared/i18n';
 import messages from './messages';
-import { isSectionHeading } from './tocHeadings';
+import { isSectionHeading, tocContainer } from './tocHeadings';
 import { Pause, Play } from 'lucide-react';
 import './style.css';
 
@@ -150,19 +150,8 @@ const slugifyHeadingText = (text, seen) => {
   return count === 0 ? `toc-${base}` : `toc-${base}-${count}`;
 };
 
-// Blocks-layout headings, found without needing to know any block's schema
-// or any Volto wrapper class name. Two earlier attempts at this both
-// guessed wrong for this install — a specific wrapper class
-// (`.blocks-group-wrapper`) and a standalone Heading block's field names
-// (`title`/`level`) — so this instead climbs the DOM from this block's own
-// element until it finds an ancestor whose subtree contains at least one
-// other heading, and treats that ancestor as "the blocks layout". That
-// ancestor is whatever Volto actually calls it in this rendering context
-// (edit and view commonly differ), which this never needs to know. Capped
-// at a handful of levels, falling back to document.body if nothing turns
-// up closer in — broader than ideal, but still correct, just potentially
-// picking up headings from elsewhere on the page (theme chrome, etc.) in
-// that fallback case.
+// Blocks-layout headings: the page's blocks layout is searched (see
+// tocContainer in tocHeadings.js for where and why).
 // Which headings count (block titles and typed headings, never the titles
 // of a block's items): see tocHeadings.js.
 
@@ -186,7 +175,6 @@ function useBlockLayoutHeadingTOC({
 }) {
   const [entries, setEntries] = useState([]);
   const signatureRef = useRef('');
-  const MAX_HOPS = 6;
 
   useEffect(() => {
     if (!enabled || typeof document === 'undefined') {
@@ -208,8 +196,9 @@ function useBlockLayoutHeadingTOC({
       return undefined;
     }
 
-    // Item titles don't count as "another heading" either: otherwise a
-    // carousel or listing between two sparse sections could make the climb
+    // For the fallback climb (no Volto layout container). Item titles don't
+    // count as "another heading" either: otherwise a carousel or listing
+    // between two sparse sections could make the climb
     // stop one level too early, on a container too narrow to hold the
     // section headings it should have found.
     const hasOtherHeading = (el) =>
@@ -219,13 +208,7 @@ function useBlockLayoutHeadingTOC({
           isSectionHeading(h),
       );
 
-    let container = selfEl.parentElement;
-    let hops = 0;
-    while (container && hops < MAX_HOPS && !hasOtherHeading(container)) {
-      container = container.parentElement;
-      hops += 1;
-    }
-    if (!container) container = document.body;
+    const container = tocContainer(selfEl, hasOtherHeading);
 
     const scan = () => {
       const seen = {};

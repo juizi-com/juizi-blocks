@@ -1,4 +1,4 @@
-import { isSectionHeading } from './tocHeadings';
+import { isSectionHeading, tocContainer } from './tocHeadings';
 
 const page = (html) => {
   document.body.innerHTML = html;
@@ -78,5 +78,53 @@ describe('Hero TOC: which headings count', () => {
       <div class="column"><div class="block slate"><h2>Right</h2></div></div></div>`);
     expect(isSectionHeading(h('Left'))).toBe(true);
     expect(isSectionHeading(h('Right'))).toBe(true);
+  });
+});
+
+describe('Hero TOC: where it looks', () => {
+  const sectionHeadings = (el) =>
+    Array.from(el.querySelectorAll('h2'))
+      .filter(isSectionHeading)
+      .map((h) => h.textContent.trim());
+  const hasOther = (el) => sectionHeadings(el).length > 0;
+
+  it('searches the whole page in view mode, across VLT background groups (NITheCS associates page)', () => {
+    document.body.innerHTML = `
+      <main><div id="page-document">
+        <div class="blocks-group-wrapper default">
+          <div class="block juiziHero"><div id="hero"></div></div>
+          <div class="block emblaCarousel"><h2 class="embla__title">Our associates</h2></div>
+        </div>
+        <div class="blocks-group-wrapper lightgrey"><h2>Nominations</h2></div>
+        <div class="blocks-group-wrapper default"><h2>Contact us</h2></div>
+      </div></main>`;
+    const container = tocContainer(document.getElementById('hero'), hasOther);
+    expect(container.id).toBe('page-document');
+    expect(sectionHeadings(container)).toEqual([
+      'Our associates',
+      'Nominations',
+      'Contact us',
+    ]);
+  });
+
+  it('searches the whole edit form', () => {
+    document.body.innerHTML = `
+      <div id="page-edit"><div class="blocks-form">
+        <div class="block juiziHero"><div id="hero"></div></div>
+        <div class="block slate"><h2>Nominations</h2></div>
+      </div></div>`;
+    expect(tocContainer(document.getElementById('hero'), hasOther).id).toBe(
+      'page-edit',
+    );
+  });
+
+  it('falls back to the nearest container with another heading', () => {
+    document.body.innerHTML = `
+      <div id="outer"><div id="inner">
+        <div id="hero"></div><h2>Section</h2>
+      </div></div>`;
+    expect(tocContainer(document.getElementById('hero'), hasOther).id).toBe(
+      'inner',
+    );
   });
 });

@@ -56,3 +56,32 @@ export const isSectionHeading = (heading) => {
   if (inRepeatedItem(heading, block)) return false;
   return block.querySelector(ANY_HEADING) === heading;
 };
+
+// The whole page's blocks: Volto's view (`#page-document`) and its edit and
+// add forms. Searching from here, not from the hero's nearest container,
+// matters because VLT wraps runs of blocks in a `.blocks-group-wrapper` per
+// background colour in view mode only: stopping at the hero's own group
+// found only the headings that happened to share its background, so a page
+// showed every TOC button in edit and only some once saved.
+const LAYOUT_ROOTS = '#page-document, #page-edit, #page-add';
+const MAX_HOPS = 6;
+
+/**
+ * The element whose headings become the hero's TOC.
+ *
+ * The page's blocks layout when Volto's own container is there. Otherwise
+ * (a custom view without it) climb from the hero to the first ancestor that
+ * holds another section heading, as before; `document.body` as the last
+ * resort.
+ */
+export const tocContainer = (selfEl, hasOtherHeading) => {
+  const root = selfEl.closest(LAYOUT_ROOTS);
+  if (root) return root;
+  let container = selfEl.parentElement;
+  let hops = 0;
+  while (container && hops < MAX_HOPS && !hasOtherHeading(container)) {
+    container = container.parentElement;
+    hops += 1;
+  }
+  return container || document.body;
+};
