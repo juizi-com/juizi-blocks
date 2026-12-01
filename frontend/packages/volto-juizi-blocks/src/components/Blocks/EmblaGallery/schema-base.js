@@ -10,6 +10,7 @@ import {
   getOptionalPaddingProperties,
   msToSeconds,
   withSavedChoice,
+  CUSTOM_SIZE,
 } from '../_shared/choices';
 import { translator } from '../_shared/i18n';
 import shared from '../_shared/messages';
@@ -28,7 +29,11 @@ const THUMB_SIZES = [
   [60, shared.small],
   [90, shared.medium],
   [120, shared.large],
+  [150, shared.extraLarge],
+  [180, shared.extraExtraLarge],
 ];
+const THUMB_CUSTOM_MIN = 40;
+const THUMB_CUSTOM_MAX = 600;
 const PICTURE_TIMES = [4000, 6000, 8000, 10000];
 const px = (value) => `${value}px`;
 
@@ -39,6 +44,11 @@ const px = (value) => `${value}px`;
 // third sourceMode alongside these two.
 const emblaGallerySchema = ({ formData, intl } = {}) => {
   const t = translator(intl);
+  // "Custom height" is its own choice, not an odd saved number
+  const savedThumbHeight =
+    formData?.thumbnailHeight === CUSTOM_SIZE
+      ? undefined
+      : formData?.thumbnailHeight;
   const labelled = (choices) =>
     choices.map(([value, label]) => [value, t(label)]);
   const displayMode = formData?.displayMode || null;
@@ -98,6 +108,9 @@ const emblaGallerySchema = ({ formData, intl } = {}) => {
                   ? []
                   : ['arrowPosition', 'arrowStyle']),
                 'thumbnailHeight',
+                ...(formData?.thumbnailHeight === CUSTOM_SIZE
+                  ? ['thumbnailHeightCustom']
+                  : []),
                 'rowAlignment',
                 ...(formData?.carouselStyle === 'strip'
                   ? []
@@ -262,12 +275,21 @@ const emblaGallerySchema = ({ formData, intl } = {}) => {
       thumbnailHeight: {
         title: t(messages.thumbSize),
         widget: 'select',
-        choices: withSavedChoice(
-          labelled(THUMB_SIZES),
-          formData?.thumbnailHeight,
-          px,
-          t,
-        ),
+        choices: [
+          ...withSavedChoice(labelled(THUMB_SIZES), savedThumbHeight, px, t),
+          [CUSTOM_SIZE, t(shared.customHeight)],
+        ],
+        default: 90,
+      },
+      thumbnailHeightCustom: {
+        title: t(shared.customHeightPx),
+        description: t(shared.customHeightHelp, {
+          min: THUMB_CUSTOM_MIN,
+          max: THUMB_CUSTOM_MAX,
+        }),
+        type: 'integer',
+        minimum: THUMB_CUSTOM_MIN,
+        maximum: THUMB_CUSTOM_MAX,
         default: 90,
       },
       activeThumbColor: {

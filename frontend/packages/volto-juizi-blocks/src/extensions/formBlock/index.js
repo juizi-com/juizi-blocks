@@ -1,6 +1,6 @@
 /**
  * Juizi additions to volto-form-block's Form block (`form`): text beside the
- * form and a background. volto-form-block has no extension hook, so this
+ * form, a background, and a "Half width" option on fields. volto-form-block has no extension hook, so this
  * wraps its view, edit and sidebar schema in the block config instead of
  * shadowing its files (collective.formsupport add-ons shadow those, and
  * only one shadow of a file wins). See README.md.
@@ -12,6 +12,7 @@
 import { useIntl } from 'react-intl';
 import sideTextSchema from './schema';
 import withSideText from './withSideText';
+import { withHalfWidthField, withHalfWidthView } from './halfWidth';
 import { withEditorLanguage } from '../../editorLanguage/EditorLanguage';
 import './form.css';
 import './style.css';
@@ -28,7 +29,9 @@ export default function installFormBlockExtension(config) {
     return sideTextSchema({ schema: baseSchema(data), formData: data, intl });
   };
   form.formSchema = SideTextFormSchema;
-  form.view = withSideText(form.view);
+  form.view = withHalfWidthView(withSideText(form.view));
+  // "Half width" on each field (volto-form-block's per-field schema)
+  if (form.fieldSchema) form.fieldSchema = withHalfWidthField(form.fieldSchema);
   // The dashboard's "Editing language" covers the form's editor too.
   form.edit = withEditorLanguage(withSideText(form.edit));
   return config;

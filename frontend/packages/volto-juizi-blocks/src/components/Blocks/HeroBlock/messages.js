@@ -278,6 +278,20 @@ export default defineMessages({
   },
   useH2: { id: 'juizi-hero-use-h2', defaultMessage: 'Include main headings' },
   useH3: { id: 'juizi-hero-use-h3', defaultMessage: 'Include sub-headings' },
+  tocLabels: { id: 'juizi-hero-toc-labels', defaultMessage: 'Button text' },
+  tocLabelsHelp: {
+    id: 'juizi-hero-toc-labels-help',
+    defaultMessage:
+      'Some sections have a short line of text above their title. Use it as the button text to keep the buttons short. Sections without one show their title.',
+  },
+  tocLabelsTitle: {
+    id: 'juizi-hero-toc-labels-title',
+    defaultMessage: 'Section titles',
+  },
+  tocLabelsPreheader: {
+    id: 'juizi-hero-toc-labels-preheader',
+    defaultMessage: 'Text above the titles',
+  },
   tocButtonStyleHelp: {
     id: 'juizi-hero-toc-button-style-help',
     defaultMessage:

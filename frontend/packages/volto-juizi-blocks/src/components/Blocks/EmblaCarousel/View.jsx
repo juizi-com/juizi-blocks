@@ -26,7 +26,7 @@ import { isEditing } from '../_shared/editMode';
 import { getHref } from '../_shared/links';
 import { getImageUrl, getListingImageUrl } from '../_shared/images';
 import { blockAnchorId } from '../_shared/anchors';
-import { paddingClasses } from '../_shared/choices';
+import { paddingClasses, sizeFromChoice } from '../_shared/choices';
 import { formatDate } from '../_shared/format';
 import shared from '../_shared/messages';
 import messages from './messages';
@@ -520,6 +520,14 @@ const EmblaCarousel = (blockProps) => {
 
   const _displayMode = data.displayMode || data.mode || 'full';
   const isLogoMarquee = _displayMode === 'logo-marquee';
+  // Logo height: a named size, or the custom height in pixels
+  const logoHeight = sizeFromChoice(
+    data.logoHeight,
+    data.logoHeightCustom,
+    48,
+    16,
+    240,
+  );
   const variantClass = `type-${_displayMode}`;
   const isImageOnly = _displayMode === 'image-only';
   const isImageTopMode = _displayMode === 'image-top';
@@ -798,7 +806,7 @@ const EmblaCarousel = (blockProps) => {
   }, [
     isLogoMarquee,
     slides.length,
-    data.logoHeight,
+    logoHeight,
     data.logoGap,
     data.logoPadding,
     marqueeOverflows,
@@ -988,7 +996,7 @@ const EmblaCarousel = (blockProps) => {
                 className={`logo-marquee ${isMarqueeStatic ? `static align-${data.logoAlignment || 'center'}` : ''} ${!isMarqueeStatic && data.pauseOnHover ? 'pause-on-hover' : ''} ${marqueeStopped ? 'is-stopped' : ''} ${slideToneClass}`}
                 style={{
                   '--marquee-duration': `${parseInt(data.marqueeSpeed, 10) || 20}s`,
-                  '--logo-height': `${parseInt(data.logoHeight, 10) || 48}px`,
+                  '--logo-height': `${logoHeight}px`,
                   '--logo-gap': `${parseInt(data.logoGap, 10) || 32}px`,
                   '--logo-pad': `${parseInt(data.logoPadding, 10) || 8}px`,
                   backgroundColor:
@@ -1001,10 +1009,7 @@ const EmblaCarousel = (blockProps) => {
                 <div className="logo-marquee__track" ref={marqueeTrackRef}>
                   {(isMarqueeStatic ? slides : [...slides, ...slides]).map(
                     (slide, i) => {
-                      const src = imageFor(
-                        slide,
-                        parseInt(data.logoHeight, 10) || 48,
-                      );
+                      const src = imageFor(slide, logoHeight);
                       if (!src) return null;
                       const alt =
                         slide.heading || intl.formatMessage(messages.logoAlt);

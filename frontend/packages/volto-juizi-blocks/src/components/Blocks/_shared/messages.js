@@ -112,6 +112,11 @@ export default defineMessages({
   small: { id: 'juizi-small', defaultMessage: 'Small' },
   medium: { id: 'juizi-medium', defaultMessage: 'Medium' },
   large: { id: 'juizi-large', defaultMessage: 'Large' },
+  extraLarge: { id: 'juizi-extra-large', defaultMessage: 'Extra large' },
+  extraExtraLarge: {
+    id: 'juizi-extra-extra-large',
+    defaultMessage: 'Extra extra large',
+  },
   normal: { id: 'juizi-normal', defaultMessage: 'Normal' },
   standard: { id: 'juizi-standard', defaultMessage: 'Standard' },
   compact: { id: 'juizi-compact', defaultMessage: 'Compact' },
@@ -121,6 +126,16 @@ export default defineMessages({
     defaultMessage: 'Extra spacious',
   },
   custom: { id: 'juizi-custom', defaultMessage: 'Custom ({label})' },
+  customHeight: { id: 'juizi-custom-height', defaultMessage: 'Custom height' },
+  customHeightPx: {
+    id: 'juizi-custom-height-px',
+    defaultMessage: 'Height in pixels',
+  },
+  customHeightHelp: {
+    id: 'juizi-custom-height-help',
+    defaultMessage:
+      'Between {min} and {max}. The width follows, so each picture keeps its shape.',
+  },
   seconds: {
     id: 'juizi-seconds',
     defaultMessage: '{count, plural, one {# second} other {# seconds}}',

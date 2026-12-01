@@ -48,6 +48,19 @@ added.
   Content Row's sizes, `juizi-form-wrapper--pad-*`). The text colour
   follows the background colour. Unset padding keeps the usual space: 2rem,
   more on a background.
+- **Half width** on each field (`halfWidth.jsx`), above Required: two
+  half-width fields in a row sit side by side from 576px wide (First name
+  and Surname) and stack on phones. Not offered for Hidden and Static text
+  fields. The form's view puts a `<style>` before the form when it has
+  half-width fields: each one's grid row, found by the field's wrapper
+  class (`field-wrapper-<name>`, the name built as volto-form-block builds
+  it, mirrored so juizi-blocks needs no volto-form-block import), gets
+  `width: calc(50% - 8px)` with a 16px gap, scoped to that form
+  (`#form-<block id>`). A lone half-width field leaves the other half
+  empty. The editor shows fields in its own stacked list, so they look full
+  width while editing; the help text says so. Moved from the juizi2026 site
+  add-on (same saved key); with that copy still installed the option shows
+  once.
 
 ## The form's look (form.css)
 
@@ -104,13 +117,19 @@ and the success message.
 4. Optionally, under Appearance, put the labels above the fields and pick
    the Send button's style; under Background & spacing, pick a background
    colour or image.
+5. To put two fields side by side, click each (e.g. First name, then
+   Surname) and tick **Half width**. Check the published page.
+
+Hesitation point: half-width fields still look full width in the editor;
+the option's help text explains they sit side by side on the published page.
 
 ## Saved content
 
 New keys only (`layout`, `form_position`, `side_*` (including
 `side_align`), `isPrimaryHeading`,
 `labelPosition`, `helpTextPosition`, `helpTextColor`, `submitButtonStyle`,
-`cancelButtonStyle`, `background*`, `paddingTop`, `paddingBottom`). Nothing
+`cancelButtonStyle`, `background*`, `paddingTop`, `paddingBottom`, and
+`half_width` on a field). Nothing
 existing is renamed or reinterpreted. If juizi-blocks is removed, the keys
 stay in the block data and are ignored.
 

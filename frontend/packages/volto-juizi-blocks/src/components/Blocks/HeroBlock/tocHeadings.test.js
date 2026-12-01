@@ -1,4 +1,9 @@
-import { isSectionHeading } from './tocHeadings';
+import {
+  LEFT_OUT_MARKER,
+  isSectionHeading,
+  sectionPreheader,
+  tocContainer,
+} from './tocHeadings';
 
 const page = (html) => {
   document.body.innerHTML = html;
@@ -78,5 +83,95 @@ describe('Hero TOC: which headings count', () => {
       <div class="column"><div class="block slate"><h2>Right</h2></div></div></div>`);
     expect(isSectionHeading(h('Left'))).toBe(true);
     expect(isSectionHeading(h('Right'))).toBe(true);
+  });
+});
+
+describe('Hero TOC: where it looks', () => {
+  const sectionHeadings = (el) =>
+    Array.from(el.querySelectorAll('h2'))
+      .filter(isSectionHeading)
+      .map((h) => h.textContent.trim());
+  const hasOther = (el) => sectionHeadings(el).length > 0;
+
+  it('searches the whole page in view mode, across VLT background groups (NITheCS associates page)', () => {
+    document.body.innerHTML = `
+      <main><div id="page-document">
+        <div class="blocks-group-wrapper default">
+          <div class="block juiziHero"><div id="hero"></div></div>
+          <div class="block emblaCarousel"><h2 class="embla__title">Our associates</h2></div>
+        </div>
+        <div class="blocks-group-wrapper lightgrey"><h2>Nominations</h2></div>
+        <div class="blocks-group-wrapper default"><h2>Contact us</h2></div>
+      </div></main>`;
+    const container = tocContainer(document.getElementById('hero'), hasOther);
+    expect(container.id).toBe('page-document');
+    expect(sectionHeadings(container)).toEqual([
+      'Our associates',
+      'Nominations',
+      'Contact us',
+    ]);
+  });
+
+  it('searches the whole edit form', () => {
+    document.body.innerHTML = `
+      <div id="page-edit"><div class="blocks-form">
+        <div class="block juiziHero"><div id="hero"></div></div>
+        <div class="block slate"><h2>Nominations</h2></div>
+      </div></div>`;
+    expect(tocContainer(document.getElementById('hero'), hasOther).id).toBe(
+      'page-edit',
+    );
+  });
+
+  it('falls back to the nearest container with another heading', () => {
+    document.body.innerHTML = `
+      <div id="outer"><div id="inner">
+        <div id="hero"></div><h2>Section</h2>
+      </div></div>`;
+    expect(tocContainer(document.getElementById('hero'), hasOther).id).toBe(
+      'inner',
+    );
+  });
+});
+
+describe('Hero TOC: left-out blocks and preheader labels', () => {
+  it('skips headings in a block an editor left out, and only that block', () => {
+    const h = page(`
+      <div class="blocks-group-wrapper">
+        <div class="block contentRow"><section><h2>Partners</h2></section><span hidden ${LEFT_OUT_MARKER}></span></div>
+        <div class="block contentRow"><section><h2>Our work</h2></section></div>
+      </div>`);
+    expect(isSectionHeading(h('Partners'))).toBe(false);
+    expect(isSectionHeading(h('Our work'))).toBe(true);
+  });
+
+  it("finds a block's own preheader, not a card's", () => {
+    const h = page(`
+      <div class="block contentRow">
+        <div class="content-row__preheader juizi-preheader">FLN framework</div>
+        <h2 class="content-row__heading">How the programme works</h2>
+        <div class="content-row-item"><p class="juizi-preheader juizi-preheader--item">Card</p><h3>One</h3></div>
+        <div class="content-row-item"><p class="juizi-preheader juizi-preheader--item">Card</p><h3>Two</h3></div>
+      </div>`);
+    expect(sectionPreheader(h('How the programme works')).textContent).toBe(
+      'FLN framework',
+    );
+  });
+
+  it('has no preheader for a block without one or a typed heading', () => {
+    const h = page(`
+      <div class="block contentRow"><h2>No label</h2></div>
+      <div class="block slate"><h2>Typed</h2></div>`);
+    expect(sectionPreheader(h('No label'))).toBe(null);
+    expect(sectionPreheader(h('Typed'))).toBe(null);
+  });
+
+  it("doesn't take a nested block's preheader", () => {
+    const h = page(`
+      <div class="block columnsBlock"><h2>Outer</h2>
+        <div class="block juiziHero"><div class="juizi-preheader">Inner</div><h2>Inner title</h2></div>
+      </div>`);
+    expect(sectionPreheader(h('Outer'))).toBe(null);
+    expect(sectionPreheader(h('Inner title')).textContent).toBe('Inner');
   });
 });

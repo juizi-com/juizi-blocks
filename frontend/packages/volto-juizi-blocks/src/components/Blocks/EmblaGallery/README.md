@@ -52,6 +52,12 @@ leave it small for a conventional `featured` thumbnail row. Capped at
 over small screens. Requested image resolution scales with it too, so a
 large value isn't served a stretched 160px scale.
 
+The sizes are Small 60, Medium 90 (default), Large 120, Extra large 150 and
+Extra extra large 180 (px), or **Custom height**, which shows **Height in
+pixels** (`thumbnailHeightCustom`, 40 to 600). Views read both through
+`sizeFromChoice` (`_shared/choices.js`), which falls back to 90 when the
+custom field is empty.
+
 `activeThumbColor` (shown only for `featured` style, since `strip` has no
 persistent "current" thumbnail) sets the border colour on whichever
 thumbnail matches the large image currently shown.

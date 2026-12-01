@@ -2197,6 +2197,21 @@ msgstr "Personalizado ({label})"
 msgid "juizi-custom-class"
 msgstr "Nome de estilo adicional (para a sua equipa web)"
 
+#. Default: "Custom height"
+#: components/Blocks/_shared/messages
+msgid "juizi-custom-height"
+msgstr "Altura personalizada"
+
+#. Default: "Between {min} and {max}. The width follows, so each picture keeps its shape."
+#: components/Blocks/_shared/messages
+msgid "juizi-custom-height-help"
+msgstr "Entre {min} e {max}. A largura acompanha, por isso cada imagem mantém a sua forma."
+
+#. Default: "Height in pixels"
+#: components/Blocks/_shared/messages
+msgid "juizi-custom-height-px"
+msgstr "Altura em píxeis"
+
 #. Default: "Add colour"
 #: components/Dashboard/messages
 msgid "juizi-dashboard-add-color"
@@ -3147,6 +3162,16 @@ msgstr "Passo atual"
 msgid "juizi-donation-step-color-help"
 msgstr "O círculo com o número do passo em que o doador está, no topo do formulário."
 
+#. Default: "Extra extra large"
+#: components/Blocks/_shared/messages
+msgid "juizi-extra-extra-large"
+msgstr "Extra extra grande"
+
+#. Default: "Extra large"
+#: components/Blocks/_shared/messages
+msgid "juizi-extra-large"
+msgstr "Extra grande"
+
 #. Default: "Extra spacious"
 #: components/Blocks/_shared/messages
 msgid "juizi-extra-spacious"
@@ -3166,6 +3191,16 @@ msgstr "Botões Cancelar e Voltar"
 #: extensions/formBlock/messages
 msgid "juizi-form-cancel-button-help"
 msgstr "O botão Cancelar, se o formulário o mostrar, e o botão que traz o formulário de volta depois de enviado. Deixe vazio para o botão habitual do site."
+
+#. Default: "Half width"
+#: extensions/formBlock/messages
+msgid "juizi-form-half-width"
+msgstr "Meia largura"
+
+#. Default: "Sits beside the next half-width field on the published page, e.g. First name and Surname. Stacked on phones, and in this editor."
+#: extensions/formBlock/messages
+msgid "juizi-form-half-width-help"
+msgstr "Fica ao lado do campo de meia largura seguinte na página publicada, p. ex. Nome próprio e Apelido. Empilhados nos telemóveis e neste editor."
 
 #. Default: "Below the field"
 #: extensions/formBlock/messages
@@ -4622,6 +4657,26 @@ msgstr "Estilo aplicado a todos os botões de cabeçalho. Escolha um estilo que 
 msgid "juizi-hero-toc-empty"
 msgstr "Ainda não há cabeçalhos nesta página. Adicione alguns abaixo e eles aparecerão aqui como botões."
 
+#. Default: "Button text"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels"
+msgstr "Texto do botão"
+
+#. Default: "Some sections have a short line of text above their title. Use it as the button text to keep the buttons short. Sections without one show their title."
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-help"
+msgstr "Algumas secções têm uma linha curta de texto acima do título. Use-a como texto do botão para manter os botões curtos. As secções sem ela mostram o título."
+
+#. Default: "Text above the titles"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-preheader"
+msgstr "Texto acima dos títulos"
+
+#. Default: "Section titles"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-title"
+msgstr "Títulos das secções"
+
 #. Default: "Include main headings"
 #: components/Blocks/HeroBlock/messages
 msgid "juizi-hero-use-h2"
@@ -4941,6 +4996,16 @@ msgstr "Grande"
 #: components/Blocks/_shared/messages
 msgid "juizi-layout"
 msgstr "Disposição"
+
+#. Default: "Leave out of the page header’s buttons"
+#: config/headerButtons
+msgid "juizi-leave-out-of-header-buttons"
+msgstr "Excluir dos botões do cabeçalho da página"
+
+#. Default: "When a page header shows a button for each heading on the page, this section won’t get one."
+#: config/headerButtons
+msgid "juizi-leave-out-of-header-buttons-help"
+msgstr "Quando o cabeçalho de uma página mostra um botão para cada título da página, esta secção não terá um."
 
 #. Default: "Left"
 #: components/Blocks/_shared/messages

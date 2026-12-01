@@ -1,0 +1,1 @@
+Hero: in table-of-contents mode, a saved page now gets a button for every section heading, as in edit. It only found the headings sharing the hero's background, because the Light Theme groups blocks by background colour on saved pages; it now searches the whole page.

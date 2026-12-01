@@ -1735,7 +1735,7 @@ msgstr "Sobreposição da imagem"
 #. Default: "A tint over the background image to keep text readable. Choose \"None\" for patterns and textures that already sit well behind text."
 #: components/Blocks/ContentRow/messages
 msgid "juizi-content-row-background-overlay-help"
-msgstr "Uma tonalidade sobre a imagem de fundo para manter o texto legível. Escolha "Nenhum" para padrões e texturas que já ficam bem atrás do texto."
+msgstr "Uma tonalidade sobre a imagem de fundo para manter o texto legível. Escolha \"Nenhum\" para padrões e texturas que já ficam bem atrás do texto."
 
 #. Default: "Background position"
 #: components/Blocks/ContentRow/messages
@@ -1880,7 +1880,7 @@ msgstr "Coloca o ícone dentro de um círculo colorido. Deixe em Nenhum para man
 #. Default: "Choose \"No icon\" for a plain point with just a heading and text."
 #: components/Blocks/ContentRow/messages
 msgid "juizi-content-row-icon-help"
-msgstr "Escolha "Sem ícone" para um ponto simples, só com cabeçalho e texto."
+msgstr "Escolha \"Sem ícone\" para um ponto simples, só com cabeçalho e texto."
 
 #. Default: "Icon/number position"
 #: components/Blocks/ContentRow/messages
@@ -2196,6 +2196,21 @@ msgstr "Personalizado ({label})"
 #: components/Blocks/_shared/messages
 msgid "juizi-custom-class"
 msgstr "Nome de estilo adicional (para a sua equipe web)"
+
+#. Default: "Custom height"
+#: components/Blocks/_shared/messages
+msgid "juizi-custom-height"
+msgstr "Altura personalizada"
+
+#. Default: "Between {min} and {max}. The width follows, so each picture keeps its shape."
+#: components/Blocks/_shared/messages
+msgid "juizi-custom-height-help"
+msgstr "Entre {min} e {max}. A largura acompanha, então cada imagem mantém sua forma."
+
+#. Default: "Height in pixels"
+#: components/Blocks/_shared/messages
+msgid "juizi-custom-height-px"
+msgstr "Altura em pixels"
 
 #. Default: "Add colour"
 #: components/Dashboard/messages
@@ -3147,6 +3162,16 @@ msgstr "Etapa atual"
 msgid "juizi-donation-step-color-help"
 msgstr "O círculo com o número da etapa em que o doador está, no topo do formulário."
 
+#. Default: "Extra extra large"
+#: components/Blocks/_shared/messages
+msgid "juizi-extra-extra-large"
+msgstr "Extra extra grande"
+
+#. Default: "Extra large"
+#: components/Blocks/_shared/messages
+msgid "juizi-extra-large"
+msgstr "Extra grande"
+
 #. Default: "Extra spacious"
 #: components/Blocks/_shared/messages
 msgid "juizi-extra-spacious"
@@ -3166,6 +3191,16 @@ msgstr "Botões Cancelar e Voltar"
 #: extensions/formBlock/messages
 msgid "juizi-form-cancel-button-help"
 msgstr "O botão Cancelar, se o formulário mostrar um, e o botão que traz o formulário de volta depois do envio. Deixe vazio para o botão habitual do site."
+
+#. Default: "Half width"
+#: extensions/formBlock/messages
+msgid "juizi-form-half-width"
+msgstr "Meia largura"
+
+#. Default: "Sits beside the next half-width field on the published page, e.g. First name and Surname. Stacked on phones, and in this editor."
+#: extensions/formBlock/messages
+msgid "juizi-form-half-width-help"
+msgstr "Fica ao lado do próximo campo de meia largura na página publicada, por exemplo Nome e Sobrenome. Empilhados em celulares e neste editor."
 
 #. Default: "Below the field"
 #: extensions/formBlock/messages
@@ -4350,7 +4385,7 @@ msgstr "Deixe vazio para usar o título da página ligada. Um botão sem link n�
 #. Default: "Choose a style that contrasts with your background colour. On a dark background, use a light colour — and vice versa. \"Text only\" shows the words underlined, without a box: good for a second, quieter link."
 #: components/Blocks/HeroBlock/messages
 msgid "juizi-hero-button-style-help"
-msgstr "Escolha um estilo que contraste com a cor de fundo. Em um fundo escuro, use uma cor clara, e vice-versa. "Só texto" mostra as palavras sublinhadas, sem caixa: bom para um segundo link, mais discreto."
+msgstr "Escolha um estilo que contraste com a cor de fundo. Em um fundo escuro, use uma cor clara, e vice-versa. \"Só texto\" mostra as palavras sublinhadas, sem caixa: bom para um segundo link, mais discreto."
 
 #. Default: "Buttons display"
 #: components/Blocks/HeroBlock/messages
@@ -4575,7 +4610,7 @@ msgstr "Lado da imagem"
 #. Default: "Which side of the text the image sits on. On small screens it goes above or below the text instead (see \"On mobile\")."
 #: components/Blocks/HeroBlock/messages
 msgid "juizi-hero-side-image-position-help"
-msgstr "De que lado do texto a imagem fica. Em telas pequenas, ela vai para cima ou para baixo do texto (veja "Em dispositivos móveis")."
+msgstr "De que lado do texto a imagem fica. Em telas pequenas, ela vai para cima ou para baixo do texto (veja \"Em dispositivos móveis\")."
 
 #. Default: "Use smaller buttons"
 #: components/Blocks/HeroBlock/messages
@@ -4621,6 +4656,26 @@ msgstr "Estilo aplicado a todos os botões de cabeçalho. Escolha um estilo que 
 #: components/Blocks/HeroBlock/messages
 msgid "juizi-hero-toc-empty"
 msgstr "Ainda não há cabeçalhos nesta página. Adicione alguns abaixo e eles aparecerão aqui como botões."
+
+#. Default: "Button text"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels"
+msgstr "Texto do botão"
+
+#. Default: "Some sections have a short line of text above their title. Use it as the button text to keep the buttons short. Sections without one show their title."
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-help"
+msgstr "Algumas seções têm uma linha curta de texto acima do título. Use-a como texto do botão para manter os botões curtos. As seções sem ela mostram o título."
+
+#. Default: "Text above the titles"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-preheader"
+msgstr "Texto acima dos títulos"
+
+#. Default: "Section titles"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-title"
+msgstr "Títulos das seções"
 
 #. Default: "Include main headings"
 #: components/Blocks/HeroBlock/messages
@@ -4942,6 +4997,16 @@ msgstr "Grande"
 msgid "juizi-layout"
 msgstr "Disposição"
 
+#. Default: "Leave out of the page header’s buttons"
+#: config/headerButtons
+msgid "juizi-leave-out-of-header-buttons"
+msgstr "Excluir dos botões do cabeçalho da página"
+
+#. Default: "When a page header shows a button for each heading on the page, this section won’t get one."
+#: config/headerButtons
+msgid "juizi-leave-out-of-header-buttons-help"
+msgstr "Quando o cabeçalho de uma página mostra um botão para cada título da página, esta seção não terá um."
+
 #. Default: "Left"
 #: components/Blocks/_shared/messages
 msgid "juizi-left"
@@ -5175,7 +5240,7 @@ msgstr "Para todos os planos. Deixe vazio para um botão com contorno que se des
 #. Default: "Optional. For example \"Talk it through\". The button needs a link too."
 #: components/Blocks/PricingTiers/messages
 msgid "juizi-pricing-button-text-help"
-msgstr "Opcional. Por exemplo "Vamos conversar". O botão também precisa de um link."
+msgstr "Opcional. Por exemplo \"Vamos conversar\". O botão também precisa de um link."
 
 #. Default: "Card colour"
 #: components/Blocks/PricingTiers/messages
@@ -5260,7 +5325,7 @@ msgstr "Para todas as etiquetas. Deixe vazio para a cor habitual. Cada plano pod
 #. Default: "Optional. A short word or two shown with the name, for example \"New\" or \"Most chosen\"."
 #: components/Blocks/PricingTiers/messages
 msgid "juizi-pricing-label-help"
-msgstr "Opcional. Uma ou duas palavras curtas mostradas com o nome, por exemplo "Novo" ou "O mais escolhido"."
+msgstr "Opcional. Uma ou duas palavras curtas mostradas com o nome, por exemplo \"Novo\" ou \"O mais escolhido\"."
 
 #. Default: "Swipe through the tiers on phones"
 #: components/Blocks/PricingTiers/messages
@@ -5280,7 +5345,7 @@ msgstr "Nome do plano"
 #. Default: "For example \"Essential\". Required."
 #: components/Blocks/PricingTiers/messages
 msgid "juizi-pricing-name-help"
-msgstr "Por exemplo "Essencial". Obrigatório."
+msgstr "Por exemplo \"Essencial\". Obrigatório."
 
 #. Default: "Plain (white)"
 #: components/Blocks/PricingTiers/messages
@@ -5295,7 +5360,7 @@ msgstr "Preço"
 #. Default: "Type it as it should appear, for example \"R 49 450\", \"R 950 / year\" or \"Let's talk\"."
 #: components/Blocks/PricingTiers/messages
 msgid "juizi-pricing-price-help"
-msgstr "Digite como deve aparecer, por exemplo "R 49 450", "R 950 / ano" ou "Vamos conversar"."
+msgstr "Digite como deve aparecer, por exemplo \"R 49 450\", \"R 950 / ano\" ou \"Vamos conversar\"."
 
 #. Default: "Price note"
 #: components/Blocks/PricingTiers/messages
@@ -5305,7 +5370,7 @@ msgstr "Nota do preço"
 #. Default: "Optional. Small text under the price, for example \"incl. VAT\" or \"quoted per project\"."
 #: components/Blocks/PricingTiers/messages
 msgid "juizi-pricing-price-note-help"
-msgstr "Opcional. Texto pequeno abaixo do preço, por exemplo "impostos incluídos" ou "orçamento por projeto"."
+msgstr "Opcional. Texto pequeno abaixo do preço, por exemplo \"impostos incluídos\" ou \"orçamento por projeto\"."
 
 #. Default: "Show dots under the cards"
 #: components/Blocks/PricingTiers/messages
@@ -5315,7 +5380,7 @@ msgstr "Mostrar pontos abaixo dos cartões"
 #. Default: "Add your first tier in the sidebar, under \"Tiers\". Each tier becomes a price card."
 #: components/Blocks/PricingTiers/messages
 msgid "juizi-pricing-start"
-msgstr "Adicione o primeiro plano na barra lateral, em "Planos". Cada plano vira um cartão de preço."
+msgstr "Adicione o primeiro plano na barra lateral, em \"Planos\". Cada plano vira um cartão de preço."
 
 #. Default: "Start on the highlighted tier"
 #: components/Blocks/PricingTiers/messages

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-11-24T07:37:28.679Z\n"
+"POT-Creation-Date: 2026-11-30T12:03:42.136Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -2194,6 +2194,21 @@ msgstr ""
 msgid "juizi-custom-class"
 msgstr ""
 
+#. Default: "Custom height"
+#: components/Blocks/_shared/messages
+msgid "juizi-custom-height"
+msgstr ""
+
+#. Default: "Between {min} and {max}. The width follows, so each picture keeps its shape."
+#: components/Blocks/_shared/messages
+msgid "juizi-custom-height-help"
+msgstr ""
+
+#. Default: "Height in pixels"
+#: components/Blocks/_shared/messages
+msgid "juizi-custom-height-px"
+msgstr ""
+
 #. Default: "Add colour"
 #: components/Dashboard/messages
 msgid "juizi-dashboard-add-color"
@@ -3144,6 +3159,16 @@ msgstr ""
 msgid "juizi-donation-step-color-help"
 msgstr ""
 
+#. Default: "Extra extra large"
+#: components/Blocks/_shared/messages
+msgid "juizi-extra-extra-large"
+msgstr ""
+
+#. Default: "Extra large"
+#: components/Blocks/_shared/messages
+msgid "juizi-extra-large"
+msgstr ""
+
 #. Default: "Extra spacious"
 #: components/Blocks/_shared/messages
 msgid "juizi-extra-spacious"
@@ -3162,6 +3187,16 @@ msgstr ""
 #. Default: "The Cancel button, if the form shows one, and the button that brings the form back after it's sent. Leave empty for the site's usual button."
 #: extensions/formBlock/messages
 msgid "juizi-form-cancel-button-help"
+msgstr ""
+
+#. Default: "Half width"
+#: extensions/formBlock/messages
+msgid "juizi-form-half-width"
+msgstr ""
+
+#. Default: "Sits beside the next half-width field on the published page, e.g. First name and Surname. Stacked on phones, and in this editor."
+#: extensions/formBlock/messages
+msgid "juizi-form-half-width-help"
 msgstr ""
 
 #. Default: "Below the field"
@@ -4619,6 +4654,26 @@ msgstr ""
 msgid "juizi-hero-toc-empty"
 msgstr ""
 
+#. Default: "Button text"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels"
+msgstr ""
+
+#. Default: "Some sections have a short line of text above their title. Use it as the button text to keep the buttons short. Sections without one show their title."
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-help"
+msgstr ""
+
+#. Default: "Text above the titles"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-preheader"
+msgstr ""
+
+#. Default: "Section titles"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-title"
+msgstr ""
+
 #. Default: "Include main headings"
 #: components/Blocks/HeroBlock/messages
 msgid "juizi-hero-use-h2"
@@ -4937,6 +4992,16 @@ msgstr ""
 #. Default: "Layout"
 #: components/Blocks/_shared/messages
 msgid "juizi-layout"
+msgstr ""
+
+#. Default: "Leave out of the page header’s buttons"
+#: config/headerButtons
+msgid "juizi-leave-out-of-header-buttons"
+msgstr ""
+
+#. Default: "When a page header shows a button for each heading on the page, this section won’t get one."
+#: config/headerButtons
+msgid "juizi-leave-out-of-header-buttons-help"
 msgstr ""
 
 #. Default: "Left"

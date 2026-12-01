@@ -28,7 +28,7 @@ import Lightbox from './Lightbox';
 import BlockPlaceholder from '../_shared/BlockPlaceholder';
 import BlockWrapper from '../_shared/BlockWrapper';
 import BlockErrorBoundary from '../_shared/BlockErrorBoundary';
-import { paddingClasses } from '../_shared/choices';
+import { paddingClasses, sizeFromChoice } from '../_shared/choices';
 import { isEditing } from '../_shared/editMode';
 import { getHref as getLinkHref } from '../_shared/links';
 import { getImageUrl, getListingImageUrl } from '../_shared/images';
@@ -501,13 +501,19 @@ const EmblaGallery = (blockProps) => {
     '--gallery-gap': `${parseInt(data.gap, 10) || 12}px`,
   };
 
+  // A named size, or the custom height in pixels
+  const thumbHeight = sizeFromChoice(
+    data.thumbnailHeight,
+    data.thumbnailHeightCustom,
+    90,
+    40,
+    600,
+  );
+
   // Requested image resolution scales with the thumbnail height field so a
   // large "strip" thumbnail (or a bumped-up "featured" one) isn't served a
   // pre-baked 160px scale stretched past its native size.
-  const thumbTargetSize = Math.max(
-    160,
-    (parseInt(data.thumbnailHeight, 10) || 90) * 2,
-  );
+  const thumbTargetSize = Math.max(160, thumbHeight * 2);
 
   // The highlight around the current thumbnail: the chosen colour, or one
   // that contrasts with the background.
@@ -571,9 +577,7 @@ const EmblaGallery = (blockProps) => {
                       : parseInt(data.columnsDesktop, 10) || 4,
                   '--block-skeleton-gap': `${parseInt(data.gap, 10) || 12}px`,
                   '--block-skeleton-height':
-                    displayMode === 'carousel'
-                      ? `${parseInt(data.thumbnailHeight, 10) || 90}px`
-                      : '160px',
+                    displayMode === 'carousel' ? `${thumbHeight}px` : '160px',
                   ...(displayMode === 'carousel' ? { marginTop: '12px' } : {}),
                 }}
               >
@@ -623,7 +627,7 @@ const EmblaGallery = (blockProps) => {
               <div
                 className={`gallery__thumbs-wrap ${carouselStyle === 'strip' ? 'gallery__thumbs--standalone' : ''} ${thumbsOverflow ? '' : `gallery__thumbs--fits gallery__thumbs--align-${data.rowAlignment || 'left'}`}`}
                 style={{
-                  '--thumb-height': `${parseInt(data.thumbnailHeight, 10) || 90}px`,
+                  '--thumb-height': `${thumbHeight}px`,
                   '--thumb-active-color': activeThumbColor,
                 }}
               >

@@ -1,0 +1,1 @@
+Carousel logo strip and Gallery: two larger sizes, Extra large and Extra extra large, for the logos (80px, 96px) and the gallery's small pictures (150px, 180px), and a Custom height choice that shows a field for the height in pixels. Only the height is set, so each picture keeps its shape.

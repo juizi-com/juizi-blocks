@@ -161,7 +161,7 @@ const schema = (args) => {
             fields: [
               'buttonsDisplayMode',
               ...(buttonsDisplayMode === 'toc'
-                ? ['useH2', 'useH3', 'tocButtonStyle']
+                ? ['useH2', 'useH3', 'tocLabels', 'tocButtonStyle']
                 : ['buttons']),
               'smallButtons',
             ],
@@ -415,6 +415,16 @@ const schema = (args) => {
         title: t(messages.useH3),
         type: 'boolean',
         default: true,
+      },
+      tocLabels: {
+        title: t(messages.tocLabels),
+        description: t(messages.tocLabelsHelp),
+        choices: [
+          ['title', t(messages.tocLabelsTitle)],
+          ['preheader', t(messages.tocLabelsPreheader)],
+        ],
+        default: 'title',
+        noValueOption: false,
       },
       tocButtonStyle: {
         title: t(shared.buttonStyle),

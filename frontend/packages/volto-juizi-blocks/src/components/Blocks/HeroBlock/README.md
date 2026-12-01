@@ -59,6 +59,8 @@ Both work in every mode and do nothing on an item without the underlying field. 
 - **Text only** (`text__<colour>`, offered on the buttons, not on TOC buttons) shows the label in the colour, underlined, with no box: for a second, quieter link beside a solid button. The arrow switch works with it as with the other styles.
 - **Use smaller buttons** adds the shared `btn-small` size (`config/buttons.scss`) to every button, including TOC buttons.
 - TOC buttons take their label from the heading text, so headings need to be descriptive; a heading like "Overview" used twice gives two identical buttons.
+- **Button text** (`tocLabels`): "Section titles" (default, and what blocks saved before the field show) or "Text above the titles" (`preheader`). With the second, each button's label is the section's own preheader (`sectionPreheader` in `tocHeadings.js`: the block's `.juizi-preheader`, never a card's `--item` one or a nested block's); the link is the same. Typed headings and sections without a preheader keep their title. For pages whose section titles are long sentences.
+- **Leaving a section out:** every Juizi block with a title (all but Redirect and Print button) has "Leave out of the page header’s buttons" (`leaveOutOfHeaderButtons`) at the end of Advanced. It is added once at registration (`config/headerButtons.js`), not in each schema, so new blocks get it too. Ticked, `_shared/BlockWrapper` adds a hidden `data-juizi-leave-out` element as the block's last child (view and edit), and the TOC skips any heading beside it (`inLeftOutBlock`). Not a class through Volto's style class extenders: VLT replaces that list when it loads after juizi-blocks, so it depended on the site's add-on order. Not beside the view either: Volto adds no element around a block, so a marker there would leave out the neighbouring blocks too. Blocks from other add-ons can render the same marker, or use `data-no-toc` on their own root.
 - **Which headings make buttons** (`tocHeadings.js`): headings typed as text, and each block's own title. Never the titles of what a block shows: carousel slides (a news carousel's stories), cards in a content row, items in a listing or search block (only its headline), teasers, list entries. In any other block, only its first heading counts. Hidden headings and anything marked `data-no-toc` are skipped; a block can mark its own sub-headings that way (juizi.maps does for its "All places" list). Before, only listing and search results were skipped, so with H3 switched on a news carousel added a button per story.
 
 ## Background
@@ -121,7 +123,7 @@ For a band further down the page: add a Hero, choose **Section (content band)**,
 
 ## Known issues
 
-- The TOC mode finds headings by climbing the DOM from the block (`useBlockLayoutHeadingTOC`); in unusual layouts it can fall back to the whole page.
+- The TOC mode searches the whole page's blocks (Volto's `#page-document` in view, `#page-edit` / `#page-add` in edit; `tocContainer` in `tocHeadings.js`), so headings in other Light Theme background groups count too. Without those containers (a custom view) it climbs from the block to the first container holding another heading, falling back to the whole page.
 - Changing saved pages: a listing or search block's headline now becomes a button (it's that block's title); before, every listing and search heading was skipped. Item titles that used to appear (carousel slides, content row cards, map list headings) disappear.
 
 ## Side image on the left
