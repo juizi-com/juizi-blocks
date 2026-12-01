@@ -4654,6 +4654,26 @@ msgstr ""
 msgid "juizi-hero-toc-empty"
 msgstr ""
 
+#. Default: "Button text"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels"
+msgstr ""
+
+#. Default: "Some sections have a short line of text above their title. Use it as the button text to keep the buttons short. Sections without one show their title."
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-help"
+msgstr ""
+
+#. Default: "Text above the titles"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-preheader"
+msgstr ""
+
+#. Default: "Section titles"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-title"
+msgstr ""
+
 #. Default: "Include main headings"
 #: components/Blocks/HeroBlock/messages
 msgid "juizi-hero-use-h2"
@@ -4972,6 +4992,16 @@ msgstr ""
 #. Default: "Layout"
 #: components/Blocks/_shared/messages
 msgid "juizi-layout"
+msgstr ""
+
+#. Default: "Leave out of the page header’s buttons"
+#: config/headerButtons
+msgid "juizi-leave-out-of-header-buttons"
+msgstr ""
+
+#. Default: "When a page header shows a button for each heading on the page, this section won’t get one."
+#: config/headerButtons
+msgid "juizi-leave-out-of-header-buttons-help"
 msgstr ""
 
 #. Default: "Left"

@@ -4657,6 +4657,26 @@ msgstr "Style appliqué à tous les boutons de titre. Choisissez un style qui co
 msgid "juizi-hero-toc-empty"
 msgstr "Aucun titre sur cette page pour l’instant. Ajoutez-en ci-dessous et ils apparaîtront ici sous forme de boutons."
 
+#. Default: "Button text"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels"
+msgstr "Texte des boutons"
+
+#. Default: "Some sections have a short line of text above their title. Use it as the button text to keep the buttons short. Sections without one show their title."
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-help"
+msgstr "Certaines sections ont une courte ligne de texte au-dessus de leur titre. Utilisez-la comme texte des boutons pour qu’ils restent courts. Les sections qui n’en ont pas affichent leur titre."
+
+#. Default: "Text above the titles"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-preheader"
+msgstr "Texte au-dessus des titres"
+
+#. Default: "Section titles"
+#: components/Blocks/HeroBlock/messages
+msgid "juizi-hero-toc-labels-title"
+msgstr "Titres des sections"
+
 #. Default: "Include main headings"
 #: components/Blocks/HeroBlock/messages
 msgid "juizi-hero-use-h2"
@@ -4976,6 +4996,16 @@ msgstr "Grand"
 #: components/Blocks/_shared/messages
 msgid "juizi-layout"
 msgstr "Mise en page"
+
+#. Default: "Leave out of the page header’s buttons"
+#: config/headerButtons
+msgid "juizi-leave-out-of-header-buttons"
+msgstr "Exclure des boutons de l’en-tête de la page"
+
+#. Default: "When a page header shows a button for each heading on the page, this section won’t get one."
+#: config/headerButtons
+msgid "juizi-leave-out-of-header-buttons-help"
+msgstr "Lorsque l’en-tête d’une page affiche un bouton pour chaque titre de la page, cette section n’en aura pas."
 
 #. Default: "Left"
 #: components/Blocks/_shared/messages

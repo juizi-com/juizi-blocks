@@ -5,6 +5,7 @@ import { juiziBlocks } from '../blocks';
 import { registerJuiziBlocks, registerThemedBlocks } from '../settings/runtime';
 import { withEditorLanguage } from '../editorLanguage/EditorLanguage';
 import { JUIZI_GROUP } from './group';
+import { WITHOUT_TITLES, withLeaveOutField } from './headerButtons';
 import ReorderList, {
   ITEM_POSITION,
   ItemPosition,
@@ -66,6 +67,8 @@ export default function install(config: ConfigType) {
       schemaEnhancer,
       isConfigured ? hideStylingUntilConfigured(isConfigured) : undefined,
     ].filter(Boolean);
+    // "Leave out of the page header's buttons" (config/headerButtons.js)
+    const leaveOut = !!block.juiziSchema && !WITHOUT_TITLES.includes(block.id);
     blocksConfig[block.id] = {
       security: { addPermission: [], view: [] },
       group: JUIZI_GROUP,
@@ -73,6 +76,9 @@ export default function install(config: ConfigType) {
       // list in Volto, not based on what editors actually use).
       mostUsed: false,
       ...block,
+      ...(leaveOut
+        ? { juiziSchema: withLeaveOutField(block.juiziSchema) }
+        : {}),
       // The dashboard's "Editing language" (editorLanguage/)
       edit: withEditorLanguage(block.edit),
       schemaEnhancer: enhancers.length

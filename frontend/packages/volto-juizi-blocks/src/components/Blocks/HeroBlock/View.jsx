@@ -21,7 +21,11 @@ import { formatDate } from '../_shared/format';
 import shared from '../_shared/messages';
 import { cssString } from '../_shared/i18n';
 import messages from './messages';
-import { isSectionHeading, tocContainer } from './tocHeadings';
+import {
+  isSectionHeading,
+  sectionPreheader,
+  tocContainer,
+} from './tocHeadings';
 import { Pause, Play } from 'lucide-react';
 import './style.css';
 
@@ -171,6 +175,7 @@ function useBlockLayoutHeadingTOC({
   selfBlockId,
   useH2,
   useH3,
+  usePreheaders,
   selfRef,
 }) {
   const [entries, setEntries] = useState([]);
@@ -222,7 +227,11 @@ function useBlockLayoutHeadingTOC({
           const text = headingText(el);
           if (!text) return null;
           if (!el.id) el.id = slugifyHeadingText(text, seen);
-          return { id: el.id, title: text };
+          // Same link; the label is the text above the title when the
+          // editor chose that and the section has some.
+          const preheader = usePreheaders && sectionPreheader(el);
+          const label = (preheader && headingText(preheader)) || text;
+          return { id: el.id, title: label };
         })
         .filter(Boolean);
 
@@ -234,9 +243,16 @@ function useBlockLayoutHeadingTOC({
 
     scan();
     const observer = new MutationObserver(scan);
-    observer.observe(container, { childList: true, subtree: true });
+    // Class changes too: "Leave out of the page header’s buttons" only
+    // changes a block's class.
+    observer.observe(container, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class'],
+    });
     return () => observer.disconnect();
-  }, [enabled, selfBlockId, useH2, useH3, selfRef]);
+  }, [enabled, selfBlockId, useH2, useH3, usePreheaders, selfRef]);
 
   return entries;
 }
@@ -701,6 +717,7 @@ const View = (props) => {
     selfBlockId,
     useH2: data.useH2 ?? true,
     useH3: data.useH3 ?? true,
+    usePreheaders: data.tocLabels === 'preheader',
     selfRef,
   });
 

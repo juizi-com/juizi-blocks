@@ -1,4 +1,9 @@
-import { isSectionHeading, tocContainer } from './tocHeadings';
+import {
+  LEFT_OUT_MARKER,
+  isSectionHeading,
+  sectionPreheader,
+  tocContainer,
+} from './tocHeadings';
 
 const page = (html) => {
   document.body.innerHTML = html;
@@ -126,5 +131,47 @@ describe('Hero TOC: where it looks', () => {
     expect(tocContainer(document.getElementById('hero'), hasOther).id).toBe(
       'inner',
     );
+  });
+});
+
+describe('Hero TOC: left-out blocks and preheader labels', () => {
+  it('skips headings in a block an editor left out, and only that block', () => {
+    const h = page(`
+      <div class="blocks-group-wrapper">
+        <div class="block contentRow"><section><h2>Partners</h2></section><span hidden ${LEFT_OUT_MARKER}></span></div>
+        <div class="block contentRow"><section><h2>Our work</h2></section></div>
+      </div>`);
+    expect(isSectionHeading(h('Partners'))).toBe(false);
+    expect(isSectionHeading(h('Our work'))).toBe(true);
+  });
+
+  it("finds a block's own preheader, not a card's", () => {
+    const h = page(`
+      <div class="block contentRow">
+        <div class="content-row__preheader juizi-preheader">FLN framework</div>
+        <h2 class="content-row__heading">How the programme works</h2>
+        <div class="content-row-item"><p class="juizi-preheader juizi-preheader--item">Card</p><h3>One</h3></div>
+        <div class="content-row-item"><p class="juizi-preheader juizi-preheader--item">Card</p><h3>Two</h3></div>
+      </div>`);
+    expect(sectionPreheader(h('How the programme works')).textContent).toBe(
+      'FLN framework',
+    );
+  });
+
+  it('has no preheader for a block without one or a typed heading', () => {
+    const h = page(`
+      <div class="block contentRow"><h2>No label</h2></div>
+      <div class="block slate"><h2>Typed</h2></div>`);
+    expect(sectionPreheader(h('No label'))).toBe(null);
+    expect(sectionPreheader(h('Typed'))).toBe(null);
+  });
+
+  it("doesn't take a nested block's preheader", () => {
+    const h = page(`
+      <div class="block columnsBlock"><h2>Outer</h2>
+        <div class="block juiziHero"><div class="juizi-preheader">Inner</div><h2>Inner title</h2></div>
+      </div>`);
+    expect(sectionPreheader(h('Outer'))).toBe(null);
+    expect(sectionPreheader(h('Inner title')).textContent).toBe('Inner');
   });
 });
