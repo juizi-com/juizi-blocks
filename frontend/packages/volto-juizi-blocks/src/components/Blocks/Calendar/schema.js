@@ -4,11 +4,14 @@ import { getPaddingChoices } from '../_shared/choices';
 import { translator } from '../_shared/i18n';
 import shared from '../_shared/messages';
 import { BLOCK_TYPE } from './colours';
-import { isFeed, upgradeItem } from './items';
+import { SESSION_LISTS, isFeed, upgradeItem } from './items';
 import messages from './messages';
 
 export const WIDGET = 'juiziCalendarChoices';
 export const ITEMS_WIDGET = 'juiziCalendarItems';
+// A rule's colour: the one its tech event gives the track, level or
+// audience (the server looks it up; see calendar/techevent.py).
+export const FROM_EVENT = 'techevent';
 
 /** An event type's fields: each step appears once the one before is done. */
 export const itemFields = (raw = {}) => {
@@ -28,6 +31,8 @@ export const itemFields = (raw = {}) => {
 
 export const extendItem = (schema, raw = {}) => {
   const item = upgradeItem(raw);
+  const { color } = schema.properties;
+  const fromEvent = SESSION_LISTS.includes(item.filterBy) && color?.fromEvent;
   return {
     ...schema,
     fieldsets: [{ ...schema.fieldsets[0], fields: itemFields(item) }],
@@ -36,6 +41,13 @@ export const extendItem = (schema, raw = {}) => {
       techEvent: { ...schema.properties.techEvent, rule: item },
       filterBy: { ...schema.properties.filterBy, rule: item },
       values: { ...schema.properties.values, rule: item },
+      ...(fromEvent && {
+        color: {
+          ...color,
+          description: color.fromEventHelp,
+          choices: [fromEvent, ...color.choices],
+        },
+      }),
     },
   };
 };
@@ -80,6 +92,9 @@ const itemSchema = (t, colours) => ({
       title: t(messages.color),
       description: t(messages.colorHelp),
       choices: getColorChoices(colours),
+      // Offered on rules that pick tracks, levels or audiences (extendItem).
+      fromEvent: [FROM_EVENT, t(messages.colorFromEvent)],
+      fromEventHelp: t(messages.colorFromEventHelp),
     },
   },
   required: [],

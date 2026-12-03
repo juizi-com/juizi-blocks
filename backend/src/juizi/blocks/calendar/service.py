@@ -9,6 +9,7 @@ GET, PATCH /@juizi-calendar-settings                    what the site owner
 """
 
 from juizi.blocks.calendar import data
+from juizi.blocks.calendar import setup
 from juizi.blocks.calendar import siteconfig
 from juizi.blocks.calendar import taxonomy
 from juizi.blocks.calendar import techevent
@@ -259,5 +260,10 @@ class CalendarSettingsPatch(CalendarService):
         except siteconfig.CalendarConfigError as error:
             return self.fail(400, str(error))
         if kinds is not None:
+            before = set(siteconfig.available_types(self.context))
             siteconfig.set_available(self.context, kinds)
+            # Events already on the site join calendars when their kind is
+            # first switched on (the index may predate them).
+            if set(kinds) - before:
+                setup.index_events()
         return settings_data(self.context, self.request)

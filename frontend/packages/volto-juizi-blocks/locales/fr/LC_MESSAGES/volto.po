@@ -139,6 +139,7 @@ msgstr "Ajoutez un lien"
 
 #. Default: "Advanced"
 #: components/Blocks/_shared/messages
+#: config/headerButtons
 msgid "juizi-advanced"
 msgstr "Avancé"
 
@@ -361,6 +362,16 @@ msgstr "Comme le site"
 #: components/Blocks/Calendar/messages
 msgid "juizi-calendar-color"
 msgstr "Couleur"
+
+#. Default: "The tech event's colour"
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-color-from-event"
+msgstr "La couleur de l’événement technique"
+
+#. Default: "Optional. Left empty, a colour is picked for you. \"The tech event's colour\" is the colour the tech event gives the first one picked here."
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-color-from-event-help"
+msgstr "Facultatif. Laissé vide, une couleur est choisie pour vous. « La couleur de l’événement technique » est la couleur que l’événement technique donne au premier choisi ici."
 
 #. Default: "Optional. Left empty, a colour is picked for you."
 #: components/Blocks/Calendar/messages
@@ -621,6 +632,26 @@ msgstr "aucun événement affiché"
 #: components/Blocks/Calendar/messages
 msgid "juizi-calendar-not-offered"
 msgstr "plus proposé"
+
+#. Default: "Your site administrator needs to switch on the kinds of event calendars may show, in Site Setup › Juizi Blocks › Calendar. Until then this calendar doesn’t appear on the page."
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-editor"
+msgstr "L’administrateur du site doit activer les types d’événement que les calendriers peuvent afficher, dans Configuration du site › Juizi Blocks › Calendrier. D’ici là, ce calendrier n’apparaît pas sur la page."
+
+#. Default: "Open the Calendar settings (new tab)"
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-link"
+msgstr "Ouvrir les réglages du calendrier (nouvel onglet)"
+
+#. Default: "Switch on the kinds of event calendars may show, in Site Setup › Juizi Blocks › Calendar. Until then this calendar doesn’t appear on the page."
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-manager"
+msgstr "Activez les types d’événement que les calendriers peuvent afficher, dans Configuration du site › Juizi Blocks › Calendrier. D’ici là, ce calendrier n’apparaît pas sur la page."
+
+#. Default: "This calendar has no events to show yet"
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-title"
+msgstr "Ce calendrier n’a encore aucun événement à afficher"
 
 #. Default: "Other events"
 #: components/Blocks/Calendar/messages
@@ -2357,10 +2388,10 @@ msgstr "Les conférences, keynotes et formations peuvent aussi être choisies pa
 msgid "juizi-dashboard-calendar-sorted-by"
 msgstr "peuvent être choisis par {lists}"
 
-#. Default: "The Events calendar is switched off on this site. Switch it on in the Blocks tab and save. Events then get a “Calendar entry only” tick box, and you can choose here what calendars may show."
+#. Default: "The Events calendar is switched off on this site. Switch it on in the Blocks tab and save, then choose here what calendars may show."
 #: components/Dashboard/messages
 msgid "juizi-dashboard-calendar-switched-off"
-msgstr "L’Events calendar est désactivé sur ce site. Activez-le dans l’onglet Blocs et enregistrez. Les événements auront alors une case « Calendar entry only », et vous pourrez choisir ici ce que les calendriers peuvent afficher."
+msgstr "L’Events calendar est désactivé sur ce site. Activez-le dans l’onglet Blocs et enregistrez, puis choisissez ici ce que les calendriers peuvent afficher."
 
 #. Default: "on {kinds}"
 #: components/Dashboard/messages

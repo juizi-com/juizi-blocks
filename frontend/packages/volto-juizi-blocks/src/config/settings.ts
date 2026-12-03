@@ -9,6 +9,7 @@ import {
   setRuntimeSettings,
 } from '../settings';
 import SettingsLoader from '../components/SettingsLoader';
+import { applyInitialSettingsExtender } from './initialSettings';
 import Dashboard from '../components/Dashboard/Dashboard';
 import paletteSVG from '@plone/volto/icons/paint.svg';
 import voltoLanguages from '@plone/volto/constants/Languages.cjs';
@@ -102,6 +103,13 @@ export default function install(config: ConfigType) {
     },
   ];
 
+  // In the browser, apply the settings the server rendered with once every
+  // add-on is configured (config/initialSettings.ts).
+  config.settings.storeExtenders = [
+    ...(config.settings.storeExtenders || []),
+    applyInitialSettingsExtender,
+  ];
+
   config.settings.appExtras = [
     ...(config.settings.appExtras || []),
     { match: '', component: SettingsLoader, props: {} },
@@ -119,17 +127,4 @@ export default function install(config: ConfigType) {
   };
 
   return config;
-}
-
-/** Applies the settings the app starts with. Call after the blocks are
- * registered. In the browser that is the state the server rendered with;
- * otherwise the add-on starts inactive until the backend says it is
- * installed. */
-export function applyInitialSettings() {
-  const state =
-    typeof window !== 'undefined'
-      ? (window as any).__data?.juiziBlocksSettings
-      : undefined;
-  setInstalled(state?.installed === true);
-  if (state?.installed === true) setRuntimeSettings(state.data);
 }

@@ -154,6 +154,24 @@ export default defineMessages({
     defaultMessage:
       '{count, plural, one {# event type isn’t finished, so visitors don’t see it. Choose what goes in it in the sidebar.} other {# event types aren’t finished, so visitors don’t see them. Choose what goes in them in the sidebar.}}',
   },
+  notReadyTitle: {
+    id: 'juizi-calendar-not-ready-title',
+    defaultMessage: 'This calendar has no events to show yet',
+  },
+  notReadyManager: {
+    id: 'juizi-calendar-not-ready-manager',
+    defaultMessage:
+      'Switch on the kinds of event calendars may show, in Site Setup › Juizi Blocks › Calendar. Until then this calendar doesn’t appear on the page.',
+  },
+  notReadyEditor: {
+    id: 'juizi-calendar-not-ready-editor',
+    defaultMessage:
+      'Your site administrator needs to switch on the kinds of event calendars may show, in Site Setup › Juizi Blocks › Calendar. Until then this calendar doesn’t appear on the page.',
+  },
+  notReadyLink: {
+    id: 'juizi-calendar-not-ready-link',
+    defaultMessage: 'Open the Calendar settings (new tab)',
+  },
   noItemsHint: {
     id: 'juizi-calendar-no-items-hint',
     defaultMessage:
@@ -290,6 +308,15 @@ export default defineMessages({
   colorHelp: {
     id: 'juizi-calendar-color-help',
     defaultMessage: 'Optional. Left empty, a colour is picked for you.',
+  },
+  colorFromEvent: {
+    id: 'juizi-calendar-color-from-event',
+    defaultMessage: "The tech event's colour",
+  },
+  colorFromEventHelp: {
+    id: 'juizi-calendar-color-from-event-help',
+    defaultMessage:
+      'Optional. Left empty, a colour is picked for you. "The tech event\'s colour" is the colour the tech event gives the first one picked here.',
   },
   showOther: {
     id: 'juizi-calendar-show-other',

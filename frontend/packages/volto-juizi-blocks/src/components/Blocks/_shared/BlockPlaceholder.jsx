@@ -6,11 +6,17 @@
  *   blockClass — the block's root class, so block CSS can still scope it
  *   prompt     — the instruction to show
  *   modes      — optional [{ name, description }] listing the choices
+ *   children   — optional, after the prompt and modes (a link, say)
  */
 import React from 'react';
 import './block-placeholder.css';
 
-const BlockPlaceholder = ({ blockClass = '', prompt, modes = [] }) => (
+const BlockPlaceholder = ({
+  blockClass = '',
+  prompt,
+  modes = [],
+  children,
+}) => (
   <div
     className={`block-placeholder ${blockClass} ${blockClass}--placeholder`.trim()}
   >
@@ -26,6 +32,7 @@ const BlockPlaceholder = ({ blockClass = '', prompt, modes = [] }) => (
           ))}
         </ul>
       )}
+      {children}
     </div>
   </div>
 );
