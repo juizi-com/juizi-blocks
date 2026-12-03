@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-12-03T05:32:35.171Z\n"
+"POT-Creation-Date: 2026-12-03T06:54:09.009Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -358,6 +358,16 @@ msgstr ""
 #. Default: "Colour"
 #: components/Blocks/Calendar/messages
 msgid "juizi-calendar-color"
+msgstr ""
+
+#. Default: "The tech event's colour"
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-color-from-event"
+msgstr ""
+
+#. Default: "Optional. Left empty, a colour is picked for you. \"The tech event's colour\" is the colour the tech event gives the first one picked here."
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-color-from-event-help"
 msgstr ""
 
 #. Default: "Optional. Left empty, a colour is picked for you."

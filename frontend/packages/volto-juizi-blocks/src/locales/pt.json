@@ -68,6 +68,8 @@
   "juizi-calendar-all-events": "Todos os eventos",
   "juizi-calendar-as-the-site": "Como o site",
   "juizi-calendar-color": "Cor",
+  "juizi-calendar-color-from-event": "A cor do evento técnico",
+  "juizi-calendar-color-from-event-help": "Opcional. Se ficar vazio, é escolhida uma cor por si. «A cor do evento técnico» é a cor que o evento técnico atribui ao primeiro escolhido aqui.",
   "juizi-calendar-color-help": "Opcional. Se deixar vazio, é escolhida uma cor automaticamente.",
   "juizi-calendar-copy-failed": "Não foi possível copiar. Selecione a ligação e copie-a.",
   "juizi-calendar-copy-link": "Copiar ligação",

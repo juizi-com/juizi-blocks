@@ -363,6 +363,16 @@ msgstr "Soos die werf"
 msgid "juizi-calendar-color"
 msgstr "Kleur"
 
+#. Default: "The tech event's colour"
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-color-from-event"
+msgstr "Die tegniese geleentheid se kleur"
+
+#. Default: "Optional. Left empty, a colour is picked for you. \"The tech event's colour\" is the colour the tech event gives the first one picked here."
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-color-from-event-help"
+msgstr "Opsioneel. Leeg gelaat, word ’n kleur vir jou gekies. "Die tegniese geleentheid se kleur" is die kleur wat die tegniese geleentheid aan die eerste een gee wat hier gekies is."
+
 #. Default: "Optional. Left empty, a colour is picked for you."
 #: components/Blocks/Calendar/messages
 msgid "juizi-calendar-color-help"

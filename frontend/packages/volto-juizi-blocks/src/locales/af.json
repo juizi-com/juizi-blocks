@@ -68,6 +68,8 @@
   "juizi-calendar-all-events": "Alle geleenthede",
   "juizi-calendar-as-the-site": "Soos die werf",
   "juizi-calendar-color": "Kleur",
+  "juizi-calendar-color-from-event": "Die tegniese geleentheid se kleur",
+  "juizi-calendar-color-from-event-help": "Opsioneel. Leeg gelaat, word ’n kleur vir jou gekies. \"Die tegniese geleentheid se kleur\" is die kleur wat die tegniese geleentheid aan die eerste een gee wat hier gekies is.",
   "juizi-calendar-color-help": "Opsioneel. As jy dit leeg laat, word ’n kleur vir jou gekies.",
   "juizi-calendar-copy-failed": "Kon nie kopieer nie. Kies die skakel en kopieer dit self.",
   "juizi-calendar-copy-link": "Kopieer skakel",

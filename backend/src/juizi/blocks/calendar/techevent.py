@@ -10,6 +10,7 @@ from Products.CMFCore.utils import getToolByName
 from zope.i18n import translate
 
 import pytz
+import re
 
 
 try:
@@ -34,6 +35,9 @@ TERMS = {
 # Time between sessions. On a month they would push the sessions out of
 # sight, so they only show under an event type that asks for them.
 ROUTINE = ("Break", "Slot")
+# A rule's colour that means "the colour the tech event gives its term".
+FROM_EVENT = "techevent"
+HEX = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
 
 
 def is_slot(obj) -> bool:
@@ -111,6 +115,24 @@ def term_titles(context, index: str) -> dict:
             if row.get("id"):
                 titles.setdefault(row["id"], row.get("title") or row["id"])
     return titles
+
+
+def term_colours(context, index: str, path: str = "") -> dict:
+    """The colours tech events give their tracks, levels or audiences: id →
+    hex. A term in more than one tech event takes the colour of the one at
+    ``path`` first, else of the first found. Rooms have none."""
+    if IEventRoot is None or not TERMS.get(index):
+        return {}
+    roots = event_roots(context)
+    if path:
+        roots.sort(key=lambda root: "/".join(root.getPhysicalPath()) != path)
+    colours = {}
+    for root in roots:
+        for row in getattr(root, TERMS[index], None) or ():
+            colour = (row.get("color") or "").strip()
+            if row.get("id") and HEX.match(colour):
+                colours.setdefault(row["id"], colour)
+    return colours
 
 
 def index_title(index: str, request) -> str:

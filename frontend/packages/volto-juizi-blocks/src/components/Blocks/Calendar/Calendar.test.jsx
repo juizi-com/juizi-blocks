@@ -5,7 +5,7 @@ import { addMonths, addMonthsToDay, monthWeeks } from './dates';
 import { buildDays, filterEvents } from './events';
 import { accentColour, INK, typeStyle } from './colours';
 import { isFinished, nameItems, tidyWhat, upgradeItem } from './items';
-import calendarSchema, { extendItem, itemFields } from './schema';
+import calendarSchema, { FROM_EVENT, extendItem, itemFields } from './schema';
 import { clearStale, move } from './ItemsWidget';
 import {
   asksTechEvent,
@@ -552,6 +552,23 @@ describe('sidebar', () => {
         extendItem(item, rule).fieldsets[0].fields.forEach((field) =>
           expect(item.properties[field]).toBeTruthy(),
         ),
+    );
+  });
+
+  it("offers the tech event's colour only on rules picking sessions", () => {
+    const item = calendarSchema({ data: { items: [{}] } }).properties.items
+      .schema;
+    const values = (rule) =>
+      extendItem(item, rule).properties.color.choices.map(([value]) => value);
+    expect(values({ filterBy: 'session_track', values: ['a1'] })[0]).toBe(
+      FROM_EVENT,
+    );
+    expect(values({ filterBy: 'session_audience' })[0]).toBe(FROM_EVENT);
+    expect(values({ filterBy: 'tags' })).not.toContain(FROM_EVENT);
+    expect(values({ what: ['feed'] })).not.toContain(FROM_EVENT);
+    // Older rules (source: session) too.
+    expect(values({ source: 'session', sessionList: 'session_level' })[0]).toBe(
+      FROM_EVENT,
     );
   });
 

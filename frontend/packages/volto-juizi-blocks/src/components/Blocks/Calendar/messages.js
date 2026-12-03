@@ -309,6 +309,15 @@ export default defineMessages({
     id: 'juizi-calendar-color-help',
     defaultMessage: 'Optional. Left empty, a colour is picked for you.',
   },
+  colorFromEvent: {
+    id: 'juizi-calendar-color-from-event',
+    defaultMessage: "The tech event's colour",
+  },
+  colorFromEventHelp: {
+    id: 'juizi-calendar-color-from-event-help',
+    defaultMessage:
+      'Optional. Left empty, a colour is picked for you. "The tech event\'s colour" is the colour the tech event gives the first one picked here.',
+  },
   showOther: {
     id: 'juizi-calendar-show-other',
     defaultMessage: 'Show other events',

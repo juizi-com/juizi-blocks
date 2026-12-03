@@ -363,6 +363,16 @@ msgstr "Como o site"
 msgid "juizi-calendar-color"
 msgstr "Cor"
 
+#. Default: "The tech event's colour"
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-color-from-event"
+msgstr "A cor do evento técnico"
+
+#. Default: "Optional. Left empty, a colour is picked for you. \"The tech event's colour\" is the colour the tech event gives the first one picked here."
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-color-from-event-help"
+msgstr "Opcional. Se ficar vazio, é escolhida uma cor por si. «A cor do evento técnico» é a cor que o evento técnico atribui ao primeiro escolhido aqui."
+
 #. Default: "Optional. Left empty, a colour is picked for you."
 #: components/Blocks/Calendar/messages
 msgid "juizi-calendar-color-help"

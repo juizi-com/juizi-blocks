@@ -86,6 +86,18 @@ def item_label(context, item, link: str) -> str:
     return ", ".join(titles.get(value, value) for value in item.values)
 
 
+def item_colour(context, item) -> str:
+    """The colour the editor picked. "The tech event's colour" is that of the
+    rule's first term the tech event colours; without one, none (the
+    calendar picks one)."""
+    if item.color != techevent.FROM_EVENT:
+        return item.color
+    if item.source != "session":
+        return ""
+    colours = techevent.term_colours(context, item.taxonomy, item.path)
+    return next((colours[value] for value in item.values if value in colours), "")
+
+
 def in_editors_order(entries: list, types: list, tz) -> list:
     rank = {kind["id"]: position for position, kind in enumerate(types)}
 
@@ -163,7 +175,7 @@ def month_data(
         {
             "id": item.id,
             "label": item_label(context, item, links.get(item.id, "")),
-            "color": item.color,
+            "color": item_colour(context, item),
         }
         for item in options.items
     ]
