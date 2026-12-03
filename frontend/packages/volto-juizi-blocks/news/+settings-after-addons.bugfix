@@ -1,0 +1,1 @@
+Site colours and themes: pages no longer lose their server-rendered HTML when Volto Light Theme is listed after this add-on. The saved settings are now applied in the browser once every add-on is configured, so the first render matches the server's.
