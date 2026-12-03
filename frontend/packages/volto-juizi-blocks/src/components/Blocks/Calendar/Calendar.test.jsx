@@ -50,6 +50,10 @@ jest.mock('../../BlockEdit/BlockEdit', () => ({
   default: () => () => null,
   schemaData: (args) => args.data || {},
 }));
+let mockCanManage = false;
+jest.mock('../../../settings/hooks', () => ({
+  useJuiziBlocksSettings: () => ({ can_manage: mockCanManage }),
+}));
 jest.mock('../_shared/BlockWrapper', () => ({ children }) => (
   <div className="block">{children}</div>
 ));
@@ -400,6 +404,42 @@ describe('view', () => {
       }),
     ).toBe('/en/events');
     expect(pagePath({ pathname: '/events/edit' })).toBe('/events');
+  });
+});
+
+describe('a site with no kind of event switched on', () => {
+  const notReady = { ...BLOCK, calendarData: { ...MONTH, ready: false } };
+  beforeEach(() => {
+    mockGet.mockResolvedValue({ ...MONTH, ready: false });
+    mockPost.mockResolvedValue({ ...MONTH, ready: false });
+  });
+  afterEach(() => {
+    mockCanManage = false;
+  });
+
+  it('shows visitors nothing', async () => {
+    const { container } = await show(notReady);
+    expect(container.querySelector('.juizi-calendar')).toBeNull();
+    expect(container.textContent).toBe('');
+  });
+
+  it('tells an editor their administrator needs to switch kinds on', async () => {
+    const { container } = await show(notReady, { isEditMode: true });
+    expect(container.textContent).toMatch(/no events to show yet/);
+    expect(container.textContent).toMatch(/site administrator needs to/);
+    expect(container.querySelector('a')).toBeNull();
+  });
+
+  it('gives a Manager a link to the Calendar settings', async () => {
+    mockCanManage = true;
+    await show(notReady, { isEditMode: true });
+    const link = screen.getByRole('link', {
+      name: /Open the Calendar settings/,
+    });
+    expect(link.getAttribute('href')).toBe(
+      '/controlpanel/juizi-blocks#calendar',
+    );
+    expect(link.getAttribute('target')).toBe('_blank');
   });
 });
 

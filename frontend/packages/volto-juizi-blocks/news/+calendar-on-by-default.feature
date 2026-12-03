@@ -1,0 +1,1 @@
+Events calendar: offered to editors from the start instead of waiting for the dashboard switch. Until a Manager switches on kinds of event in Site Setup › Juizi Blocks › Calendar, the block shows editors a placeholder saying so (Managers get a link to the Calendar tab) and visitors see nothing.

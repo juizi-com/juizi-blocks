@@ -4,6 +4,7 @@ from datetime import date
 from datetime import datetime
 from datetime import timedelta
 from juizi.blocks.calendar import OTHER
+from juizi.blocks.calendar import siteconfig
 from juizi.blocks.calendar import store
 from juizi.blocks.calendar import taxonomy
 from juizi.blocks.calendar import techevent
@@ -182,4 +183,8 @@ def month_data(
         # For editors only: their preview is what may read unsaved settings.
         "stale": stale_feeds(links) if allow_unsaved else [],
         "next": next_date,
+        # False until the site owner switches on a kind of event and the
+        # block has no other calendar to show: the page leaves it out and
+        # editors are told what to do.
+        "ready": bool(options.feed_items or siteconfig.available_types(context)),
     }

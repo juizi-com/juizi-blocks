@@ -469,7 +469,7 @@ export default defineMessages({
   calendarSwitchedOff: {
     id: 'juizi-dashboard-calendar-switched-off',
     defaultMessage:
-      'The Events calendar is switched off on this site. Switch it on in the Blocks tab and save. Events then get a “Calendar entry only” tick box, and you can choose here what calendars may show.',
+      'The Events calendar is switched off on this site. Switch it on in the Blocks tab and save, then choose here what calendars may show.',
   },
   calendarSaveToSwitchOn: {
     id: 'juizi-dashboard-calendar-save-to-switch-on',

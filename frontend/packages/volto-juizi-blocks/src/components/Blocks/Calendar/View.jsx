@@ -15,6 +15,7 @@ import { flattenToAppURL, getBaseUrl } from '@plone/volto/helpers/Url/Url';
 import config from '@plone/volto/registry';
 import { getColorTextStyle, isColorDark } from '../../../config/colors';
 import BlockErrorBoundary from '../_shared/BlockErrorBoundary';
+import BlockPlaceholder from '../_shared/BlockPlaceholder';
 import BlockWrapper from '../_shared/BlockWrapper';
 import EditHint from '../_shared/EditHint';
 import { blockAnchorId } from '../_shared/anchors';
@@ -46,6 +47,7 @@ import { isFinished } from './items';
 import messages from './messages';
 import SubscribeMenu from './SubscribeMenu';
 import useCalendar from './useCalendar';
+import { useJuiziBlocksSettings } from '../../../settings/hooks';
 
 import './calendar.scss';
 
@@ -114,6 +116,7 @@ const Calendar = (props) => {
   const focusDay = useRef('');
   const toAnnounce = useRef('');
 
+  const canManage = useJuiziBlocksSettings()?.can_manage === true;
   const { month, result, shared, failed, loading, retry } = useCalendar({
     path,
     blockId,
@@ -358,6 +361,35 @@ const Calendar = (props) => {
     .filter(Boolean);
   const anyFeedFailed = !!result?.failed?.length;
   const stale = isEdit ? result?.stale || [] : [];
+
+  // No kind of event switched on yet (and no other calendar in the block):
+  // nothing for visitors; editors learn who switches them on, and where.
+  if (result?.ready === false) {
+    if (!isEdit) return null;
+    return (
+      <BlockPlaceholder
+        blockClass="juizi-calendar"
+        prompt={intl.formatMessage(messages.notReadyTitle)}
+      >
+        <p className="juizi-calendar__not-ready">
+          {intl.formatMessage(
+            canManage ? messages.notReadyManager : messages.notReadyEditor,
+          )}
+        </p>
+        {canManage && (
+          <p className="juizi-calendar__not-ready">
+            <a
+              href="/controlpanel/juizi-blocks#calendar"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {intl.formatMessage(messages.notReadyLink)}
+            </a>
+          </p>
+        )}
+      </BlockPlaceholder>
+    );
+  }
 
   let next = null;
   if (result && !inScope.length) {

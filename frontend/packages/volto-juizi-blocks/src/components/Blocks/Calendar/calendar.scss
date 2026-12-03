@@ -1001,3 +1001,18 @@
 .q.container .juizi-calendar.juizi-calendar {
   --calendar-unit: var(--juizi-calendar-unit, calc(1rem * 8 / 9));
 }
+
+// Placeholder until kinds of event are switched on (View.jsx)
+.juizi-calendar--placeholder .juizi-calendar__not-ready {
+  margin: 0 0 0.75rem;
+  font-weight: 400;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  a {
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}

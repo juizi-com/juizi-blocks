@@ -141,6 +141,7 @@ msgstr "Añada un enlace"
 
 #. Default: "Advanced"
 #: components/Blocks/_shared/messages
+#: config/headerButtons
 msgid "juizi-advanced"
 msgstr "Avanzado"
 
@@ -623,6 +624,26 @@ msgstr "ningún evento mostrado"
 #: components/Blocks/Calendar/messages
 msgid "juizi-calendar-not-offered"
 msgstr "ya no se ofrece"
+
+#. Default: "Your site administrator needs to switch on the kinds of event calendars may show, in Site Setup › Juizi Blocks › Calendar. Until then this calendar doesn’t appear on the page."
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-editor"
+msgstr "La administración del sitio tiene que activar los tipos de evento que pueden mostrar los calendarios, en Configuración del sitio › Juizi Blocks › Calendario. Hasta entonces, este calendario no aparece en la página."
+
+#. Default: "Open the Calendar settings (new tab)"
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-link"
+msgstr "Abrir los ajustes del calendario (nueva pestaña)"
+
+#. Default: "Switch on the kinds of event calendars may show, in Site Setup › Juizi Blocks › Calendar. Until then this calendar doesn’t appear on the page."
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-manager"
+msgstr "Activa los tipos de evento que pueden mostrar los calendarios, en Configuración del sitio › Juizi Blocks › Calendario. Hasta entonces, este calendario no aparece en la página."
+
+#. Default: "This calendar has no events to show yet"
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-title"
+msgstr "Este calendario todavía no tiene eventos que mostrar"
 
 #. Default: "Other events"
 #: components/Blocks/Calendar/messages
@@ -2359,10 +2380,10 @@ msgstr "Las charlas, conferencias principales y formaciones también se pueden e
 msgid "juizi-dashboard-calendar-sorted-by"
 msgstr "se pueden elegir por {lists}"
 
-#. Default: "The Events calendar is switched off on this site. Switch it on in the Blocks tab and save. Events then get a “Calendar entry only” tick box, and you can choose here what calendars may show."
+#. Default: "The Events calendar is switched off on this site. Switch it on in the Blocks tab and save, then choose here what calendars may show."
 #: components/Dashboard/messages
 msgid "juizi-dashboard-calendar-switched-off"
-msgstr "El Events calendar está desactivado en este sitio. Actívalo en la pestaña Bloques y guarda. Los eventos tendrán entonces una casilla “Calendar entry only”, y aquí podrás elegir qué pueden mostrar los calendarios."
+msgstr "El Events calendar está desactivado en este sitio. Actívalo en la pestaña Bloques y guarda; luego elige aquí qué pueden mostrar los calendarios."
 
 #. Default: "on {kinds}"
 #: components/Dashboard/messages

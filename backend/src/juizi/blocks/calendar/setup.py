@@ -1,9 +1,14 @@
 """Setting up the Events calendar on a site.
 
-The block is off by default, and a site that doesn't use it is left alone:
-installing or upgrading only adds an empty catalog index and column. The
-"Calendar entry only" tick box on events, and indexing the events, wait
-until the site owner switches the block on in the dashboard (``activate``).
+The block is offered to editors from the start, but shows nothing until
+the site owner switches on kinds of event in the dashboard's Calendar tab
+(``siteconfig.set_available``, which also indexes the events). A site that
+never does is left alone: installing or upgrading only adds an empty
+catalog index and column.
+
+Up to 1.0.0b6 the block was off by default, and switching it on set every
+kind of event up at once (``activate``). Sites that did that keep their
+setup, and a reinstall repeats it for them only.
 """
 
 from juizi.blocks.calendar import BLOCK_TYPE
@@ -49,8 +54,9 @@ def index_events(context=None):
 
 
 def is_on(disabled_blocks, enabled_blocks) -> bool:
-    """Whether the block is switched on, given the dashboard's lists. Off by
-    default, so on means "in enabled_blocks and not in disabled_blocks"."""
+    """Whether the site switched the block on while it was off by default
+    (1.0.0b6 and earlier): "in enabled_blocks and not in disabled_blocks".
+    Such a site was set up with ``activate``."""
     return BLOCK_TYPE in (enabled_blocks or []) and BLOCK_TYPE not in (
         disabled_blocks or []
     )
@@ -65,12 +71,14 @@ def site_is_on() -> bool:
 
 
 def activate(context=None):
-    """The block has been switched on: let events appear in calendars."""
+    """Every kind of event in calendars, as switching the block on did up
+    to 1.0.0b6."""
     add_behavior()
     index_events()
 
 
 def install(context=None):
-    """Install and upgrade: only for a site that already uses the block."""
+    """Install and upgrade: only for a site that switched the block on
+    under the old default; everywhere else the Calendar tab does it."""
     if site_is_on():
         activate()

@@ -139,6 +139,7 @@ msgstr "Voeg ’n skakel by"
 
 #. Default: "Advanced"
 #: components/Blocks/_shared/messages
+#: config/headerButtons
 msgid "juizi-advanced"
 msgstr "Gevorderd"
 
@@ -621,6 +622,26 @@ msgstr "geen geleenthede gewys"
 #: components/Blocks/Calendar/messages
 msgid "juizi-calendar-not-offered"
 msgstr "nie meer aangebied nie"
+
+#. Default: "Your site administrator needs to switch on the kinds of event calendars may show, in Site Setup › Juizi Blocks › Calendar. Until then this calendar doesn’t appear on the page."
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-editor"
+msgstr "Jou werfadministrateur moet die soorte geleenthede aanskakel wat kalenders mag wys, in Werfopstelling › Juizi Blocks › Kalender. Tot dan verskyn hierdie kalender nie op die bladsy nie."
+
+#. Default: "Open the Calendar settings (new tab)"
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-link"
+msgstr "Maak die kalenderinstellings oop (nuwe oortjie)"
+
+#. Default: "Switch on the kinds of event calendars may show, in Site Setup › Juizi Blocks › Calendar. Until then this calendar doesn’t appear on the page."
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-manager"
+msgstr "Skakel die soorte geleenthede aan wat kalenders mag wys, in Werfopstelling › Juizi Blocks › Kalender. Tot dan verskyn hierdie kalender nie op die bladsy nie."
+
+#. Default: "This calendar has no events to show yet"
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-title"
+msgstr "Hierdie kalender het nog geen geleenthede om te wys nie"
 
 #. Default: "Other events"
 #: components/Blocks/Calendar/messages
@@ -1735,7 +1756,7 @@ msgstr "Beeldoorleg"
 #. Default: "A tint over the background image to keep text readable. Choose \"None\" for patterns and textures that already sit well behind text."
 #: components/Blocks/ContentRow/messages
 msgid "juizi-content-row-background-overlay-help"
-msgstr "'n Tint oor die agtergrondbeeld om teks leesbaar te hou. Kies \"Geen\" vir patrone en teksture wat reeds goed agter teks werk."
+msgstr "'n Tint oor die agtergrondbeeld om teks leesbaar te hou. Kies "Geen" vir patrone en teksture wat reeds goed agter teks werk."
 
 #. Default: "Background position"
 #: components/Blocks/ContentRow/messages
@@ -1880,7 +1901,7 @@ msgstr "Plaas die ikoon in ’n gekleurde sirkel. Los dit op Geen om die gewone 
 #. Default: "Choose \"No icon\" for a plain point with just a heading and text."
 #: components/Blocks/ContentRow/messages
 msgid "juizi-content-row-icon-help"
-msgstr "Kies \"Geen ikoon\" vir 'n eenvoudige punt met net 'n opskrif en teks."
+msgstr "Kies "Geen ikoon" vir 'n eenvoudige punt met net 'n opskrif en teks."
 
 #. Default: "Icon/number position"
 #: components/Blocks/ContentRow/messages
@@ -2357,10 +2378,10 @@ msgstr "Praatjies, hoofpraatjies en opleiding kan ook volgens hul tegnologiegele
 msgid "juizi-dashboard-calendar-sorted-by"
 msgstr "kan gekies word volgens {lists}"
 
-#. Default: "The Events calendar is switched off on this site. Switch it on in the Blocks tab and save. Events then get a “Calendar entry only” tick box, and you can choose here what calendars may show."
+#. Default: "The Events calendar is switched off on this site. Switch it on in the Blocks tab and save, then choose here what calendars may show."
 #: components/Dashboard/messages
 msgid "juizi-dashboard-calendar-switched-off"
-msgstr "Die Events calendar is op hierdie webwerf afgeskakel. Skakel dit aan in die Blokke-oortjie en stoor. Geleenthede kry dan ’n “Calendar entry only”-merkblokkie, en jy kan hier kies wat kalenders mag wys."
+msgstr "Die Events calendar is op hierdie werf afgeskakel. Skakel dit aan in die Blokke-oortjie en stoor, en kies dan hier wat kalenders mag wys."
 
 #. Default: "on {kinds}"
 #: components/Dashboard/messages
@@ -3330,7 +3351,7 @@ msgstr "Middel"
 #. Default: "Where the text sits beside a longer form. \"Top, stays in view\" keeps it on screen while the form scrolls. On phones the text is above the form."
 #: extensions/formBlock/messages
 msgid "juizi-form-side-align-help"
-msgstr "Waar die teks langs 'n langer vorm staan. \"Bo, bly sigbaar\" hou dit op die skerm terwyl die vorm rol. Op fone is die teks bo die vorm."
+msgstr "Waar die teks langs 'n langer vorm staan. "Bo, bly sigbaar" hou dit op die skerm terwyl die vorm rol. Op fone is die teks bo die vorm."
 
 #. Default: "Top, stays in view"
 #: extensions/formBlock/messages
@@ -4385,7 +4406,7 @@ msgstr "Laat leeg om die gekoppelde bladsy se titel te gebruik. ’n Knoppie son
 #. Default: "Choose a style that contrasts with your background colour. On a dark background, use a light colour — and vice versa. \"Text only\" shows the words underlined, without a box: good for a second, quieter link."
 #: components/Blocks/HeroBlock/messages
 msgid "juizi-hero-button-style-help"
-msgstr "Kies ’n styl wat met die agtergrondkleur kontrasteer. Op ’n donker agtergrond, gebruik ’n ligte kleur, en andersom. \"Net teks\" wys die woorde onderstreep, sonder ’n blokkie: goed vir ’n tweede, stiller skakel."
+msgstr "Kies ’n styl wat met die agtergrondkleur kontrasteer. Op ’n donker agtergrond, gebruik ’n ligte kleur, en andersom. "Net teks" wys die woorde onderstreep, sonder ’n blokkie: goed vir ’n tweede, stiller skakel."
 
 #. Default: "Buttons display"
 #: components/Blocks/HeroBlock/messages
@@ -4610,7 +4631,7 @@ msgstr "Beeldkant"
 #. Default: "Which side of the text the image sits on. On small screens it goes above or below the text instead (see \"On mobile\")."
 #: components/Blocks/HeroBlock/messages
 msgid "juizi-hero-side-image-position-help"
-msgstr "Aan watter kant van die teks die beeld staan. Op klein skerms gaan dit eerder bo of onder die teks (sien \"Op selfone\")."
+msgstr "Aan watter kant van die teks die beeld staan. Op klein skerms gaan dit eerder bo of onder die teks (sien "Op selfone")."
 
 #. Default: "Use smaller buttons"
 #: components/Blocks/HeroBlock/messages
@@ -5240,7 +5261,7 @@ msgstr "Vir alle vlakke. Laat leeg vir ’n omlynde knoppie wat teen elke kaart 
 #. Default: "Optional. For example \"Talk it through\". The button needs a link too."
 #: components/Blocks/PricingTiers/messages
 msgid "juizi-pricing-button-text-help"
-msgstr "Opsioneel. Byvoorbeeld \"Kom ons praat\". Die knoppie het ook ’n skakel nodig."
+msgstr "Opsioneel. Byvoorbeeld "Kom ons praat". Die knoppie het ook ’n skakel nodig."
 
 #. Default: "Card colour"
 #: components/Blocks/PricingTiers/messages
@@ -5325,7 +5346,7 @@ msgstr "Vir alle etikette. Laat leeg vir die gewone kleur. Elke vlak kan sy eie 
 #. Default: "Optional. A short word or two shown with the name, for example \"New\" or \"Most chosen\"."
 #: components/Blocks/PricingTiers/messages
 msgid "juizi-pricing-label-help"
-msgstr "Opsioneel. ’n Kort woord of twee wat saam met die naam gewys word, byvoorbeeld \"Nuut\" of \"Gewildste\"."
+msgstr "Opsioneel. ’n Kort woord of twee wat saam met die naam gewys word, byvoorbeeld "Nuut" of "Gewildste"."
 
 #. Default: "Swipe through the tiers on phones"
 #: components/Blocks/PricingTiers/messages
@@ -5345,7 +5366,7 @@ msgstr "Naam van die vlak"
 #. Default: "For example \"Essential\". Required."
 #: components/Blocks/PricingTiers/messages
 msgid "juizi-pricing-name-help"
-msgstr "Byvoorbeeld \"Noodsaaklik\". Verpligtend."
+msgstr "Byvoorbeeld "Noodsaaklik". Verpligtend."
 
 #. Default: "Plain (white)"
 #: components/Blocks/PricingTiers/messages
@@ -5360,7 +5381,7 @@ msgstr "Prys"
 #. Default: "Type it as it should appear, for example \"R 49 450\", \"R 950 / year\" or \"Let's talk\"."
 #: components/Blocks/PricingTiers/messages
 msgid "juizi-pricing-price-help"
-msgstr "Tik dit soos dit moet verskyn, byvoorbeeld \"R 49 450\", \"R 950 / jaar\" of \"Kom ons gesels\"."
+msgstr "Tik dit soos dit moet verskyn, byvoorbeeld "R 49 450", "R 950 / jaar" of "Kom ons gesels"."
 
 #. Default: "Price note"
 #: components/Blocks/PricingTiers/messages
@@ -5370,7 +5391,7 @@ msgstr "Prysnota"
 #. Default: "Optional. Small text under the price, for example \"incl. VAT\" or \"quoted per project\"."
 #: components/Blocks/PricingTiers/messages
 msgid "juizi-pricing-price-note-help"
-msgstr "Opsioneel. Klein teks onder die prys, byvoorbeeld \"BTW ingesluit\" of \"kwotasie per projek\"."
+msgstr "Opsioneel. Klein teks onder die prys, byvoorbeeld "BTW ingesluit" of "kwotasie per projek"."
 
 #. Default: "Show dots under the cards"
 #: components/Blocks/PricingTiers/messages
@@ -5380,7 +5401,7 @@ msgstr "Wys kolletjies onder die kaarte"
 #. Default: "Add your first tier in the sidebar, under \"Tiers\". Each tier becomes a price card."
 #: components/Blocks/PricingTiers/messages
 msgid "juizi-pricing-start"
-msgstr "Voeg jou eerste vlak in die kantbalk by, onder \"Vlakke\". Elke vlak word ’n pryskaart."
+msgstr "Voeg jou eerste vlak in die kantbalk by, onder "Vlakke". Elke vlak word ’n pryskaart."
 
 #. Default: "Start on the highlighted tier"
 #: components/Blocks/PricingTiers/messages

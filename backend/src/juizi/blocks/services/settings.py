@@ -20,7 +20,6 @@ can_manage:      GET only, read-only: whether the user asking may change
 """
 
 from AccessControl import getSecurityManager
-from juizi.blocks.calendar import setup as calendar_setup
 from juizi.blocks.interfaces import IJuiziBlocksSettings
 from juizi.blocks.settings import load_block_groups
 from juizi.blocks.settings import load_color_config
@@ -89,7 +88,6 @@ class SettingsPatch(Service):
             return self._error("Expected a JSON object")
 
         records = _records()
-        was_on = calendar_setup.is_on(records.disabled_blocks, records.enabled_blocks)
         try:
             block_lists = {
                 key: validate_block_ids(data[key], key)
@@ -136,13 +134,6 @@ class SettingsPatch(Service):
             records.color_config = json.dumps(color_config, indent=2)
         if print_config is not None:
             records.print_config = json.dumps(print_config, indent=2)
-
-        # Switching the calendar on is when events get its tick box and are
-        # indexed for it; a site that never uses it is left alone.
-        if not was_on and calendar_setup.is_on(
-            records.disabled_blocks, records.enabled_blocks
-        ):
-            calendar_setup.activate()
 
         return serialize_settings(self.context, records)
 
