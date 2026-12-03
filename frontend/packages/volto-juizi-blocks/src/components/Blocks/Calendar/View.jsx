@@ -10,6 +10,7 @@ import React, {
   useState,
 } from 'react';
 import cx from 'classnames';
+import Api from '@plone/volto/helpers/Api/Api';
 import { useIntl } from 'react-intl';
 import { flattenToAppURL, getBaseUrl } from '@plone/volto/helpers/Url/Url';
 import config from '@plone/volto/registry';
@@ -47,7 +48,6 @@ import { isFinished } from './items';
 import messages from './messages';
 import SubscribeMenu from './SubscribeMenu';
 import useCalendar from './useCalendar';
-import { useJuiziBlocksSettings } from '../../../settings/hooks';
 
 import './calendar.scss';
 
@@ -116,7 +116,6 @@ const Calendar = (props) => {
   const focusDay = useRef('');
   const toAnnounce = useRef('');
 
-  const canManage = useJuiziBlocksSettings()?.can_manage === true;
   const { month, result, shared, failed, loading, retry } = useCalendar({
     path,
     blockId,
@@ -124,6 +123,23 @@ const Calendar = (props) => {
     month: chosenMonth,
     isEdit,
   });
+
+  // Whether the editor may open the dashboard, asked only while the
+  // calendar waits for kinds of event (the settings in the store leave
+  // can_manage out).
+  const notReady = result?.ready === false;
+  const [canManage, setCanManage] = useState(false);
+  useEffect(() => {
+    if (!isEdit || !notReady) return undefined;
+    let live = true;
+    new Api()
+      .get('/@juizi-blocks-settings')
+      .then((settings) => live && setCanManage(settings?.can_manage === true))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [isEdit, notReady]);
 
   const types = useMemo(
     () =>
@@ -364,7 +380,7 @@ const Calendar = (props) => {
 
   // No kind of event switched on yet (and no other calendar in the block):
   // nothing for visitors; editors learn who switches them on, and where.
-  if (result?.ready === false) {
+  if (notReady) {
     if (!isEdit) return null;
     return (
       <BlockPlaceholder

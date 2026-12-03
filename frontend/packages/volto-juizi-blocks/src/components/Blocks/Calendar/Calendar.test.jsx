@@ -50,10 +50,6 @@ jest.mock('../../BlockEdit/BlockEdit', () => ({
   default: () => () => null,
   schemaData: (args) => args.data || {},
 }));
-let mockCanManage = false;
-jest.mock('../../../settings/hooks', () => ({
-  useJuiziBlocksSettings: () => ({ can_manage: mockCanManage }),
-}));
 jest.mock('../_shared/BlockWrapper', () => ({ children }) => (
   <div className="block">{children}</div>
 ));
@@ -409,12 +405,17 @@ describe('view', () => {
 
 describe('a site with no kind of event switched on', () => {
   const notReady = { ...BLOCK, calendarData: { ...MONTH, ready: false } };
+  let canManage = false;
   beforeEach(() => {
-    mockGet.mockResolvedValue({ ...MONTH, ready: false });
+    canManage = false;
+    mockGet.mockImplementation((url) =>
+      Promise.resolve(
+        url === '/@juizi-blocks-settings'
+          ? { can_manage: canManage }
+          : { ...MONTH, ready: false },
+      ),
+    );
     mockPost.mockResolvedValue({ ...MONTH, ready: false });
-  });
-  afterEach(() => {
-    mockCanManage = false;
   });
 
   it('shows visitors nothing', async () => {
@@ -431,9 +432,9 @@ describe('a site with no kind of event switched on', () => {
   });
 
   it('gives a Manager a link to the Calendar settings', async () => {
-    mockCanManage = true;
+    canManage = true;
     await show(notReady, { isEditMode: true });
-    const link = screen.getByRole('link', {
+    const link = await screen.findByRole('link', {
       name: /Open the Calendar settings/,
     });
     expect(link.getAttribute('href')).toBe(
