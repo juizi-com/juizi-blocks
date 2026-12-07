@@ -15,6 +15,18 @@ import messages from './messages';
 
 export const HALF_WIDTH = 'half_width';
 
+// Saved per field as `half_width-<field id>`, as volto-form-block saves its
+// own Required (`required-<field id>`). One shared name gave every field's
+// tick box the same HTML id (Volto's checkbox id is `field-<name>`), and
+// the sidebar keeps every field's panel in the page, so a click on any of
+// them ticked the first field's. Forms saved with the plain `half_width`
+// key (juizi2026, earlier juizi-blocks) still read it until re-ticked.
+export const halfWidthKey = (field) =>
+  `${HALF_WIDTH}-${field?.field_id ?? field?.id}`;
+
+export const isHalfWidth = (field) =>
+  !!(field?.[halfWidthKey(field)] ?? field?.[HALF_WIDTH]);
+
 // Field types that have no box to narrow.
 const FULL_WIDTH_TYPES = ['hidden', 'static_text'];
 
@@ -37,21 +49,28 @@ export const withHalfWidthField = (FieldSchema) => {
     const schema = FieldSchema(props);
     if (FULL_WIDTH_TYPES.includes(props?.field_type)) return schema;
     const [first, ...rest] = schema.fieldsets;
+    const key = halfWidthKey(props);
     // Already there (a site add-on with its own copy, as juizi2026 had)
-    if (first.fields.includes(HALF_WIDTH)) return schema;
+    if (first.fields.includes(HALF_WIDTH) || first.fields.includes(key))
+      return schema;
     // Directly under the field type and its own options, above Required.
     const fields = [...first.fields];
     const required = fields.findIndex((f) => f.startsWith('required-'));
-    fields.splice(required === -1 ? fields.length : required, 0, HALF_WIDTH);
+    fields.splice(required === -1 ? fields.length : required, 0, key);
     return {
       ...schema,
       fieldsets: [{ ...first, fields }, ...rest],
       properties: {
         ...schema.properties,
-        [HALF_WIDTH]: {
+        [key]: {
           title: intl.formatMessage(messages.halfWidth),
           description: intl.formatMessage(messages.halfWidthHelp),
           type: 'boolean',
+          // A field saved with the plain key shows ticked (the sidebar then
+          // saves it under the field's own key)
+          ...(props?.[HALF_WIDTH] && props?.[key] === undefined
+            ? { default: true }
+            : {}),
         },
       },
     };
@@ -67,7 +86,7 @@ export const withHalfWidthField = (FieldSchema) => {
  */
 export const halfWidthCss = (blockId, subblocks = []) => {
   const rows = subblocks
-    .filter((f) => f?.[HALF_WIDTH] && !FULL_WIDTH_TYPES.includes(f.field_type))
+    .filter((f) => isHalfWidth(f) && !FULL_WIDTH_TYPES.includes(f.field_type))
     .map(
       (f) =>
         `#form-${safe(blockId)} > .ui.grid > .row:has(.field-wrapper-${safe(
