@@ -32,6 +32,7 @@ import shared from '../_shared/messages';
 import messages from './messages';
 import { blockIdOf, headingLevels, levelAttrs } from '../_shared/headingLevel';
 import AutoplayToggle, { useAutoplayToggle } from '../_shared/AutoplayToggle';
+import { getSiteStyle } from './siteStyles';
 
 // Narrowest a slide gets before the carousel shows one fewer.
 const MIN_SLIDE_WIDTH = 320;
@@ -135,6 +136,9 @@ const EmblaCarousel = (blockProps) => {
   // content before switching to Reviews shows its own list again.
   const isReviews = (data.displayMode || data.mode) === 'reviews';
   const usesListing = !!data.useListing && !isReviews;
+  // A display style the site added (siteStyles.js): it draws the slides
+  const siteStyle = getSiteStyle(data.displayMode || data.mode);
+  const extraFields = (siteStyle?.metadataFields || []).join(',');
 
   // Resolved path map: uid -> '/site/path'
   const [resolvedPaths, setResolvedPaths] = useState({});
@@ -371,6 +375,7 @@ const EmblaCarousel = (blockProps) => {
           'start',
           'remoteUrl',
           'Subject',
+          ...(extraFields ? extraFields.split(',') : []),
         ],
       };
 
@@ -433,7 +438,7 @@ const EmblaCarousel = (blockProps) => {
 
       dispatch(searchContent(searchTerm, searchOptions, id));
     }
-  }, [usesListing, data.query, resolvedPaths, dispatch, id]);
+  }, [usesListing, data.query, resolvedPaths, dispatch, id, extraFields]);
 
   const carouselType = data.carouselType || 'default';
 
@@ -532,7 +537,8 @@ const EmblaCarousel = (blockProps) => {
   const isImageOnly = _displayMode === 'image-only';
   const isImageTopMode = _displayMode === 'image-top';
   // Only the text-overlay style paints the slide's picture as its background.
-  const pictureIsBackground = !isImageOnly && !isImageTopMode && !isReviews;
+  const pictureIsBackground =
+    !isImageOnly && !isImageTopMode && !isReviews && !siteStyle;
 
   // Solid buttons paint their background from --btn-color; without this the
   // text is hardcoded white in CSS and disappears against light colours
@@ -562,8 +568,13 @@ const EmblaCarousel = (blockProps) => {
   // whole card (CSS: .embla__stretched-link::after): the button, or the
   // heading when there's no button, or the picture in Image only mode.
   // A review's one link is its name, so it needs a name to be clickable.
+  // A site's style is clickable only if it offers the setting (siteStyles.js).
   const isClickable = (slide) =>
     !!data.clickableSlides &&
+    (!siteStyle ||
+      (siteStyle.cardFields || ['clickableSlides']).includes(
+        'clickableSlides',
+      )) &&
     !!getHref(slide.link) &&
     (!isReviews || !!trimmed(slide.heading));
 
@@ -1221,7 +1232,7 @@ const EmblaCarousel = (blockProps) => {
                       >
                         <div className="slide__content">
                           <div
-                            className={`carousel-slide-inner ${clickable ? 'clickable' : ''} ${isImageOnly ? 'image-only' : ''} ${isImageTopMode ? 'image-top' : ''} ${isReviews ? 'reviews' : ''} ${slide.isFromListing ? 'listing-slide' : 'manual-slide'} ${pictureIsBackground && !imageUrl ? 'no-image' : ''} ${slideToneClass}`}
+                            className={`carousel-slide-inner ${clickable ? 'clickable' : ''} ${isImageOnly ? 'image-only' : ''} ${isImageTopMode ? 'image-top' : ''} ${isReviews ? 'reviews' : ''} ${siteStyle ? 'site-style' : ''} ${slide.isFromListing ? 'listing-slide' : 'manual-slide'} ${pictureIsBackground && !imageUrl ? 'no-image' : ''} ${slideToneClass}`}
                             style={{
                               backgroundImage:
                                 pictureIsBackground && imageUrl
@@ -1234,7 +1245,15 @@ const EmblaCarousel = (blockProps) => {
                                   : undefined,
                             }}
                           >
-                            {isImageOnly ? (
+                            {siteStyle ? (
+                              <siteStyle.component
+                                slide={slide}
+                                item={slide.isFromListing ? slide.link : null}
+                                data={data}
+                                clickable={clickable}
+                                isEditMode={isEditMode}
+                              />
+                            ) : isImageOnly ? (
                               imageUrl ? (
                                 clickable ? (
                                   // The picture is the slide's one link; its
