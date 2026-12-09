@@ -1,6 +1,7 @@
 import { translator } from '../_shared/i18n';
 import shared from '../_shared/messages';
 import messages from './messages';
+import { getSiteStyle } from './siteStyles';
 
 export function emblaListingSchemaEnhancer(schema, formData = {}, intl) {
   const t = translator(intl);
@@ -28,14 +29,17 @@ export function emblaListingSchemaEnhancer(schema, formData = {}, intl) {
   }
 
   // Listing-specific fields
-  const listingFields = [
-    'query',
-    'appendManualSlides',
-    'listingButtonText',
-    'listingButtonStyle',
-    'listingButtonLinkStyle',
-    'listingButtonArrow',
-  ];
+  // A display style the site added draws its own slides: no button settings
+  const listingFields = getSiteStyle(formData?.displayMode)
+    ? ['query', 'appendManualSlides']
+    : [
+        'query',
+        'appendManualSlides',
+        'listingButtonText',
+        'listingButtonStyle',
+        'listingButtonLinkStyle',
+        'listingButtonArrow',
+      ];
 
   if (useListing && modeSelected) {
     // Inject listing fields into Content fieldset if not already there
