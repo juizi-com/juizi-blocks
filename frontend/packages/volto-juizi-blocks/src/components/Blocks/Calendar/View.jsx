@@ -10,11 +10,13 @@ import React, {
   useState,
 } from 'react';
 import cx from 'classnames';
+import Api from '@plone/volto/helpers/Api/Api';
 import { useIntl } from 'react-intl';
 import { flattenToAppURL, getBaseUrl } from '@plone/volto/helpers/Url/Url';
 import config from '@plone/volto/registry';
 import { getColorTextStyle, isColorDark } from '../../../config/colors';
 import BlockErrorBoundary from '../_shared/BlockErrorBoundary';
+import BlockPlaceholder from '../_shared/BlockPlaceholder';
 import BlockWrapper from '../_shared/BlockWrapper';
 import EditHint from '../_shared/EditHint';
 import { blockAnchorId } from '../_shared/anchors';
@@ -121,6 +123,23 @@ const Calendar = (props) => {
     month: chosenMonth,
     isEdit,
   });
+
+  // Whether the editor may open the dashboard, asked only while the
+  // calendar waits for kinds of event (the settings in the store leave
+  // can_manage out).
+  const notReady = result?.ready === false;
+  const [canManage, setCanManage] = useState(false);
+  useEffect(() => {
+    if (!isEdit || !notReady) return undefined;
+    let live = true;
+    new Api()
+      .get('/@juizi-blocks-settings')
+      .then((settings) => live && setCanManage(settings?.can_manage === true))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [isEdit, notReady]);
 
   const types = useMemo(
     () =>
@@ -358,6 +377,35 @@ const Calendar = (props) => {
     .filter(Boolean);
   const anyFeedFailed = !!result?.failed?.length;
   const stale = isEdit ? result?.stale || [] : [];
+
+  // No kind of event switched on yet (and no other calendar in the block):
+  // nothing for visitors; editors learn who switches them on, and where.
+  if (notReady) {
+    if (!isEdit) return null;
+    return (
+      <BlockPlaceholder
+        blockClass="juizi-calendar"
+        prompt={intl.formatMessage(messages.notReadyTitle)}
+      >
+        <p className="juizi-calendar__not-ready">
+          {intl.formatMessage(
+            canManage ? messages.notReadyManager : messages.notReadyEditor,
+          )}
+        </p>
+        {canManage && (
+          <p className="juizi-calendar__not-ready">
+            <a
+              href="/controlpanel/juizi-blocks#calendar"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {intl.formatMessage(messages.notReadyLink)}
+            </a>
+          </p>
+        )}
+      </BlockPlaceholder>
+    );
+  }
 
   let next = null;
   if (result && !inScope.length) {

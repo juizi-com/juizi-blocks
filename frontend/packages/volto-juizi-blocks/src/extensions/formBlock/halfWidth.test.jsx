@@ -3,6 +3,7 @@ import { render } from '@testing-library/react';
 import {
   HALF_WIDTH,
   fieldName,
+  halfWidthKey,
   halfWidthCss,
   withHalfWidthField,
   withHalfWidthView,
@@ -47,30 +48,55 @@ describe('Form block: half-width fields', () => {
       'label',
       'description',
       'field_type',
-      HALF_WIDTH,
+      'half_width-a1',
       'required-a1',
       'visibility_conditions',
     ]);
-    expect(result.properties[HALF_WIDTH]).toMatchObject({
+    expect(result.properties['half_width-a1']).toMatchObject({
       title: 'Half width',
       type: 'boolean',
     });
-    expect(result.properties[HALF_WIDTH].default).toBeUndefined();
+    expect(result.properties['half_width-a1'].default).toBeUndefined();
     expect(result.required).toEqual(['label', 'field_type']);
+  });
+
+  it('gives each field its own key, so their tick boxes have their own ids', () => {
+    const first = schema({ field_type: 'text', field_id: 'a1' });
+    const second = schema({ field_type: 'text', field_id: 'b2' });
+    expect(first.properties['half_width-a1']).toBeDefined();
+    expect(second.properties['half_width-b2']).toBeDefined();
+    expect(second.properties['half_width-a1']).toBeUndefined();
+    expect(halfWidthKey({ id: 'c3' })).toBe('half_width-c3');
+  });
+
+  it('shows a field saved with the plain key ticked', () => {
+    const saved = schema({
+      field_type: 'text',
+      field_id: 'a1',
+      half_width: true,
+    });
+    expect(saved.properties['half_width-a1'].default).toBe(true);
+    const unticked = schema({
+      field_type: 'text',
+      field_id: 'a1',
+      half_width: true,
+      'half_width-a1': false,
+    });
+    expect(unticked.properties['half_width-a1'].default).toBeUndefined();
   });
 
   it('adds it once when a site add-on already adds it (juizi2026)', () => {
     const twice = withHalfWidthField(schema);
     const fields = twice({ field_type: 'text', field_id: 'a1' }).fieldsets[0]
       .fields;
-    expect(fields.filter((f) => f === HALF_WIDTH)).toHaveLength(1);
+    expect(fields.filter((f) => f.startsWith(HALF_WIDTH))).toHaveLength(1);
   });
 
   it('leaves hidden fields and static text full width', () => {
     ['hidden', 'static_text'].forEach((field_type) => {
       const result = schema({ field_type, field_id: 'a1' });
-      expect(result.fieldsets[0].fields).not.toContain(HALF_WIDTH);
-      expect(result.properties[HALF_WIDTH]).toBeUndefined();
+      expect(result.fieldsets[0].fields).not.toContain('half_width-a1');
+      expect(result.properties['half_width-a1']).toBeUndefined();
     });
   });
 
@@ -98,6 +124,24 @@ describe('Form block: half-width fields', () => {
         '#form-b1 > .ui.grid > .row:has(.field-wrapper-surname_last)' +
         '{width:calc(50% - 8px)!important}}',
     );
+  });
+
+  it("reads each field's own key first, then the plain one", () => {
+    const css = halfWidthCss('b1', [
+      { id: 'a', label: 'A', field_type: 'text', 'half_width-a': true },
+      // ticked under the plain key, then unticked under its own
+      {
+        id: 'b',
+        label: 'B',
+        field_type: 'text',
+        half_width: true,
+        'half_width-b': false,
+      },
+      { id: 'c', label: 'C', field_type: 'text', half_width: true },
+    ]);
+    expect(css).toContain('.field-wrapper-a_a');
+    expect(css).not.toContain('.field-wrapper-b_b');
+    expect(css).toContain('.field-wrapper-c_c');
   });
 
   it('builds nothing without half-width fields or a block id', () => {
@@ -160,7 +204,7 @@ describe('Form block: half-width fields', () => {
     const { form } = config.blocks.blocksConfig;
     expect(
       form.fieldSchema({ field_type: 'from', field_id: 'x' }).properties[
-        HALF_WIDTH
+        'half_width-x'
       ],
     ).toBeDefined();
     const wrapped = form.fieldSchema;

@@ -58,9 +58,13 @@ added.
   `width: calc(50% - 8px)` with a 16px gap, scoped to that form
   (`#form-<block id>`). A lone half-width field leaves the other half
   empty. The editor shows fields in its own stacked list, so they look full
-  width while editing; the help text says so. Moved from the juizi2026 site
-  add-on (same saved key); with that copy still installed the option shows
-  once.
+  width while editing; the help text says so. Saved per field as
+  `half_width-<field id>` (as volto-form-block saves `required-<field id>`):
+  a shared key gave every field's tick box the same HTML id, so ticking any
+  field ticked the first. Forms saved with the plain `half_width` key (the
+  juizi2026 site add-on, earlier juizi-blocks) keep working; the sidebar
+  shows them ticked and saves them under the new key. With the juizi2026
+  copy still installed the option shows once.
 
 ## The form's look (form.css)
 
@@ -129,7 +133,7 @@ New keys only (`layout`, `form_position`, `side_*` (including
 `side_align`), `isPrimaryHeading`,
 `labelPosition`, `helpTextPosition`, `helpTextColor`, `submitButtonStyle`,
 `cancelButtonStyle`, `background*`, `paddingTop`, `paddingBottom`, and
-`half_width` on a field). Nothing
+`half_width-<field id>` on a field; the plain `half_width` is still read). Nothing
 existing is renamed or reinterpreted. If juizi-blocks is removed, the keys
 stay in the block data and are ignored.
 

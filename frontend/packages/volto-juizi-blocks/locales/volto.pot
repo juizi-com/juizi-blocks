@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-11-30T12:03:42.136Z\n"
+"POT-Creation-Date: 2026-12-03T06:54:09.009Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -136,6 +136,7 @@ msgstr ""
 
 #. Default: "Advanced"
 #: components/Blocks/_shared/messages
+#: config/headerButtons
 msgid "juizi-advanced"
 msgstr ""
 
@@ -357,6 +358,16 @@ msgstr ""
 #. Default: "Colour"
 #: components/Blocks/Calendar/messages
 msgid "juizi-calendar-color"
+msgstr ""
+
+#. Default: "The tech event's colour"
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-color-from-event"
+msgstr ""
+
+#. Default: "Optional. Left empty, a colour is picked for you. \"The tech event's colour\" is the colour the tech event gives the first one picked here."
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-color-from-event-help"
 msgstr ""
 
 #. Default: "Optional. Left empty, a colour is picked for you."
@@ -617,6 +628,26 @@ msgstr ""
 #. Default: "no longer offered"
 #: components/Blocks/Calendar/messages
 msgid "juizi-calendar-not-offered"
+msgstr ""
+
+#. Default: "Your site administrator needs to switch on the kinds of event calendars may show, in Site Setup › Juizi Blocks › Calendar. Until then this calendar doesn’t appear on the page."
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-editor"
+msgstr ""
+
+#. Default: "Open the Calendar settings (new tab)"
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-link"
+msgstr ""
+
+#. Default: "Switch on the kinds of event calendars may show, in Site Setup › Juizi Blocks › Calendar. Until then this calendar doesn’t appear on the page."
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-manager"
+msgstr ""
+
+#. Default: "This calendar has no events to show yet"
+#: components/Blocks/Calendar/messages
+msgid "juizi-calendar-not-ready-title"
 msgstr ""
 
 #. Default: "Other events"
@@ -2354,7 +2385,7 @@ msgstr ""
 msgid "juizi-dashboard-calendar-sorted-by"
 msgstr ""
 
-#. Default: "The Events calendar is switched off on this site. Switch it on in the Blocks tab and save. Events then get a “Calendar entry only” tick box, and you can choose here what calendars may show."
+#. Default: "The Events calendar is switched off on this site. Switch it on in the Blocks tab and save, then choose here what calendars may show."
 #: components/Dashboard/messages
 msgid "juizi-dashboard-calendar-switched-off"
 msgstr ""

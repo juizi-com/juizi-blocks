@@ -154,8 +154,7 @@ def save_block(manager, **changes):
 
 
 def switch_on():
-    """As the dashboard does when the site owner switches the block on."""
-    api.portal.set_registry_record("juizi.blocks.enabled_blocks", ["juiziCalendar"])
+    """Every kind of event switched on for calendars."""
     setup.activate()
 
 
@@ -172,13 +171,25 @@ class TestSwitchingOn:
         setup.install()
         assert BEHAVIOR not in portal.portal_types.Event.behaviors
 
-    def test_an_upgrade_sets_up_a_site_already_using_it(self, functional):
+    def test_an_upgrade_keeps_a_site_switched_on_under_the_old_default(
+        self, functional
+    ):
         portal = functional["portal"]
         api.portal.set_registry_record("juizi.blocks.enabled_blocks", ["juiziCalendar"])
         setup.install()
         assert BEHAVIOR in portal.portal_types.Event.behaviors
 
-    def test_switching_it_on_in_the_dashboard(self, functional, sessions):
+    def test_the_block_switch_leaves_events_alone(self, functional, sessions):
+        portal = functional["portal"]
+        manager = sessions((SITE_OWNER_NAME, SITE_OWNER_PASSWORD))
+        response = manager.patch(
+            "/@juizi-blocks-settings", json={"enabled_blocks": ["juiziCalendar"]}
+        )
+        assert response.status_code == 200, response.text
+        transaction.begin()
+        assert BEHAVIOR not in portal.portal_types.Event.behaviors
+
+    def test_switching_on_a_kind_in_the_calendar_tab(self, functional, sessions):
         portal = functional["portal"]
         setRoles(portal, TEST_USER_ID, ["Manager"])
         api.content.create(
@@ -198,14 +209,25 @@ class TestSwitchingOn:
         transaction.commit()
 
         manager = sessions((SITE_OWNER_NAME, SITE_OWNER_PASSWORD))
-        response = manager.patch(
-            "/@juizi-blocks-settings", json={"enabled_blocks": ["juiziCalendar"]}
-        )
+        response = manager.patch("/@juizi-calendar-settings", json={"kinds": ["Event"]})
         assert response.status_code == 200, response.text
         transaction.begin()
         assert BEHAVIOR in portal.portal_types.Event.behaviors
         (brain,) = catalog(id="before")
         assert catalog.getIndexDataForRID(brain.getRID()).get("juizi_event_kind")
+
+    def test_a_block_waits_for_a_kind_of_event(self, functional, sessions):
+        portal = functional["portal"]
+        setRoles(portal, TEST_USER_ID, ["Manager"])
+        page = api.content.create(container=portal, type="Document", id="cal-page")
+        page.blocks = {"cal": {"@type": "juiziCalendar"}}
+        page.blocks_layout = {"items": ["cal"]}
+        transaction.commit()
+        manager = sessions((SITE_OWNER_NAME, SITE_OWNER_PASSWORD))
+        url = "/cal-page/@juizi-calendar?block=cal&month=2026-11"
+        assert manager.get(url).json()["ready"] is False
+        manager.patch("/@juizi-calendar-settings", json={"kinds": ["Event"]})
+        assert manager.get(url).json()["ready"] is True
 
     def test_other_settings_dont_set_it_up(self, functional, sessions):
         portal = functional["portal"]
@@ -217,7 +239,7 @@ class TestSwitchingOn:
         transaction.begin()
         assert BEHAVIOR not in portal.portal_types.Event.behaviors
 
-    def test_is_on(self):
+    def test_is_on_under_the_old_default(self):
         assert setup.is_on([], ["juiziCalendar"])
         assert not setup.is_on([], [])
         assert not setup.is_on(["juiziCalendar"], ["juiziCalendar"])
@@ -300,6 +322,10 @@ def test_bad_requests(anonymous):
     assert anonymous.get(f"{base}?block=cal&month=x").status_code == 400
     assert anonymous.post(base, json={"block": BLOCK}).status_code == 401
     assert anonymous.get("/calendar-page/@juizi-calendar-options").status_code == 401
+
+
+def test_a_site_with_kinds_switched_on_is_ready(anonymous):
+    assert get_month(anonymous)["ready"] is True
 
 
 def test_month_comes_with_the_page(anonymous):

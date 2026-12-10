@@ -1,6 +1,6 @@
 import type { ConfigType } from '@plone/registry';
 import type { BlockConfigBase } from '@plone/types';
-import installSettings, { applyInitialSettings } from './config/settings';
+import installSettings from './config/settings';
 import installBlocks from './config/blocks';
 import installLegacy from './legacy';
 import installDonationExtension from './extensions/donationBlock';
@@ -51,7 +51,8 @@ function applyConfig(config: ConfigType) {
   // Colours, padding and buttons for collective.resourcelibrary's blocks,
   // which stay in their own group.
   installResourceBlocksExtension(config);
-  applyInitialSettings();
+  // The saved settings are applied in the browser once every add-on is
+  // configured (config/settings.ts, storeExtenders).
   return config;
 }
 

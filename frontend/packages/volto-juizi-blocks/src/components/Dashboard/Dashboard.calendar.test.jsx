@@ -54,7 +54,6 @@ describe('Dashboard: the Calendar tab', () => {
   beforeAll(() => {
     config.blocks.blocksConfig.juiziCalendar = {
       id: 'juiziCalendar',
-      restricted: true,
     };
   });
   beforeEach(() => {
@@ -65,7 +64,7 @@ describe('Dashboard: the Calendar tab', () => {
   afterEach(() => document.getElementById('toolbar')?.remove());
 
   it('says the calendar is off, and how to switch it on', async () => {
-    renderDashboard({});
+    renderDashboard({ disabled_blocks: ['juiziCalendar'] });
     expect(
       await screen.findByText(/The Events calendar is switched off/),
     ).toBeTruthy();
@@ -77,8 +76,8 @@ describe('Dashboard: the Calendar tab', () => {
     ).toBe('true');
   });
 
-  it('shows its settings once switched on', async () => {
-    renderDashboard({ enabled_blocks: ['juiziCalendar'] });
+  it('shows its settings from the start', async () => {
+    renderDashboard({});
     expect(
       await screen.findByText('Loading the calendar settings…'),
     ).toBeTruthy();

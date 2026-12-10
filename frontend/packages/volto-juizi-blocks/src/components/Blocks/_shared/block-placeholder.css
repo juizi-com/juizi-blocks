@@ -4,8 +4,10 @@
   padding: 2rem 1.5rem;
   border: 2px dashed var(--light, #ddd);
   border-radius: 6px;
-  background: var(--lightest, #f9f9f9);
-  color: var(--grey, #888);
+  background: #f9f9f9;
+  /* Fixed, not the site's --grey: sites use that name for light greys,
+     which made the text unreadable. #555 on #f9f9f9 is 7:1. */
+  color: #555;
   text-align: center;
 }
 
@@ -34,5 +36,5 @@
 }
 
 .block-placeholder__modes strong {
-  color: var(--dark, #111);
+  color: #111;
 }

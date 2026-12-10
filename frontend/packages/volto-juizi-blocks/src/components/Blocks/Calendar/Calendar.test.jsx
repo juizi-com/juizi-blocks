@@ -5,7 +5,7 @@ import { addMonths, addMonthsToDay, monthWeeks } from './dates';
 import { buildDays, filterEvents } from './events';
 import { accentColour, INK, typeStyle } from './colours';
 import { isFinished, nameItems, tidyWhat, upgradeItem } from './items';
-import calendarSchema, { extendItem, itemFields } from './schema';
+import calendarSchema, { FROM_EVENT, extendItem, itemFields } from './schema';
 import { clearStale, move } from './ItemsWidget';
 import {
   asksTechEvent,
@@ -403,6 +403,47 @@ describe('view', () => {
   });
 });
 
+describe('a site with no kind of event switched on', () => {
+  const notReady = { ...BLOCK, calendarData: { ...MONTH, ready: false } };
+  let canManage = false;
+  beforeEach(() => {
+    canManage = false;
+    mockGet.mockImplementation((url) =>
+      Promise.resolve(
+        url === '/@juizi-blocks-settings'
+          ? { can_manage: canManage }
+          : { ...MONTH, ready: false },
+      ),
+    );
+    mockPost.mockResolvedValue({ ...MONTH, ready: false });
+  });
+
+  it('shows visitors nothing', async () => {
+    const { container } = await show(notReady);
+    expect(container.querySelector('.juizi-calendar')).toBeNull();
+    expect(container.textContent).toBe('');
+  });
+
+  it('tells an editor their administrator needs to switch kinds on', async () => {
+    const { container } = await show(notReady, { isEditMode: true });
+    expect(container.textContent).toMatch(/no events to show yet/);
+    expect(container.textContent).toMatch(/site administrator needs to/);
+    expect(container.querySelector('a')).toBeNull();
+  });
+
+  it('gives a Manager a link to the Calendar settings', async () => {
+    canManage = true;
+    await show(notReady, { isEditMode: true });
+    const link = await screen.findByRole('link', {
+      name: /Open the Calendar settings/,
+    });
+    expect(link.getAttribute('href')).toBe(
+      '/controlpanel/juizi-blocks#calendar',
+    );
+    expect(link.getAttribute('target')).toBe('_blank');
+  });
+});
+
 describe('a calendar that stopped updating', () => {
   const stale = (month) => ({
     ...monthFor(month),
@@ -511,6 +552,23 @@ describe('sidebar', () => {
         extendItem(item, rule).fieldsets[0].fields.forEach((field) =>
           expect(item.properties[field]).toBeTruthy(),
         ),
+    );
+  });
+
+  it("offers the tech event's colour only on rules picking sessions", () => {
+    const item = calendarSchema({ data: { items: [{}] } }).properties.items
+      .schema;
+    const values = (rule) =>
+      extendItem(item, rule).properties.color.choices.map(([value]) => value);
+    expect(values({ filterBy: 'session_track', values: ['a1'] })[0]).toBe(
+      FROM_EVENT,
+    );
+    expect(values({ filterBy: 'session_audience' })[0]).toBe(FROM_EVENT);
+    expect(values({ filterBy: 'tags' })).not.toContain(FROM_EVENT);
+    expect(values({ what: ['feed'] })).not.toContain(FROM_EVENT);
+    // Older rules (source: session) too.
+    expect(values({ source: 'session', sessionList: 'session_level' })[0]).toBe(
+      FROM_EVENT,
     );
   });
 

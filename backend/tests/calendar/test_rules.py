@@ -7,6 +7,7 @@ from juizi.blocks.calendar import data
 from juizi.blocks.calendar import fetch
 from juizi.blocks.calendar import feeds
 from juizi.blocks.calendar import ics
+from juizi.blocks.calendar import techevent
 from juizi.blocks.calendar.entry import Entry
 from juizi.blocks.calendar.events import all_day_date
 from juizi.blocks.calendar.options import find_block
@@ -239,6 +240,66 @@ class TestRules:
     )
     def test_unfinished_or_unsafe_rules_are_ignored(self, raw):
         assert read_item(raw, 0, (), self.site) is None
+
+
+class FakeRoot:
+    def __init__(self, path, tracks):
+        self.path = path
+        self.tracks = tracks
+
+    def getPhysicalPath(self):
+        return tuple(self.path.split("/"))
+
+
+class TestTechEventColours:
+    """A rule's colour may be "the tech event's colour" for its term."""
+
+    conf = FakeRoot(
+        "/plone/conf",
+        [
+            {"id": "a", "title": "Colloquium", "color": "#002B49"},
+            {"id": "b", "title": "School", "color": "#6b91c2"},
+            {"id": "c", "title": "Unsafe", "color": "red; background: url(x)"},
+        ],
+    )
+    sprint = FakeRoot("/plone/sprint", [{"id": "a", "title": "Docs", "color": "#123"}])
+
+    @pytest.fixture(autouse=True)
+    def roots(self, monkeypatch):
+        monkeypatch.setattr(techevent, "IEventRoot", object())
+        monkeypatch.setattr(
+            techevent, "event_roots", lambda context: [self.conf, self.sprint]
+        )
+
+    def item(self, **values):
+        fields = {
+            "id": "i",
+            "source": "session",
+            "taxonomy": "session_track",
+            "values": ["a"],
+            "color": techevent.FROM_EVENT,
+            **values,
+        }
+        return Item(**fields)
+
+    def test_the_terms_colour(self):
+        assert data.item_colour(None, self.item(values=["b"])) == "#6b91c2"
+
+    def test_the_first_term_with_a_colour(self):
+        item = self.item(values=["gone", "c", "b", "a"])
+        assert data.item_colour(None, item) == "#6b91c2"
+
+    def test_a_shared_term_takes_its_own_tech_events_colour(self):
+        assert data.item_colour(None, self.item()) == "#002B49"
+        assert data.item_colour(None, self.item(path="/plone/sprint")) == "#123"
+
+    def test_none_and_the_calendar_picks(self):
+        assert data.item_colour(None, self.item(values=["c"])) == ""
+        assert data.item_colour(None, self.item(source="tags")) == ""
+        assert data.item_colour(None, self.item(taxonomy="slot_room")) == ""
+
+    def test_a_picked_colour_stays(self):
+        assert data.item_colour(None, self.item(color="var(--blue)")) == "var(--blue)"
 
 
 class TestFetchGuard:

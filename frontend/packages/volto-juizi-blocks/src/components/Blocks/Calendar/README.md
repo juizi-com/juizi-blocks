@@ -6,14 +6,22 @@ Volto Light Theme. Server side: `backend/src/juizi/blocks/calendar/`.
 
 ## Switching it on
 
-The block is **off by default**. A site owner (Manager) switches it on in
-Site Setup → Juizi Blocks → Blocks and saves. Only then does the site
-change: every kind of event gets the "Calendar entry only" tick box, and
-existing events are indexed for calendars, which takes a moment on a site
-with many events. Installing or upgrading the add-on only adds an empty
-catalog index and column, so a site that never uses the calendar is left
-alone. Switching it off again keeps the tick box and the index; blocks
-already on pages keep working.
+Editors are offered the block from the start, but it shows nothing until a
+site owner (Manager) switches on kinds of event in Site Setup → Juizi Blocks
+→ Calendar and saves. That is when the site changes: those kinds of event get
+the "Calendar entry only" tick box, and existing events are indexed for
+calendars, which takes a moment on a site with many events. Installing or
+upgrading the add-on only adds an empty catalog index and column, so a site
+that never uses the calendar is left alone.
+
+Until then, an editor who adds the block sees a placeholder saying a Manager
+needs to do this (Managers get a link to the Calendar tab), and visitors see
+nothing. A block that shows another calendar by its link works without any
+kind of event switched on.
+
+A Manager can still switch the block off in the Blocks tab. Up to 1.0.0b6 the
+block was off by default and switching it on set up every kind of event at
+once; sites that did that keep that setup.
 
 ## Happy path (draft, confirm in first-time editor test)
 

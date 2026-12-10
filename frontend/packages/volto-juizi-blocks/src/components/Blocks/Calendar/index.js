@@ -35,9 +35,9 @@ const calendar = {
   description:
     'A month of events with a list beside it, filtered by the kinds of event you choose.',
   icon: calendarSVG,
-  // Off until the site owner switches it on in the dashboard: that is also
-  // when the backend gives events its tick box and indexes them.
-  restricted: true,
+  // Offered from the start. Until the site owner switches on kinds of event
+  // (dashboard, Calendar tab) it shows editors what to do and visitors
+  // nothing: see View.
   view: View,
   edit: makeBlockEdit(View, { normalizeData, getFormData }),
   // Our own key, not Volto's blockSchema: see makeBlockEdit.
