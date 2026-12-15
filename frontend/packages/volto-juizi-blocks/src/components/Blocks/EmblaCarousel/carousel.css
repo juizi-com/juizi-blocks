@@ -347,6 +347,21 @@
   padding-left: 0;
 }
 
+/* A display style the site added (siteStyles.js): its component draws the
+   whole slide, so no padding, background picture, overlay or text colour */
+.carousel-slide-inner.site-style {
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 0;
+  background: none !important;
+  color: inherit;
+}
+
+.carousel-slide-inner.site-style::before,
+.carousel-slide-inner.site-style::after {
+  display: none;
+}
+
 /* Image-top variant */
 .carousel-slide-inner.image-top {
   padding: 0; /* card handles padding */

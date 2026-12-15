@@ -1,0 +1,1 @@
+The Carousel accepts display styles from a site add-on (`blocksConfig.emblaCarousel.siteStyles`): the site draws the inside of each slide, the Carousel keeps its title, arrows, "more" button, dots, pause and sizing.

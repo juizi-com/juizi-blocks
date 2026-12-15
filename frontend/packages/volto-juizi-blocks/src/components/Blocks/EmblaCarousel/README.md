@@ -38,6 +38,26 @@ After a style is chosen and there are no slides, editors see what to do next, un
 
 ---
 
+## Site display styles
+
+A site add-on can add its own display style, for slides the Carousel's styles can't draw (CRA's "Grid cards" uses the site's listing card):
+
+```js
+config.blocks.blocksConfig.emblaCarousel.siteStyles = [
+  {
+    id: 'my-cards', // saved as the block's displayMode
+    title: 'My cards', // shown under "Display style"
+    component: MySlide, // draws the inside of one slide
+    metadataFields: ['_all'], // extra fields for pages found by query
+    cardFields: ['equalHeight'], // "Card layout" settings it uses
+  },
+];
+```
+
+The Carousel lists site styles under Display style and draws everything else as for its own styles: title, arrows, "more" button, dots, pause, sizing and background. For a site style it fetches the extra fields asked for, drops its own overlay and slide padding, shows only the card settings in `cardFields`, and lays its whole-slide link over the slide only if the style offers the Clickable setting. The component gets `slide`, `item` (the page as the search returned it, for slides from a query), `data`, `clickable` and `isEditMode`; details in `siteStyles.js`.
+
+A block saved with a site style the site no longer registers draws its slides as text over the picture, without that style's own CSS.
+
 ## Reviews
 
 A display style, not a block of its own: reviews need everything the Carousel already has (scrolling, arrows, dots, heading, colours), so a separate block would have put two carousels in the chooser. Testimonials saved with the older standalone `EmblaRatings` block are converted to this style as they load (`legacy/blocks.js`).

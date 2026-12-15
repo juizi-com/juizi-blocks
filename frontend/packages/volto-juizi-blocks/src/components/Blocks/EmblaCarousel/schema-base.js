@@ -17,6 +17,7 @@ import {
 import { translator } from '../_shared/i18n';
 import shared from '../_shared/messages';
 import messages from './messages';
+import { getSiteStyle, getSiteStyles } from './siteStyles';
 
 // ─── Condition helpers ─────────────────────────────────────────────────────
 const isContentMode = (formData) =>
@@ -80,6 +81,9 @@ const emblaCarouselSchema = ({ formData, intl } = {}) => {
   const displayMode = formData?.displayMode || null;
   const modeSelected = !!displayMode;
   const isLogoMarquee = displayMode === 'logo-marquee';
+  // A display style the site added (siteStyles.js): its slides are its own,
+  // so of the card layout settings it shows only those it uses.
+  const siteStyle = getSiteStyle(displayMode);
   // Reviews are always added by hand: site content has no star rating or
   // reviewer, so the automatic fill and its filter buttons aren't offered.
   const isReviews = isReviewsMode(formData);
@@ -122,19 +126,21 @@ const emblaCarouselSchema = ({ formData, intl } = {}) => {
             {
               id: 'card',
               title: t(isReviews ? messages.reviewLayout : messages.cardLayout),
-              fields: [
-                // A review has no button: its name is its link.
-                ...(isReviews
-                  ? []
-                  : ['slideButtonStyle', 'slideButtonLinkStyle']),
-                ...(isContentMode(formData)
-                  ? ['dateDisplay', 'hideDescription', 'hideButtons']
-                  : []),
-                ...(isImageTopMode(formData) ? ['hideCardImage'] : []),
-                ...(hasPictureShape(formData) ? ['imageAspectRatio'] : []),
-                'clickableSlides',
-                'equalHeight',
-              ],
+              fields: siteStyle
+                ? siteStyle.cardFields || ['clickableSlides', 'equalHeight']
+                : [
+                    // A review has no button: its name is its link.
+                    ...(isReviews
+                      ? []
+                      : ['slideButtonStyle', 'slideButtonLinkStyle']),
+                    ...(isContentMode(formData)
+                      ? ['dateDisplay', 'hideDescription', 'hideButtons']
+                      : []),
+                    ...(isImageTopMode(formData) ? ['hideCardImage'] : []),
+                    ...(hasPictureShape(formData) ? ['imageAspectRatio'] : []),
+                    'clickableSlides',
+                    'equalHeight',
+                  ],
             },
             {
               id: 'behaviour',
@@ -236,6 +242,8 @@ const emblaCarouselSchema = ({ formData, intl } = {}) => {
           ['image-top', t(messages.modeImageTop)],
           ['reviews', t(messages.modeReviews)],
           ['logo-marquee', t(messages.modeLogo)],
+          // Styles the site added (siteStyles.js)
+          ...getSiteStyles().map((style) => [style.id, style.title]),
         ],
       },
 
