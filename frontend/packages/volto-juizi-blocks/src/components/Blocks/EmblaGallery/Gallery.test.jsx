@@ -7,25 +7,27 @@ import thunk from 'redux-thunk';
 import View from './View';
 import schema from './schema';
 
-jest.mock('../_shared/BlockWrapper');
-jest.mock('../../BlockEdit/BlockEdit', () => ({
+vi.mock('../_shared/BlockWrapper');
+vi.mock('../../BlockEdit/BlockEdit', () => ({
   __esModule: true,
   default: (View) => View,
   schemaData: (args = {}) =>
     args.formData || args.data || args.props?.data || {},
 }));
-jest.mock('@plone/volto/registry', () => ({
-  settings: {
-    publicURL: 'http://localhost:3000',
-    apiPath: '',
-    externalRoutes: [],
+vi.mock('@plone/volto/registry', () => ({
+  default: {
+    settings: {
+      publicURL: 'http://localhost:3000',
+      apiPath: '',
+      externalRoutes: [],
+    },
+    blocks: { blocksConfig: {} },
   },
-  blocks: { blocksConfig: {} },
 }));
-jest.mock('@plone/volto/components/manage/UniversalLink/UniversalLink', () =>
+vi.mock('@plone/volto/components/manage/UniversalLink/UniversalLink', () => ({
   // Like Volto's: `openLinkInNewTab` becomes target="_blank" (the caller
   // passes rel, and the children come in through props).
-  ({ href, openLinkInNewTab, ...props }) => (
+  default: ({ href, openLinkInNewTab, ...props }) => (
     // eslint-disable-next-line jsx-a11y/anchor-has-content, react/jsx-no-target-blank
     <a
       href={href}
@@ -33,8 +35,8 @@ jest.mock('@plone/volto/components/manage/UniversalLink/UniversalLink', () =>
       {...props}
     />
   ),
-);
-jest.mock('@plone/volto/actions', () => ({
+}));
+vi.mock('@plone/volto/actions', () => ({
   searchContent: () => ({ type: 'SEARCH_CONTENT' }),
 }));
 

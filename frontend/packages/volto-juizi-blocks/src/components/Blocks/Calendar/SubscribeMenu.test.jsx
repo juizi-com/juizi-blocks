@@ -37,10 +37,12 @@ describe('SubscribeMenu', () => {
     const download = screen.getByRole('link', {
       name: 'Download the events (.ics)',
     });
-    expect(download.getAttribute('href')).toBe(`http://localhost${FILE}`);
+    expect(download.getAttribute('href')).toBe(
+      `${window.location.origin}${FILE}`,
+    );
     expect(download.getAttribute('download')).toBe('events.ics');
     expect(screen.getByLabelText('Calendar link').value).toBe(
-      `http://localhost${FILE}`,
+      `${window.location.origin}${FILE}`,
     );
   });
 
@@ -78,14 +80,14 @@ describe('SubscribeMenu', () => {
   });
 
   it('copies the link and says so', async () => {
-    const writeText = jest.fn(() => Promise.resolve());
+    const writeText = vi.fn(() => Promise.resolve());
     Object.assign(navigator, { clipboard: { writeText } });
     renderMenu();
     fireEvent.click(button());
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Copy link' }));
     });
-    expect(writeText).toHaveBeenCalledWith(`http://localhost${FILE}`);
+    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}${FILE}`);
     expect(screen.getByRole('status').textContent).toBe('Link copied');
   });
 
@@ -93,7 +95,7 @@ describe('SubscribeMenu', () => {
     Object.assign(navigator, {
       clipboard: { writeText: () => Promise.reject(new Error('no')) },
     });
-    document.execCommand = jest.fn(() => false);
+    document.execCommand = vi.fn(() => false);
     renderMenu();
     fireEvent.click(button());
     await act(async () => {
@@ -116,7 +118,7 @@ describe('SubscribeMenu', () => {
 
 describe('addresses', () => {
   it('makes a path absolute', () => {
-    expect(absoluteUrl('/a.ics')).toBe('http://localhost/a.ics');
+    expect(absoluteUrl('/a.ics')).toBe(`${window.location.origin}/a.ics`);
   });
   it('only turns HTTPS into webcal:', () => {
     expect(webcalUrl('https://x.org/a.ics')).toBe('webcal://x.org/a.ics');

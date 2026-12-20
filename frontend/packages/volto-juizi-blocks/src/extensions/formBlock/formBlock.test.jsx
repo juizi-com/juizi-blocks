@@ -4,7 +4,7 @@ import installFormBlockExtension from './index';
 import sideTextSchema from './schema';
 import withSideText from './withSideText';
 
-jest.mock('@plone/volto/registry', () => ({ settings: {} }));
+vi.mock('@plone/volto/registry', () => ({ default: { settings: {} } }));
 
 const baseSchema = () => ({
   fieldsets: [
@@ -27,7 +27,7 @@ describe('form block extension', () => {
   it("wraps the form's view, edit and schema, once", () => {
     const view = () => null;
     const edit = () => null;
-    const formSchema = jest.fn();
+    const formSchema = vi.fn();
     const config = {
       blocks: { blocksConfig: { form: { view, edit, formSchema } } },
     };

@@ -8,13 +8,16 @@ import {
 } from './choices';
 import { formatDate, formatNumber, toLocale } from './format';
 import { blockAnchorId, slugify } from './anchors';
+import { withStableIds } from './items';
 
-jest.mock('@plone/volto/registry', () => ({
-  settings: {
-    publicURL: 'https://www.example.org',
-    apiPath: 'https://www.example.org',
-    internalApiPath: 'http://backend:8080/Plone',
-    externalRoutes: [],
+vi.mock('@plone/volto/registry', () => ({
+  default: {
+    settings: {
+      publicURL: 'https://www.example.org',
+      apiPath: 'https://www.example.org',
+      internalApiPath: 'http://backend:8080/Plone',
+      externalRoutes: [],
+    },
   },
 }));
 
@@ -224,7 +227,6 @@ describe('anchors', () => {
 });
 
 describe('withStableIds', () => {
-  const { withStableIds } = require('./items');
   it('gives items saved without an id the same one every time', () => {
     const saved = [{ '@id': 'a' }, { label: 'Old' }];
     expect(withStableIds(saved, 'button')).toEqual([

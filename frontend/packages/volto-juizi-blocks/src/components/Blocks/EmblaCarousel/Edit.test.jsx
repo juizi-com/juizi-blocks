@@ -3,31 +3,30 @@ import { render } from '@testing-library/react';
 import { EmblaCarouselEdit } from './index';
 
 // Keep the test on the view/edit wiring, not the sidebar or carousel.
-jest.mock(
-  '@plone/volto/components/manage/Sidebar/SidebarPortal',
-  () =>
-    ({ children }) =>
-      children,
-);
+vi.mock('@plone/volto/components/manage/Sidebar/SidebarPortal', () => ({
+  default: ({ children }) => children,
+}));
 // Records the form's props, so a test can make a change the way the
 // sidebar does.
 const mockForm = { props: null };
-jest.mock('@plone/volto/components/manage/Form', () => ({
+vi.mock('@plone/volto/components/manage/Form', () => ({
   BlockDataForm: (props) => {
     mockForm.props = props;
     return null;
   },
 }));
-jest.mock('react-intl', () => ({
-  ...jest.requireActual('react-intl'),
+vi.mock('react-intl', async (importOriginal) => ({
+  ...(await importOriginal()),
   useIntl: () => ({ formatMessage: (message) => message.defaultMessage }),
 }));
-jest.mock('./View', () => (props) => (
-  <div
-    data-edit-mode={props.isEditMode === true}
-    data-has-onchange={typeof props.onChangeBlock === 'function'}
-  />
-));
+vi.mock('./View', () => ({
+  default: (props) => (
+    <div
+      data-edit-mode={props.isEditMode === true}
+      data-has-onchange={typeof props.onChangeBlock === 'function'}
+    />
+  ),
+}));
 
 describe('EmblaCarousel Edit', () => {
   it('lets the view know it is in the editor, so it shows the placeholder', () => {
@@ -50,7 +49,7 @@ describe('EmblaCarousel Edit', () => {
   });
 
   const firstChoice = (displayMode) => {
-    const onChangeBlock = jest.fn();
+    const onChangeBlock = vi.fn();
     render(
       <EmblaCarouselEdit
         data={{ '@type': 'emblaCarousel' }}

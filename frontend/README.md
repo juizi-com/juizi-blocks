@@ -22,17 +22,17 @@ The translations are in `packages/volto-juizi-blocks/locales/<code>/LC_MESSAGES/
 > collaboration:** please [open an issue](https://github.com/juizi-com/juizi-blocks/issues)
 > or send a pull request if a wording is wrong or awkward, or to add a language.
 
-Afrikaans isn't in Volto 18's own list of interface languages; the add-on adds
+Afrikaans isn't in Volto's own list of interface languages; the add-on adds
 it, so an Afrikaans site gets the blocks in Afrikaans (Volto's own interface
 stays in English until Volto is translated). The repository's root `README.md`
 has the details, under **Languages**.
 
 ## Installation
 
-The add-on needs **Volto 18** and the backend add-on `juizi.blocks` installed
-on the Plone site (it stores the dashboard's settings).
+The add-on needs **Volto 18 or 19** and the backend add-on `juizi.blocks`
+installed on the Plone site (it stores the dashboard's settings).
 [Volto Light Theme](https://github.com/kitconcept/volto-light-theme) is
-optional (7.x, from 7.8.1).
+optional (7.x from 7.8.1 on Volto 18, 8.x from 8.1.2 on Volto 19).
 
 Add `volto-juizi-blocks` to your `package.json`.
 
@@ -77,7 +77,10 @@ documented in the repository's root `README.md`; each block has its own
 ## Development
 
 The development of this add-on is done in isolation using pnpm workspaces, the latest `mrs-developer`, and other Volto core improvements.
-For these reasons, it only works with pnpm and Volto 18.
+For these reasons, it only works with pnpm. The development site runs Volto 19
+and Volto Light Theme 8, and the unit tests run on Volto 19's Vitest setup.
+`make build-volto-18` checks that the add-on still builds on Volto 18 with
+Volto Light Theme 7 (see `volto-18/README.md`).
 
 
 ### Prerequisites ✅

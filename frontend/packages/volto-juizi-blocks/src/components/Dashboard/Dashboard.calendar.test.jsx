@@ -8,15 +8,17 @@ import config from '@plone/volto/registry';
 import Dashboard from './Dashboard';
 import { DEFAULT_SETTINGS } from '../../settings';
 
-jest.mock('@plone/volto/components/manage/Toolbar/Toolbar', () => () => null);
+vi.mock('@plone/volto/components/manage/Toolbar/Toolbar', () => ({
+  default: () => null,
+}));
 // The Events calendar is in this build; nothing else matters here.
-jest.mock('../../blocks', () => ({ juiziBlocks: [{ id: 'juiziCalendar' }] }));
-jest.mock('../../config/vlt', () => ({ hasVLT: () => false }));
-jest.mock('@plone/volto/helpers/Api/Api', () =>
-  jest.fn().mockImplementation(() => ({
-    get: jest.fn(() => new Promise(() => {})),
+vi.mock('../../blocks', () => ({ juiziBlocks: [{ id: 'juiziCalendar' }] }));
+vi.mock('../../config/vlt', () => ({ hasVLT: () => false }));
+vi.mock('@plone/volto/helpers/Api/Api', () => ({
+  default: vi.fn().mockImplementation(() => ({
+    get: vi.fn(() => new Promise(() => {})),
   })),
-);
+}));
 
 const idle = { loading: false, loaded: true, error: null };
 const manager = () => () => (next) => (action) => {

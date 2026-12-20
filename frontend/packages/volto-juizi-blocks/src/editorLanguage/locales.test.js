@@ -5,6 +5,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { EDITOR_LANGUAGES } from '../settings/constants';
 
 const { LANGUAGES, parsePo } = require('../../scripts/locales-json');
 
@@ -26,7 +27,6 @@ describe('editing language translations', () => {
   });
 
   it('offers the languages the backend accepts', () => {
-    const { EDITOR_LANGUAGES } = require('../settings/constants');
     expect(EDITOR_LANGUAGES.map((language) => language.code)).toEqual([
       'en',
       'fr',

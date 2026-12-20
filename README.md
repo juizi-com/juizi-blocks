@@ -1,7 +1,8 @@
 # Juizi Blocks 🚀
 
-> Works on any Volto 18 site. On a site that also switches on Volto Light Theme
-> (7.x, from 7.8.1), it adds the theme's hooks as well.
+> Works on any Volto 18 or Volto 19 site. On a site that also switches on
+> Volto Light Theme (7.x from 7.8.1 on Volto 18, 8.x from 8.1.2 on Volto 19),
+> it adds the theme's hooks as well.
 
 [![Built with Cookieplone](https://img.shields.io/badge/built%20with-Cookieplone-0083be.svg?logo=cookiecutter)](https://github.com/plone/cookieplone-templates/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
@@ -29,9 +30,9 @@ Consolidated Juizi block set for Volto, with a central colour dashboard and per-
 
 | Part | Version |
 | --- | --- |
-| Plone (`Products.CMFPlone`) | 6.1.5 or later (this repository's site: 6.1.5; also installed on 6.2.0) |
-| Volto | 18 (this repository's site: 18.32.1; also tested on 18.35.0) |
-| Volto Light Theme (`@kitconcept/volto-light-theme` / `kitconcept.voltolighttheme`) | optional, the site's choice: any 7.x from 7.8.1 (the 7.x line is the one for Volto 18; 8.x needs Volto 19). This repository's site uses 7.8.6 |
+| Plone (`Products.CMFPlone`) | 6.1.5 or later (this repository's site: 6.1.5; also installed on 6.2.0 and 6.2.4) |
+| Volto | 18 or 19 (this repository's site: 19.8.3; `make build-volto-18` checks it builds on 18.35.0) |
+| Volto Light Theme (`@kitconcept/volto-light-theme` / `kitconcept.voltolighttheme`) | optional, the site's choice: 7.x from 7.8.1 on Volto 18, 8.x from 8.1.2 on Volto 19. This repository's site uses 8.1.2; the Volto 18 check uses 7.8.6 |
 | `embla-carousel-react` | ^8.6.0 |
 | `lucide-react` | ^1.48.0 |
 
@@ -68,8 +69,9 @@ the blocks.
 
 - Plone 6.1 or 6.2 (`juizi.blocks` requires `Products.CMFPlone` 6.1.5 or later), Python 3.12
   or later
-- Volto 18, Node.js 22, pnpm
-- Volto Light Theme is optional (7.x, from 7.8.1); see below
+- Volto 18 or 19, Node.js 22, pnpm
+- Volto Light Theme is optional (7.x from 7.8.1 on Volto 18, 8.x from 8.1.2 on
+  Volto 19); see below
 
 ### 1. Backend
 
@@ -864,7 +866,7 @@ but **not** `block`. Before a site switches to block model 3, set
 `blockModel: 3` and a `category` on every Juizi block **and** the global
 `config.settings.blockModel = 3` in the same release; the `className`
 modifiers are dropped under v3, so move them then. In tests,
-`jest.mock('../_shared/BlockWrapper')` uses the manual mock in `__mocks__/`.
+`vi.mock('../_shared/BlockWrapper')` uses the manual mock in `__mocks__/`.
 
 **`MobileCarousel`** — the swipeable row of items on phones (Embla), used by
 the Content Row and Pricing tiers. The block renders its normal grid too and
@@ -1217,7 +1219,7 @@ with `SITE_DEFAULT_LANGUAGE=fr`, or set `config.settings.defaultLanguage` and
 `supportedLanguages` in the project's config). The add-on doesn't set or
 override the site's language.
 
-Afrikaans isn't in Volto 18's own list of interface languages, so Volto would
+Afrikaans isn't in Volto's own list of interface languages, so Volto would
 render an Afrikaans site in English. The add-on adds it to that list
 (`EXTRA_LANGUAGES` in `src/config/settings.ts`); as a result "Afrikaans" is
 also offered in Volto's personal preferences. Volto's own interface (toolbar,

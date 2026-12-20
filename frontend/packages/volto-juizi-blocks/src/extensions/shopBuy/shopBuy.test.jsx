@@ -5,7 +5,7 @@ import schemaEnhancer from './schema';
 import Frame, { shopVars } from './Frame';
 import { getBlockColorList } from '../../config/colors';
 
-jest.mock('@plone/volto/registry', () => ({ settings: {} }));
+vi.mock('@plone/volto/registry', () => ({ default: { settings: {} } }));
 
 const baseSchema = () => ({
   fieldsets: [{ id: 'default', fields: ['source', 'button_text'] }],
@@ -14,7 +14,7 @@ const baseSchema = () => ({
 
 describe('shop extension', () => {
   it('registers the utility collective.shop looks up', () => {
-    const config = { registerUtility: jest.fn(), blocks: { blocksConfig: {} } };
+    const config = { registerUtility: vi.fn(), blocks: { blocksConfig: {} } };
     installShopExtension(config);
     const [{ type, name, method }] = config.registerUtility.mock.calls[0];
     expect([type, name]).toEqual(['blockExtension', 'shopBuy']);
@@ -31,7 +31,7 @@ describe('shop extension', () => {
 
   it('moves the Buy button into the Juizi group when the shop loaded first', () => {
     const config = {
-      registerUtility: jest.fn(),
+      registerUtility: vi.fn(),
       blocks: { blocksConfig: { shopBuy: { id: 'shopBuy', group: 'common' } } },
     };
     installShopExtension(config);

@@ -14,17 +14,17 @@ import { setRuntimeSettings } from '../../../settings/runtime';
 import { DEFAULT_SETTINGS } from '../../../settings/constants';
 
 // A TS module of Volto core: not needed to test the callout.
-jest.mock('@plone/volto/components/manage/UniversalLink/UniversalLink', () =>
+vi.mock('@plone/volto/components/manage/UniversalLink/UniversalLink', () => ({
   // eslint-disable-next-line jsx-a11y/anchor-has-content
-  (props) => <a {...props} />,
-);
-jest.mock('../../BlockEdit/BlockEdit', () => ({
+  default: (props) => <a {...props} />,
+}));
+vi.mock('../../BlockEdit/BlockEdit', () => ({
   __esModule: true,
   default: (View) => View,
   schemaData: (args = {}) =>
     args.formData || args.data || args.props?.data || {},
 }));
-jest.mock('../_shared/BlockWrapper');
+vi.mock('../_shared/BlockWrapper');
 
 const intl = { formatMessage: (m) => m.defaultMessage };
 const renderView = (props) =>

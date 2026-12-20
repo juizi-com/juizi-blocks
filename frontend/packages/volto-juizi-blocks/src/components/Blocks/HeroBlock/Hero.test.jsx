@@ -7,21 +7,24 @@ import { Provider } from 'react-redux';
 import configureStore from 'redux-mock-store';
 import View, { headingText } from './View';
 import schema from './schema';
+import config from '@plone/volto/registry';
 
-jest.mock('../_shared/BlockWrapper');
-jest.mock('../../BlockEdit/BlockEdit', () => ({
+vi.mock('../_shared/BlockWrapper');
+vi.mock('../../BlockEdit/BlockEdit', () => ({
   __esModule: true,
   default: (View) => View,
   schemaData: (args = {}) =>
     args.formData || args.data || args.props?.data || {},
 }));
-jest.mock('@plone/volto/registry', () => ({
-  settings: {
-    publicURL: 'http://localhost:3000',
-    apiPath: '',
-    externalRoutes: [],
+vi.mock('@plone/volto/registry', () => ({
+  default: {
+    settings: {
+      publicURL: 'http://localhost:3000',
+      apiPath: '',
+      externalRoutes: [],
+    },
+    blocks: { blocksConfig: {} },
   },
-  blocks: { blocksConfig: {} },
 }));
 
 const renderHero = (props, options) =>
@@ -33,9 +36,9 @@ const renderHero = (props, options) =>
   );
 
 describe('Hero', () => {
-  it('starts a Section band with its own heading, not the page title (H1)', () => {
+  it('starts a Section band with its own heading, not the page title (H1)', async () => {
     // getChangedData is not exported; the seeded data shows in the schema.
-    const { HeroEdit } = jest.requireActual('./index');
+    const { HeroEdit } = await vi.importActual('./index');
     expect(HeroEdit).toBeDefined();
     const fields = (data) =>
       schema({ data }).fieldsets.find((f) => f.id === 'content').fields;
@@ -275,7 +278,6 @@ describe('Hero backgrounds and side image', () => {
   });
 
   it("draws a site's own overlay over the background image", () => {
-    const config = jest.requireMock('@plone/volto/registry');
     config.settings.juiziBlocks = {
       overlays: [{ id: 'brand-side', background: 'rgb(2, 62, 138)' }],
     };

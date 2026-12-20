@@ -2,20 +2,22 @@
 // with only the settings it uses.
 import emblaCarouselSchema from './schema';
 
-jest.mock('@plone/volto/registry', () => ({
-  settings: {},
-  blocks: {
-    blocksConfig: {
-      emblaCarousel: {
-        siteStyles: [
-          {
-            id: 'site-cards',
-            title: 'Site cards',
-            component: () => null,
-            metadataFields: ['_all'],
-            cardFields: ['equalHeight'],
-          },
-        ],
+vi.mock('@plone/volto/registry', () => ({
+  default: {
+    settings: {},
+    blocks: {
+      blocksConfig: {
+        emblaCarousel: {
+          siteStyles: [
+            {
+              id: 'site-cards',
+              title: 'Site cards',
+              component: () => null,
+              metadataFields: ['_all'],
+              cardFields: ['equalHeight'],
+            },
+          ],
+        },
       },
     },
   },

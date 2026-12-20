@@ -19,13 +19,13 @@ import {
 } from './print';
 import { DEFAULT_PRINT_CONFIG } from '../../../settings';
 
-jest.mock('../../BlockEdit/BlockEdit', () => ({
+vi.mock('../../BlockEdit/BlockEdit', () => ({
   __esModule: true,
   default: (View) => View,
   schemaData: (args = {}) =>
     args.formData || args.data || args.props?.data || {},
 }));
-jest.mock('../_shared/BlockWrapper');
+vi.mock('../_shared/BlockWrapper');
 
 const content = {
   '@id': '/products/risk-alert/debt-peaks',
@@ -112,7 +112,7 @@ describe('Print button block', () => {
   });
 
   it('only explains itself in the editor, where it never prints', () => {
-    const print = jest.spyOn(window, 'print').mockImplementation(() => {});
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {});
     const { container } = renderView({ isEditMode: true });
     expect(container.textContent).toContain('Site Setup › Juizi Blocks');
     fireEvent.click(screen.getByRole('button', { name: 'Print' }));
@@ -140,19 +140,22 @@ describe('Print button block', () => {
     page.innerHTML = '<div id="page-document"><p>Report</p></div>';
     document.body.appendChild(page);
     let added = null;
-    const print = jest.spyOn(window, 'print').mockImplementation(() => {
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {
       added = document.querySelector('.juizi-print-header')?.textContent;
     });
     renderView({});
     fireEvent.click(screen.getByRole('button', { name: 'Print' }));
-    await screen.findByRole('button', { name: 'Preparing…' });
+    // While printing, the page has the print stylesheet with its @page rule,
+    // and jsdom 28 can't compute styles past an @page rule (browsers can).
+    // Role queries ask for them, so the button is found by its text.
+    await screen.findByText('Preparing…', { selector: 'button, button *' });
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(print).toHaveBeenCalled();
     expect(added).toContain('Risk Alert');
     // Put back once printing is done.
     window.dispatchEvent(new Event('afterprint'));
     expect(document.querySelector('.juizi-print-header')).toBeNull();
-    await screen.findByRole('button', { name: 'Print' });
+    await screen.findByText('Print', { selector: 'button, button *' });
     print.mockRestore();
   });
 });

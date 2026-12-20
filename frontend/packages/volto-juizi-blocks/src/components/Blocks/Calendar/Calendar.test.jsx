@@ -17,42 +17,40 @@ import {
 } from './widgets';
 import View, { pagePath } from './View';
 
-const mockGet = jest.fn();
-const mockPost = jest.fn();
-jest.mock('@plone/volto/helpers/Api/Api', () => ({
+const mockGet = vi.fn();
+const mockPost = vi.fn();
+vi.mock('@plone/volto/helpers/Api/Api', () => ({
   __esModule: true,
   default: function Api() {
     this.get = mockGet;
     this.post = mockPost;
   },
 }));
-jest.mock('@plone/volto/registry', () => ({
+vi.mock('@plone/volto/registry', () => ({
   __esModule: true,
   default: { settings: { apiPath: 'https://example.org' }, blocks: {} },
 }));
-jest.mock('@plone/volto/helpers/Url/Url', () => ({
+vi.mock('@plone/volto/helpers/Url/Url', () => ({
   flattenToAppURL: (url) => url.replace('https://example.org', ''),
   getBaseUrl: (url) => url.replace(/\/(edit|add)$/, ''),
   expandToBackendURL: (url) => url,
   isInternalURL: (url) => !/^https?:/.test(url),
 }));
-jest.mock(
-  '@plone/volto/components/manage/UniversalLink/UniversalLink',
-  () =>
-    ({ href, children, ...rest }) => (
-      <a href={href} {...rest}>
-        {children}
-      </a>
-    ),
-);
-jest.mock('../../BlockEdit/BlockEdit', () => ({
+vi.mock('@plone/volto/components/manage/UniversalLink/UniversalLink', () => ({
+  default: ({ href, children, ...rest }) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  ),
+}));
+vi.mock('../../BlockEdit/BlockEdit', () => ({
   __esModule: true,
   default: () => () => null,
   schemaData: (args) => args.data || {},
 }));
-jest.mock('../_shared/BlockWrapper', () => ({ children }) => (
-  <div className="block">{children}</div>
-));
+vi.mock('../_shared/BlockWrapper', () => ({
+  default: ({ children }) => <div className="block">{children}</div>,
+}));
 
 const event = (id, start, end = start, extra = {}) => ({
   id,

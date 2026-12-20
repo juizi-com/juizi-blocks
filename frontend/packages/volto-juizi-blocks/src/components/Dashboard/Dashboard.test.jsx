@@ -7,14 +7,15 @@ import configureStore from 'redux-mock-store';
 import Dashboard from './Dashboard';
 import { DEFAULT_SETTINGS } from '../../settings';
 
-jest.mock('@plone/volto/components/manage/Toolbar/Toolbar', () => () => null);
+vi.mock('@plone/volto/components/manage/Toolbar/Toolbar', () => ({
+  default: () => null,
+}));
 // Only the tabs matter here: no blocks, and no Volto Light Theme.
-jest.mock('../../blocks', () => ({ juiziBlocks: [] }));
-jest.mock('../../config/vlt', () => ({ hasVLT: () => false }));
-jest.mock(
-  '@plone/volto/components/theme/Unauthorized/Unauthorized',
-  () => () => <h1>Unauthorized</h1>,
-);
+vi.mock('../../blocks', () => ({ juiziBlocks: [] }));
+vi.mock('../../config/vlt', () => ({ hasVLT: () => false }));
+vi.mock('@plone/volto/components/theme/Unauthorized/Unauthorized', () => ({
+  default: () => <h1>Unauthorized</h1>,
+}));
 
 const idle = { loading: false, loaded: true, error: null };
 

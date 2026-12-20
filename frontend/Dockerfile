@@ -15,7 +15,8 @@ RUN --mount=type=cache,id=pnpm,target=/app/.pnpm-store,uid=1000 <<EOT
     rm package.json.temp
     pnpm dlx mrs-developer missdev --no-config --fetch-https
     pnpm install && pnpm build:deps
-    pnpm build
+    # The server bundle can outgrow Node's default heap (about 2 GB) on CI.
+    NODE_OPTIONS="--max-old-space-size=4096" pnpm build
     # This is necessary because the build is trying to recreate the node_modules folder
     # by telling it to CI=1 it will just recreate them
     CI=1 pnpm install --prod
@@ -33,6 +34,5 @@ COPY --from=builder /app/ /app/
 RUN <<EOT
     set -e
     CI=1 npm i -g corepack@latest && corepack enable pnpm
-    CI=1 corepack use pnpm@9.15.9
-    CI=1 corepack prepare pnpm@9.15.9 --activate
+    CI=1 corepack prepare pnpm@10.20.0 --activate
 EOT

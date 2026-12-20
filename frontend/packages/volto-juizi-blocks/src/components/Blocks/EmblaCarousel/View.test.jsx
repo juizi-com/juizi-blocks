@@ -11,18 +11,20 @@ import { Provider } from 'react-redux';
 import configureStore from 'redux-mock-store';
 import View from './View';
 
-jest.mock('../_shared/BlockWrapper');
-jest.mock('@plone/volto/components/manage/UniversalLink/UniversalLink', () =>
+vi.mock('../_shared/BlockWrapper');
+vi.mock('@plone/volto/components/manage/UniversalLink/UniversalLink', () => ({
   // eslint-disable-next-line jsx-a11y/anchor-has-content
-  ({ href, ...props }) => <a href={href} {...props} />,
-);
-jest.mock('@plone/volto/registry', () => ({
-  settings: {
-    publicURL: 'https://www.example.org',
-    apiPath: 'https://www.example.org',
-    externalRoutes: [],
+  default: ({ href, ...props }) => <a href={href} {...props} />,
+}));
+vi.mock('@plone/volto/registry', () => ({
+  default: {
+    settings: {
+      publicURL: 'https://www.example.org',
+      apiPath: 'https://www.example.org',
+      externalRoutes: [],
+    },
+    blocks: { blocksConfig: {} },
   },
-  blocks: { blocksConfig: {} },
 }));
 
 // jsdom has neither; Embla and the logo strip use them.

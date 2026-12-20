@@ -70,6 +70,28 @@ jobs:
       - name: Build without Volto Light Theme
         run: make build-without-vlt
 
+  build-volto-18:
+    name: "Frontend: Build on Volto 18"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Use Node.js ${{ inputs.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      - name: Enable corepack
+        run: npm i -g corepack@latest && corepack enable
+
+      # The development site runs Volto 19; most sites using juizi-blocks
+      # still run Volto 18 with Volto Light Theme 7 (volto-18/README.md).
+      - name: Build on Volto 18 with Volto Light Theme 7
+        run: make build-volto-18
+
   release:
     name: "Frontend: Build and publish container image"
     uses: plone/meta/.github/workflows/container-image-build-push.yml@2.x
@@ -78,6 +100,7 @@ jobs:
       - i18n
       - unit
       - build-without-vlt
+      - build-volto-18
     permissions:
       contents: read
       packages: write
@@ -102,6 +125,7 @@ jobs:
       - i18n
       - unit
       - build-without-vlt
+      - build-volto-18
       - release
     steps:
       - name: Write report
@@ -113,4 +137,5 @@ jobs:
           echo '| i18n | ${{ needs.i18n.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| unit | ${{ needs.unit.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| build-without-vlt | ${{ needs.build-without-vlt.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| build-volto-18 | ${{ needs.build-volto-18.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| release | ${{ needs.release.result }} |' >> $GITHUB_STEP_SUMMARY

@@ -6,7 +6,7 @@ import { LEFT_OUT_MARKER } from '../HeroBlock/tocHeadings';
 
 // The package ships TypeScript source Volto's Jest setup doesn't transpile:
 // stand in its block model 2 markup (see __mocks__/BlockWrapper.jsx).
-jest.mock('@kitconcept/volto-bm3-compat', () => ({
+vi.mock('@kitconcept/volto-bm3-compat', () => ({
   BlockWrapper: ({ data, className, children }) => (
     <div className={['block', data?.['@type'], className].join(' ')}>
       {children}

@@ -18,7 +18,7 @@
     "build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build",
     "build:deps": "pnpm --filter @plone/registry --filter @plone/components build",
     "i18n": "pnpm --filter volto-juizi-blocks i18n && VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n",
-    "test": "RAZZLE_JEST_CONFIG=$(pwd)/jest-addon.config.js pnpm --filter @plone/volto test -- --passWithNoTests",
+    "test": "pnpm --filter volto-juizi-blocks exec vitest",
     "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 'packages/**/src/**/*.{js,jsx,ts,tsx}'",
     "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --fix 'packages/**/src/**/*.{js,jsx,ts,tsx}'",
     "prettier": "prettier --check 'packages/**/src/**/*.{js,jsx,ts,tsx}'",
@@ -31,21 +31,21 @@
     "release-alpha": "pnpm --filter volto-juizi-blocks release-alpha"
   },
   "dependencies": {
-    "@eeacms/volto-accordion-block": "^10.4.6",
-    "@kitconcept/volto-banner-block": "^1.2.1",
-    "@kitconcept/volto-button-block": "^4.0.0",
-    "@kitconcept/volto-carousel-block": "^2.0.0",
-    "@kitconcept/volto-dsgvo-banner": "^3.0.1",
-    "@kitconcept/volto-heading-block": "^2.5.0",
-    "@kitconcept/volto-highlight-block": "^4.5.1",
-    "@kitconcept/volto-introduction-block": "^1.4.1",
-    "@kitconcept/volto-light-theme": "7.8.6",
-    "@kitconcept/volto-logos-block": "^3.0.0",
-    "@kitconcept/volto-separator-block": "^4.2.1",
-    "@kitconcept/volto-slider-block": "^6.4.1",
+    "@eeacms/volto-accordion-block": "^14.1.0",
+    "@kitconcept/volto-banner-block": "^1.3.0",
+    "@kitconcept/volto-button-block": "^5.1.0",
+    "@kitconcept/volto-carousel-block": "^3.1.0",
+    "@kitconcept/volto-dsgvo-banner": "^4.0.1",
+    "@kitconcept/volto-heading-block": "^2.6.1",
+    "@kitconcept/volto-highlight-block": "^5.4.0",
+    "@kitconcept/volto-introduction-block": "^1.5.0",
+    "@kitconcept/volto-light-theme": "8.1.2",
+    "@kitconcept/volto-logos-block": "^4.1.0",
+    "@kitconcept/volto-separator-block": "^5.1.0",
+    "@kitconcept/volto-slider-block": "^7.2.0",
     "@plone/registry": "workspace:*",
     "@plone/volto": "workspace:*",
-    "@plonegovbr/volto-social-media": "^2.0.0",
+    "@plonegovbr/volto-social-media": "^3.1.0",
     "volto-juizi-blocks": "workspace:*"
   },
   "devDependencies": {
@@ -55,11 +55,25 @@
     "overrides": {
       "@pmmmwh/react-refresh-webpack-plugin": "^0.5.15",
       "react-refresh": "^0.14.2",
-      "@kitconcept/volto-light-theme": "7.8.6",
+      "@kitconcept/volto-light-theme": "8.1.2",
       "embla-carousel-react": "^8.6.0",
       "embla-carousel": "^8.6.0",
-      "embla-carousel-autoplay": "^8.6.0"
-    }
+      "embla-carousel-autoplay": "^8.6.0",
+      "webpack": "catalog:"
+    },
+    "ignoredBuiltDependencies": [
+      "@parcel/watcher"
+    ],
+    "onlyBuiltDependencies": [
+      "core-js",
+      "core-js-pure",
+      "cypress",
+      "es5-ext",
+      "esbuild",
+      "full-icu",
+      "lightningcss-cli",
+      "unrs-resolver"
+    ]
   },
-  "packageManager": "pnpm@9.15.9"
+  "packageManager": "pnpm@10.20.0"
 }

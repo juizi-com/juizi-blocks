@@ -12,13 +12,13 @@ import {
 } from './audio';
 import messages from './messages';
 
-jest.mock('../../BlockEdit/BlockEdit', () => ({
+vi.mock('../../BlockEdit/BlockEdit', () => ({
   __esModule: true,
   default: (View) => View,
   schemaData: (args = {}) =>
     args.formData || args.data || args.props?.data || {},
 }));
-jest.mock('../_shared/BlockWrapper');
+vi.mock('../_shared/BlockWrapper');
 
 const intl = { formatMessage: (m) => m.defaultMessage };
 const renderView = (props) =>
@@ -158,7 +158,7 @@ describe('Audio block', () => {
   });
 
   it('keeps Enter and the arrow keys for the player while editing', () => {
-    const onKeyDown = jest.fn();
+    const onKeyDown = vi.fn();
     const { container } = render(
       <IntlProvider locale="en">
         {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}

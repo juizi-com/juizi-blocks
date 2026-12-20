@@ -4,7 +4,7 @@ import installDonationExtension from './index';
 import schemaEnhancer from './schema';
 import Frame, { formColorVars } from './Frame';
 
-jest.mock('@plone/volto/registry', () => ({ settings: {} }));
+vi.mock('@plone/volto/registry', () => ({ default: { settings: {} } }));
 
 const baseSchema = () => ({
   fieldsets: [
@@ -16,7 +16,7 @@ const baseSchema = () => ({
 
 describe('donation block extension', () => {
   it('registers the utility the donation block looks up', () => {
-    const config = { registerUtility: jest.fn(), blocks: { blocksConfig: {} } };
+    const config = { registerUtility: vi.fn(), blocks: { blocksConfig: {} } };
     installDonationExtension(config);
     const [{ type, name, method }] = config.registerUtility.mock.calls[0];
     expect([type, name]).toEqual(['blockExtension', 'donationBlock']);
@@ -27,7 +27,7 @@ describe('donation block extension', () => {
 
   it('moves the donation block into the Juizi group when donations loaded first', () => {
     const config = {
-      registerUtility: jest.fn(),
+      registerUtility: vi.fn(),
       blocks: { blocksConfig: { donationBlock: { group: 'common' } } },
     };
     installDonationExtension(config);
@@ -104,7 +104,7 @@ describe('donation block extension', () => {
     expect(frame.style.backgroundColor).toBe('rgb(2, 62, 138)');
     const bg = frame.querySelector('.juizi-donation-frame__bg');
     expect(bg).toHaveAttribute('aria-hidden', 'true');
-    expect(bg.style.backgroundImage).toBe('url(/pattern/@@images/image)');
+    expect(bg.style.backgroundImage).toBe('url("/pattern/@@images/image")');
     expect(frame.querySelector('.juizi-donation-frame__overlay')).toBeNull();
   });
 

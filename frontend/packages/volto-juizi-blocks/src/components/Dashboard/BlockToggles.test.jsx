@@ -30,7 +30,7 @@ const userGroups = [
   { id: 'editors', title: 'Editors' },
 ];
 
-const renderToggles = (lists, onChange = jest.fn()) =>
+const renderToggles = (lists, onChange = vi.fn()) =>
   render(
     <IntlProvider locale="en">
       <BlockToggles
@@ -53,7 +53,7 @@ describe('BlockToggles', () => {
             groups={groups}
             lists={{ ...none, block_groups: { juiziHero: ['editors'] } }}
             userGroups={loaded}
-            onChange={jest.fn()}
+            onChange={vi.fn()}
           />
         </IntlProvider>,
       );
@@ -77,7 +77,7 @@ describe('BlockToggles', () => {
   });
 
   it('can switch a disabled block back on', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     const { container } = renderToggles(
       { disabled_blocks: ['juiziHero'], enabled_blocks: [] },
       onChange,
@@ -89,7 +89,7 @@ describe('BlockToggles', () => {
   });
 
   it('switches on a block that is off by default', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     renderToggles(none, onChange);
     fireEvent.click(screen.getByLabelText('Legacy hero: Disabled'));
     expect(onChange).toHaveBeenCalledWith({
@@ -129,7 +129,7 @@ describe('BlockToggles', () => {
             },
           ]}
           lists={{ disabled_blocks: ['emblaCarousel'], enabled_blocks: [] }}
-          onChange={jest.fn()}
+          onChange={vi.fn()}
         />
       </IntlProvider>,
     );
@@ -144,7 +144,7 @@ describe('BlockToggles', () => {
   });
 
   it('resets only registered blocks', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     renderToggles(
       {
         disabled_blocks: ['juiziHero', 'gone'],
@@ -162,7 +162,7 @@ describe('BlockToggles', () => {
   });
 
   it('offers switched-on blocks to everybody until groups are picked', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     renderToggles(none, onChange);
     // Juizi Hero and Event metadata; not the locked Image or the off hero.
     expect(screen.getAllByText('Who can add it: Everybody')).toHaveLength(2);
@@ -174,7 +174,7 @@ describe('BlockToggles', () => {
   });
 
   it('shows the chosen groups when collapsed and can reset to everybody', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     renderToggles(
       { ...none, block_groups: { juiziHero: ['editors', 'removed'] } },
       onChange,

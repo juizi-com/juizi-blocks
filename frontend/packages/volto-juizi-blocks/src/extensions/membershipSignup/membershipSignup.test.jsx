@@ -5,7 +5,7 @@ import schemaEnhancer from './schema';
 import Frame, { formColorVars } from './Frame';
 import buttonProps from './buttonProps';
 
-jest.mock('@plone/volto/registry', () => ({ settings: {} }));
+vi.mock('@plone/volto/registry', () => ({ default: { settings: {} } }));
 
 const baseSchema = () => ({
   fieldsets: [
@@ -17,7 +17,7 @@ const baseSchema = () => ({
 
 describe('membership sign-up block extension', () => {
   it('registers the utility the sign-up block looks up', () => {
-    const config = { registerUtility: jest.fn(), blocks: { blocksConfig: {} } };
+    const config = { registerUtility: vi.fn(), blocks: { blocksConfig: {} } };
     installMembershipSignupExtension(config);
     const [{ type, name, method }] = config.registerUtility.mock.calls[0];
     expect([type, name]).toEqual(['blockExtension', 'membershipSignup']);
@@ -33,7 +33,7 @@ describe('membership sign-up block extension', () => {
 
   it('moves the sign-up block into the Juizi group when membership loaded first', () => {
     const config = {
-      registerUtility: jest.fn(),
+      registerUtility: vi.fn(),
       blocks: { blocksConfig: { membershipSignup: { group: 'common' } } },
     };
     installMembershipSignupExtension(config);

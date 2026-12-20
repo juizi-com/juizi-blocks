@@ -25,7 +25,7 @@ const otherSite = {
 };
 
 const renderPanel = (props = {}) => {
-  const onImport = jest.fn();
+  const onImport = vi.fn();
   render(
     <IntlProvider locale="en">
       <TransferPanel
@@ -59,15 +59,15 @@ describe('TransferPanel', () => {
   let created;
   beforeEach(() => {
     created = [];
-    global.URL.createObjectURL = jest.fn((blob) => {
+    global.URL.createObjectURL = vi.fn((blob) => {
       created.push(blob);
       return 'blob:settings';
     });
-    global.URL.revokeObjectURL = jest.fn();
+    global.URL.revokeObjectURL = vi.fn();
   });
 
   it('downloads the saved settings', async () => {
-    const click = jest
+    const click = vi
       .spyOn(HTMLAnchorElement.prototype, 'click')
       .mockImplementation(function () {
         expect(this.download).toMatch(

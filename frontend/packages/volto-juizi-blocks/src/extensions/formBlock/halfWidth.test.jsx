@@ -10,12 +10,14 @@ import {
 } from './halfWidth';
 import installFormBlockExtension from './index';
 
-jest.mock('@plone/volto/registry', () => ({ settings: {} }));
-jest.mock('react-intl', () => ({
-  ...jest.requireActual('react-intl'),
-  useIntl: () =>
-    jest.requireActual('react-intl').createIntl({ locale: 'en', messages: {} }),
-}));
+vi.mock('@plone/volto/registry', () => ({ default: { settings: {} } }));
+vi.mock('react-intl', async (importOriginal) => {
+  const actual = await importOriginal();
+  return {
+    ...actual,
+    useIntl: () => actual.createIntl({ locale: 'en', messages: {} }),
+  };
+});
 
 // The shape of volto-form-block's field schema: the type's own options, then
 // Required, then the visibility conditions.
@@ -194,7 +196,7 @@ describe('Form block: half-width fields', () => {
           form: {
             view,
             edit: () => null,
-            formSchema: jest.fn(),
+            formSchema: vi.fn(),
             fieldSchema: FieldSchema,
           },
         },
@@ -214,7 +216,7 @@ describe('Form block: half-width fields', () => {
     const noFields = {
       blocks: {
         blocksConfig: {
-          form: { view, edit: () => null, formSchema: jest.fn() },
+          form: { view, edit: () => null, formSchema: vi.fn() },
         },
       },
     };

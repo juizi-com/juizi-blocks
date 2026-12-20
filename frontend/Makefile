@@ -67,6 +67,14 @@ build: ## Build a production bundle for distribution of the project with the add
 build-without-vlt: ## Build a production bundle for a site without Volto Light Theme
 	VOLTOCONFIG=$(CURRENT_DIR)/volto.config.no-vlt.js pnpm --filter @plone/volto build
 
+.PHONY: build-volto-18
+build-volto-18: ## Build the add-on on Volto 18 with Volto Light Theme 7 (see volto-18/README.md)
+	rm -rf volto-18/packages && mkdir -p volto-18/packages
+	rsync -a --exclude node_modules --exclude build packages/volto-juizi-blocks volto-18/packages/
+	(cd volto-18 && pnpm dlx mrs-developer missdev --no-config --fetch-https)
+	(cd volto-18 && pnpm install --no-frozen-lockfile && pnpm build:deps)
+	(cd volto-18 && NODE_OPTIONS="--max-old-space-size=4096" pnpm build)
+
 core/packages/registry/dist: $(shell find core/packages/registry/src -type f)
 	pnpm --filter @plone/registry build
 
@@ -112,7 +120,7 @@ test: ## Run unit tests
 ci-test: ## Run unit tests in CI
 	# Unit Tests need the i18n to be built
 	VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n
-	CI=1 RAZZLE_JEST_CONFIG=$(CURRENT_DIR)/jest-addon.config.js pnpm run --filter @plone/volto test --passWithNoTests
+	CI=1 pnpm run test run --passWithNoTests
 
 .PHONY: backend-docker-start
 backend-docker-start:	## Starts a Docker-based backend for development

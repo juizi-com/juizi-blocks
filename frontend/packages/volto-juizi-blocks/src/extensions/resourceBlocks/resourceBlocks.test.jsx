@@ -6,10 +6,10 @@ import { RESOURCE_BLOCK_IDS, makeSchemaEnhancer } from './schema';
 import { isInstalled } from '../../settings/runtime';
 import { getBlockColorList } from '../../config/colors';
 
-jest.mock('@plone/volto/registry', () => ({ settings: {} }));
-jest.mock('../../settings/runtime', () => ({
-  ...jest.requireActual('../../settings/runtime'),
-  isInstalled: jest.fn(() => true),
+vi.mock('@plone/volto/registry', () => ({ default: { settings: {} } }));
+vi.mock('../../settings/runtime', async (importOriginal) => ({
+  ...(await importOriginal()),
+  isInstalled: vi.fn(() => true),
 }));
 
 const baseSchema = () => ({
@@ -23,7 +23,7 @@ const panels = (id, formData) =>
 
 describe('resource blocks extension', () => {
   const install = () => {
-    const config = { registerUtility: jest.fn(), blocks: { blocksConfig: {} } };
+    const config = { registerUtility: vi.fn(), blocks: { blocksConfig: {} } };
     installResourceBlocksExtension(config);
     return config;
   };
@@ -46,7 +46,7 @@ describe('resource blocks extension', () => {
   it("leaves a block's group alone", () => {
     const resourceFacts = { id: 'resourceFacts', group: 'resource' };
     const config = {
-      registerUtility: jest.fn(),
+      registerUtility: vi.fn(),
       blocks: { blocksConfig: { resourceFacts } },
     };
     installResourceBlocksExtension(config);

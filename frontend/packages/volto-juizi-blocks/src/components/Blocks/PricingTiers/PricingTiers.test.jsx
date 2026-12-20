@@ -7,30 +7,31 @@ import pricingTiers from './index';
 import schema from './schema';
 import messages from './messages';
 
-jest.mock('../_shared/BlockWrapper');
-jest.mock('../../BlockEdit/BlockEdit', () => ({
+vi.mock('../_shared/BlockWrapper');
+vi.mock('../../BlockEdit/BlockEdit', () => ({
   __esModule: true,
   default: (View) => View,
   schemaData: (args = {}) =>
     args.formData || args.data || args.props?.data || {},
 }));
-jest.mock('@plone/volto/registry', () => ({
-  settings: {
-    publicURL: 'http://localhost:3000',
-    apiPath: '',
-    externalRoutes: [],
+vi.mock('@plone/volto/registry', () => ({
+  default: {
+    settings: {
+      publicURL: 'http://localhost:3000',
+      apiPath: '',
+      externalRoutes: [],
+    },
+    blocks: { blocksConfig: {} },
   },
-  blocks: { blocksConfig: {} },
 }));
 // Records the carousel's options and plugins (autoplay).
-const mockEmbla = jest.fn(() => [() => {}, undefined]);
-jest.mock(
-  'embla-carousel-react',
-  () =>
-    (...args) =>
-      mockEmbla(...args),
-);
-jest.mock('embla-carousel-autoplay', () => () => 'autoplay');
+const mockEmbla = vi.fn(() => [() => {}, undefined]);
+vi.mock('embla-carousel-react', () => ({
+  default: (...args) => mockEmbla(...args),
+}));
+vi.mock('embla-carousel-autoplay', () => ({
+  default: () => 'autoplay',
+}));
 
 const intl = createIntl({ locale: 'en' });
 const html = (data) => ({

@@ -5,7 +5,7 @@ import { DEFAULT_SETTINGS } from '../settings/constants';
 
 // A light manifest: the real one imports every block component (and with it
 // most of Volto). The registration logic is what is tested here.
-jest.mock('../blocks', () => ({
+vi.mock('../blocks', () => ({
   juiziBlocks: [
     {
       id: 'emblaCarousel',

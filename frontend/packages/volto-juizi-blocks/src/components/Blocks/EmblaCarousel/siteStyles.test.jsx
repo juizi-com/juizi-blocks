@@ -5,6 +5,7 @@ import { renderWithIntl as render } from '../_shared/testUtils';
 import { Provider } from 'react-redux';
 import configureStore from 'redux-mock-store';
 import View from './View';
+import config from '@plone/volto/registry';
 
 const SiteSlide = ({ slide, item }) => (
   <div className="site-slide">
@@ -12,18 +13,20 @@ const SiteSlide = ({ slide, item }) => (
   </div>
 );
 
-jest.mock('../_shared/BlockWrapper');
-jest.mock('@plone/volto/components/manage/UniversalLink/UniversalLink', () =>
+vi.mock('../_shared/BlockWrapper');
+vi.mock('@plone/volto/components/manage/UniversalLink/UniversalLink', () => ({
   // eslint-disable-next-line jsx-a11y/anchor-has-content
-  ({ href, ...props }) => <a href={href} {...props} />,
-);
-jest.mock('@plone/volto/registry', () => ({
-  settings: {
-    publicURL: 'https://www.example.org',
-    apiPath: 'https://www.example.org',
-    externalRoutes: [],
+  default: ({ href, ...props }) => <a href={href} {...props} />,
+}));
+vi.mock('@plone/volto/registry', () => ({
+  default: {
+    settings: {
+      publicURL: 'https://www.example.org',
+      apiPath: 'https://www.example.org',
+      externalRoutes: [],
+    },
+    blocks: { blocksConfig: { emblaCarousel: {} } },
   },
-  blocks: { blocksConfig: { emblaCarousel: {} } },
 }));
 
 class NoopObserver {
@@ -34,7 +37,6 @@ class NoopObserver {
 beforeAll(() => {
   global.IntersectionObserver = global.IntersectionObserver || NoopObserver;
   global.ResizeObserver = global.ResizeObserver || NoopObserver;
-  const config = require('@plone/volto/registry');
   config.blocks.blocksConfig.emblaCarousel.siteStyles = [
     {
       id: 'site-cards',

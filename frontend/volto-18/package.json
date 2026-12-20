@@ -1,0 +1,26 @@
+{
+  "name": "volto-juizi-blocks-volto-18-check",
+  "private": true,
+  "description": "Builds volto-juizi-blocks on Volto 18 with Volto Light Theme 7",
+  "scripts": {
+    "build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build",
+    "build:deps": "pnpm --filter @plone/registry --filter @plone/components build"
+  },
+  "dependencies": {
+    "@kitconcept/volto-light-theme": "7.8.6",
+    "@plone/registry": "workspace:*",
+    "@plone/volto": "workspace:*",
+    "volto-juizi-blocks": "workspace:*"
+  },
+  "devDependencies": {
+    "mrs-developer": "^2.2.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@pmmmwh/react-refresh-webpack-plugin": "^0.5.15",
+      "react-refresh": "^0.14.2",
+      "@kitconcept/volto-light-theme": "7.8.6"
+    }
+  },
+  "packageManager": "pnpm@9.15.9"
+}

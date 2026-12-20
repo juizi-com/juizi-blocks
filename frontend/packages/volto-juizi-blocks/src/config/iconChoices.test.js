@@ -1,8 +1,7 @@
 import { customSvgMap, getCustomSvg, getIconChoices } from './iconChoices';
+import config from '@plone/volto/registry';
 
-jest.mock('@plone/volto/registry', () => ({ settings: {} }));
-
-const config = jest.requireMock('@plone/volto/registry');
+vi.mock('@plone/volto/registry', () => ({ default: { settings: {} } }));
 
 afterEach(() => {
   delete config.settings.juiziBlocks;

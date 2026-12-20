@@ -23,14 +23,14 @@ import { getCardLook, getRankedGroups, getStats } from './Cards';
 import ChartTypeWidget from './widgets/ChartTypeWidget';
 import messages from './messages';
 
-jest.mock('../../BlockEdit/BlockEdit', () => ({
+vi.mock('../../BlockEdit/BlockEdit', () => ({
   __esModule: true,
   default: (View) => View,
   schemaData: (args = {}) =>
     args.formData || args.data || args.props?.data || {},
 }));
-jest.mock('../_shared/BlockWrapper');
-jest.mock('../../../settings', () => ({
+vi.mock('../_shared/BlockWrapper');
+vi.mock('../../../settings', () => ({
   useJuiziBlocksSettings: () => ({
     color_config: {
       colors: [
@@ -41,12 +41,9 @@ jest.mock('../../../settings', () => ({
     },
   }),
 }));
-jest.mock(
-  '@plone/volto/components/manage/Widgets/FormFieldWrapper',
-  () =>
-    ({ children }) =>
-      children,
-);
+vi.mock('@plone/volto/components/manage/Widgets/FormFieldWrapper', () => ({
+  default: ({ children }) => children,
+}));
 
 // CRA's live report (city-of-johannesburg-tariff-increases…), as saved by
 // the older GraphBlock, with the data the backend adds.
@@ -498,7 +495,7 @@ describe('Data visualisation block', () => {
     });
 
     it('picks a view from the picture grid', () => {
-      const onChange = jest.fn();
+      const onChange = vi.fn();
       render(
         <IntlProvider locale="en">
           <ChartTypeWidget id="chartType" value="bar" onChange={onChange} />

@@ -5,13 +5,13 @@ import EditorLanguage, { withEditorLanguage } from './EditorLanguage';
 import { useJuiziBlocksSettings } from '../settings/hooks';
 import loadMessages from './loadMessages';
 
-jest.mock('../settings/hooks', () => ({ useJuiziBlocksSettings: jest.fn() }));
-jest.mock('./loadMessages', () => ({
+vi.mock('../settings/hooks', () => ({ useJuiziBlocksSettings: vi.fn() }));
+vi.mock('./loadMessages', () => ({
   __esModule: true,
-  default: jest.fn(),
+  default: vi.fn(),
   cachedMessages: () => undefined,
 }));
-jest.mock('@plone/volto/helpers/Utils/Utils', () => ({
+vi.mock('@plone/volto/helpers/Utils/Utils', () => ({
   toReactIntlLang: (code) =>
     code.includes('-')
       ? `${code.split('-')[0]}-${code.split('-')[1].toUpperCase()}`

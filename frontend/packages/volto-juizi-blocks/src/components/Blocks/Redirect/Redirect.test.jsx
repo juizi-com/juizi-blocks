@@ -11,14 +11,16 @@ import {
   rememberRedirect,
 } from './redirectTarget';
 
-jest.mock('../_shared/BlockWrapper');
-jest.mock('@plone/volto/registry', () => ({
-  settings: {
-    publicURL: 'http://localhost:3000',
-    apiPath: '',
-    externalRoutes: [],
+vi.mock('../_shared/BlockWrapper');
+vi.mock('@plone/volto/registry', () => ({
+  default: {
+    settings: {
+      publicURL: 'http://localhost:3000',
+      apiPath: '',
+      externalRoutes: [],
+    },
+    blocks: { blocksConfig: {} },
   },
-  blocks: { blocksConfig: {} },
 }));
 
 const renderView = (
@@ -53,7 +55,22 @@ const renderView = (
   );
 };
 
+// Volto's test setup swaps sessionStorage for stubs that keep nothing; the
+// loop guard needs one that remembers.
+const memoryStorage = () => {
+  const items = new Map();
+  return {
+    getItem: (key) => (items.has(key) ? items.get(key) : null),
+    setItem: (key, value) => items.set(key, String(value)),
+    removeItem: (key) => items.delete(key),
+    clear: () => items.clear(),
+  };
+};
+
 describe('Redirect view', () => {
+  beforeEach(() => {
+    vi.stubGlobal('sessionStorage', memoryStorage());
+  });
   beforeEach(() => window.sessionStorage.clear());
 
   it('shows visitors nothing when no destination is set', () => {

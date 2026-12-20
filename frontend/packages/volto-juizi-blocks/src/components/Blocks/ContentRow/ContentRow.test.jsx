@@ -8,22 +8,26 @@ import {
 import View, { hasRichText } from './View';
 import schema from './schema';
 
-jest.mock('../_shared/BlockWrapper');
-jest.mock('../../BlockEdit/BlockEdit', () => ({
+vi.mock('../_shared/BlockWrapper');
+vi.mock('../../BlockEdit/BlockEdit', () => ({
   __esModule: true,
   default: (View) => View,
   schemaData: (args = {}) =>
     args.formData || args.data || args.props?.data || {},
 }));
-jest.mock('@plone/volto/registry', () => ({
-  settings: {
-    publicURL: 'http://localhost:3000',
-    apiPath: '',
-    externalRoutes: [],
+vi.mock('@plone/volto/registry', () => ({
+  default: {
+    settings: {
+      publicURL: 'http://localhost:3000',
+      apiPath: '',
+      externalRoutes: [],
+    },
+    blocks: { blocksConfig: {} },
   },
-  blocks: { blocksConfig: {} },
 }));
-jest.mock('embla-carousel-react', () => () => [() => {}, undefined]);
+vi.mock('embla-carousel-react', () => ({
+  default: () => [() => {}, undefined],
+}));
 
 describe('Content Row', () => {
   it('lists the four real styles, in dropdown order (CR3)', () => {
@@ -489,8 +493,10 @@ describe('Content Row description', () => {
     expect(container.querySelector('section')).toBeNull();
   });
 
-  it('hands the editor saved plain text as rich text, without losing any', () => {
-    const { plainTextToRichText } = jest.requireActual('../_shared/RichText');
+  it('hands the editor saved plain text as rich text, without losing any', async () => {
+    const { plainTextToRichText } = await vi.importActual(
+      '../_shared/RichText',
+    );
     expect(plainTextToRichText('Fish & <chips>\nfor all\n\nNext')).toEqual({
       'content-type': 'text/html',
       data: '<p>Fish &amp; &lt;chips&gt; for all</p><p>Next</p>',
