@@ -47,6 +47,32 @@ export const resolveScales = (scales, basePath, targetSize) => {
   }
 };
 
+const SVG_TYPE = 'image/svg+xml';
+const isSvgFile = (url) => /\.svg$/i.test(url || '');
+const isSvgEntry = (entry) =>
+  entry?.['content-type'] === SVG_TYPE || isSvgFile(entry?.download);
+
+/**
+ * URL for one image_scales entry. An SVG always uses the original file: it is
+ * sharp at any size, and Plone serves an empty file for a scale of an SVG that
+ * has no width and height of its own (plone.scale can't read its size).
+ */
+const entryUrl = (entry, basePath, targetSize) =>
+  resolveScales(
+    isSvgEntry(entry) && entry.download ? { original: entry } : entry?.scales,
+    basePath,
+    targetSize,
+  );
+
+/** Whether an object browser pick or catalog brain is an SVG image. */
+const isSvgItem = (item) => {
+  const field = item.image_scales?.[item.image_field];
+  const entry = Array.isArray(field) ? field[0] : field;
+  return (
+    isSvgEntry(entry) || item.mime_type === SVG_TYPE || isSvgFile(item['@id'])
+  );
+};
+
 /** Best image URL for a catalog brain or content object, or ''. */
 export const getImageUrl = (item, targetSize) => {
   try {
@@ -58,7 +84,7 @@ export const getImageUrl = (item, targetSize) => {
       if (fieldScales) {
         if (Array.isArray(fieldScales) && fieldScales.length > 0) {
           const entry = fieldScales[0];
-          const url = resolveScales(entry.scales, entry.base_path, targetSize);
+          const url = entryUrl(entry, entry.base_path, targetSize);
           if (url) return url;
           if (entry.download && entry.base_path) {
             return `${entry.base_path}/${entry.download}`;
@@ -76,14 +102,14 @@ export const getImageUrl = (item, targetSize) => {
       const fieldScales = item.preview_image_scales[item.preview_image_field];
       if (Array.isArray(fieldScales) && fieldScales.length > 0) {
         const entry = fieldScales[0];
-        const url = resolveScales(entry.scales, entry.base_path, targetSize);
+        const url = entryUrl(entry, entry.base_path, targetSize);
         if (url) return url;
       }
     }
     if (item.lead_image) {
       if (item.lead_image['@id'])
         return `${item.lead_image['@id']}/@@images/image`;
-      const url = resolveScales(item.lead_image.scales, null);
+      const url = entryUrl(item.lead_image, null);
       if (url) return url;
     }
     // Direct image field
@@ -109,14 +135,14 @@ export const getListingImageUrl = (item, targetSize) => {
 
 /**
  * URL of the first image picked in an object browser image field, or ''.
- * `scale` adds a named scale (e.g. 'large').
+ * `scale` adds a named scale (e.g. 'large'), except for an SVG (see entryUrl).
  */
 export const getPickedImageUrl = (image, scale) => {
   const item = Array.isArray(image) ? image[0] : image;
   if (!item) return '';
   if (item['@id']) {
     const base = `${flattenToAppURL(item['@id'])}/@@images/image`;
-    return scale ? `${base}/${scale}` : base;
+    return scale && !isSvgItem(item) ? `${base}/${scale}` : base;
   }
   return item.download ? flattenToAppURL(item.download) : '';
 };
