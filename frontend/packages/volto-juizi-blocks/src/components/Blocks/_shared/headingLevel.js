@@ -22,6 +22,7 @@
  */
 
 import { createContext, useContext } from 'react';
+import config from '@plone/volto/registry';
 
 const HEADING_TYPES = { h1: 1, h2: 2, h3: 3, h4: 4, h5: 5, h6: 6 };
 
@@ -102,6 +103,26 @@ export const headingLevels = (
     ? Math.min(designedItem, title + 1)
     : Math.min(designedItem, prev + 1);
   return { title, item };
+};
+
+/**
+ * The level (2 to 4) of a block's own title: 2, unless the site's add-on
+ * says otherwise for this block, e.g. a title that is part of the section
+ * above it:
+ *
+ *   config.settings.juiziBlocks.titleLevel = ({ blockId, properties }) => 3;
+ *
+ * Unlike `aria-level` above, this changes the tag, so the title also takes
+ * the look of that level. Asked while rendering, in the editor and on the
+ * page, and never saved.
+ */
+export const siteTitleLevel = (props) => {
+  const level = config.settings?.juiziBlocks?.titleLevel?.({
+    blockId: blockIdOf(props),
+    properties: props?.properties,
+    data: props?.data,
+  });
+  return [2, 3, 4].includes(level) ? level : 2;
 };
 
 /** `aria-level` for a heading whose tag is `tagLevel`, only when it differs. */

@@ -144,7 +144,7 @@
 .gallery__grid-caption {
   display: block;
   padding: 0.4rem 0;
-  font-size: 0.85rem;
+  font-size: var(--juizi-small-font-size, 0.85rem);
   opacity: 0.85;
 }
 
@@ -185,7 +185,7 @@
 }
 
 .gallery__lightbox-counter {
-  font-size: 0.85rem;
+  font-size: var(--juizi-small-font-size, 0.85rem);
   opacity: 0.7;
 }
 

@@ -606,6 +606,24 @@ worked example: None, Gradient and six brand gradients.
 | `overlayById(id)` | A built-in overlay, to reuse in a site's list |
 | `DEFAULT_OVERLAY` | `'gradient'`, for blocks with none saved |
 
+### Block title levels: `config.settings.juiziBlocks.titleLevel`
+
+Content Row, Carousel and Gallery titles are `<h2>`. A site's add-on can give
+a title another level (2 to 4), for example when the block is part of the
+section above it:
+
+```js
+config.settings.juiziBlocks = {
+  ...config.settings.juiziBlocks,
+  titleLevel: ({ blockId, properties, data }) => (partOfSection ? 3 : 2),
+};
+```
+
+It is asked while rendering, in the editor and on the page, so work it out from
+the arguments alone; nothing is saved. The tag changes, so the site's theme
+styles the title at that level, and item headings are announced one level below
+it.
+
 ### Text colour follows the background
 
 Blocks never ask editors for a text colour. It follows the background:
@@ -682,7 +700,8 @@ override on a narrower selector wouldn't reach them.
 | Group | Tokens |
 |---|---|
 | Typography | `--juizi-heading-font-family`, `--juizi-preheader-*`, `--juizi-title-*`, `--juizi-hero-title-*`, `--juizi-description-*`, `--juizi-item-*` |
-| Spacing | `--juizi-pad-compact` / `-default` / `-spacious` / `-extra-spacious` (+ `-mobile`) |
+| Spacing | `--juizi-pad-compact` / `-default` / `-spacious` / `-extra-spacious` (+ `-mobile`); `--juizi-header-text-gap` (between a Hero's or Content Row's header lines) and `--juizi-header-gap` (from a Content Row's header to its items), both unset: each block's own value |
+| Small text | `--juizi-item-text-font-size` (a Content Row item's text) and `--juizi-small-font-size` (slide dates, Hero breadcrumbs, gallery captions), both unset: each block's own size |
 | Width | `--juizi-gutter`, `--juizi-content-width`, per-block `--juizi-*-width` |
 | Boxes | `--juizi-callout-padding` (1.5rem), `--juizi-redirect-padding` (1.25rem) |
 | Cards | `--juizi-card-radius`, `--juizi-card-shadow` |
