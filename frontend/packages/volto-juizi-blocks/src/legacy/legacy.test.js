@@ -104,6 +104,35 @@ describe('legacy block conversion', () => {
     });
   });
 
+  it('EmblaCarousel logo strip → the logo style', () => {
+    const strip = { '@type': 'EmblaCarousel', displayMode: 'logo-strip' };
+    expect(
+      convertLegacyBlock({
+        ...strip,
+        logoHeight: '48',
+        logoMaxHeight: '200',
+        alignment: 'left',
+      }),
+    ).toMatchObject({
+      '@type': 'emblaCarousel',
+      displayMode: 'logo-marquee',
+      logoHeight: '200',
+      logoAlignment: 'left',
+    });
+    expect(convertLegacyBlock(strip)).toMatchObject({
+      logoHeight: '60',
+      logoAlignment: 'center',
+    });
+  });
+
+  it('customHero listing block titles keeps its links with h2 off', () => {
+    const hero = { '@type': 'customHero', useTOC: true, useH2: false };
+    expect(convertLegacyBlock({ ...hero, useBlockTitles: true }).useH2).toBe(
+      true,
+    );
+    expect(convertLegacyBlock(hero).useH2).toBe(false);
+  });
+
   it('EmblaRatings → emblaCarousel (reviews mode)', () => {
     const converted = convertLegacyBlock({
       '@type': 'EmblaRatings',

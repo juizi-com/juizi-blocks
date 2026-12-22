@@ -65,6 +65,9 @@ describe('getHref', () => {
       ]),
     ).toBe('/doc.pdf/@@download/file');
     expect(
+      getHref({ '@id': '/l', '@type': 'Link', getRemoteUrl: 'https://a.org' }),
+    ).toBe('https://a.org');
+    expect(
       getHref({ '@id': '/l', '@type': 'Link', remoteUrl: 'https://a.org' }),
     ).toBe('https://a.org');
     expect(

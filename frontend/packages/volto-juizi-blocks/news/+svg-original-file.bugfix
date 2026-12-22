@@ -1,0 +1,1 @@
+SVG images use their original file in every block. Plone serves an empty file for a smaller size of an SVG that has no width and height, so those logos disappeared from Carousels.
