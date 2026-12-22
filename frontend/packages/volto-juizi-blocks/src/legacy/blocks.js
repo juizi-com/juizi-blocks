@@ -85,6 +85,13 @@ const convertButtons = (buttons = []) =>
 function fromEmblaCarousel(old) {
   const data = { ...old };
   data.displayMode = old.displayMode || old.mode || 'full';
+  // The old still row of logos: the current logo style stands still by itself
+  // when the logos fit.
+  if (data.displayMode === 'logo-strip') {
+    data.displayMode = 'logo-marquee';
+    data.logoHeight = String(parseInt(old.logoMaxHeight, 10) || 60);
+    data.logoAlignment = old.logoAlignment || old.alignment || 'center';
+  }
   if (old.showEffectiveDate && !old.dateDisplay) data.dateDisplay = 'effective';
   if (old.imageTopCardColor && !old.slideBackgroundColor) {
     data.slideBackgroundColor = normalizeColorValue(old.imageTopCardColor);
@@ -167,6 +174,9 @@ function fromCustomHero(old) {
       'useH3',
       'isFullWidth',
     ]),
+    // "Use block titles" listed the other blocks' titles, which are h2s, even
+    // with "h2" itself off.
+    ...(old.useTOC && old.useBlockTitles ? { useH2: true } : {}),
     alignment:
       hero.alignment || (old.layoutMode === 'center' ? 'center' : 'left'),
     overlayStyle: OVERLAYS[hero.backgroundColor || ''] || 'gradient',
