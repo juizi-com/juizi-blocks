@@ -23,7 +23,7 @@ import BlockWrapper from '../_shared/BlockWrapper';
 import BlockErrorBoundary from '../_shared/BlockErrorBoundary';
 import EditHint from '../_shared/EditHint';
 import { isEditing } from '../_shared/editMode';
-import { getHref } from '../_shared/links';
+import { getHref, getRemoteUrl } from '../_shared/links';
 import { getImageUrl, getListingImageUrl } from '../_shared/images';
 import { blockAnchorId } from '../_shared/anchors';
 import { paddingClasses, sizeFromChoice } from '../_shared/choices';
@@ -739,14 +739,13 @@ const EmblaCarousel = (blockProps) => {
 
   // Logo marquee only wants deliberate links, not getHref's normal fallback
   // to an item's own page. For listing-sourced slides that means: clickable
-  // only when the query result is itself a Link item (remoteUrl set) — a
+  // only when the query result is itself a Link item with an address — a
   // plain queried Image stays a static, non-clickable logo. Manual slides
   // keep ordinary getHref resolution since the editor explicitly chose that
   // link via the slide's own "Link" field.
   const getMarqueeHref = (slide) => {
     if (slide.isFromListing) {
-      const item = slide.link;
-      return item?.['@type'] === 'Link' && item.remoteUrl ? getHref(item) : '';
+      return getRemoteUrl(slide.link) ? getHref(slide.link) : '';
     }
     return getHref(slide.link);
   };

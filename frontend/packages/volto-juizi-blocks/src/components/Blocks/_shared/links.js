@@ -14,13 +14,20 @@ import { flattenToAppURL, isInternalURL } from '@plone/volto/helpers/Url/Url';
 const PORTAL_URL = /\$\{portal_url\}/g;
 
 /**
+ * The address a Link item points to, or ''. An object browser pick has it as
+ * `remoteUrl`; search results have it as the catalog's `getRemoteUrl`.
+ */
+export const getRemoteUrl = (item) =>
+  item?.['@type'] === 'Link' ? item.remoteUrl || item.getRemoteUrl || '' : '';
+
+/**
  * The URL a link points to, ready for an `href`, or '' when there is no
  * usable link (so callers can tell "no link" apart from a real one).
  * - File items link to their download (once: visitors may already be
  *   given the download address). With `{ preview: true }` they link to
  *   Plone's display view instead, which the browser shows when it can (a
  *   PDF) and downloads otherwise (a spreadsheet).
- * - Link items (from the object browser or a query) follow their remoteUrl.
+ * - Link items (from the object browser or a query) follow their address.
  */
 /** The site root flattens to '': keep it as a link to the home page. */
 const appHref = (url) => flattenToAppURL(url) || '/';
@@ -33,9 +40,8 @@ export const getHref = (link, { preview = false } = {}) => {
     return url ? appHref(url) : '';
   }
   if (typeof item !== 'object') return '';
-  if (item['@type'] === 'Link' && item.remoteUrl) {
-    return appHref(item.remoteUrl.replace(PORTAL_URL, ''));
-  }
+  const remoteUrl = getRemoteUrl(item);
+  if (remoteUrl) return appHref(remoteUrl.replace(PORTAL_URL, ''));
   const id = item['@id'];
   if (!id || typeof id !== 'string') return '';
   const url = appHref(id);
