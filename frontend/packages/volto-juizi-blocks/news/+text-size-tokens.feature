@@ -1,0 +1,1 @@
+Added the `--juizi-item-text-font-size` and `--juizi-small-font-size` tokens, so a theme can set the size of Content Row item text, slide dates, Hero breadcrumbs and gallery captions. Unset, nothing changes.

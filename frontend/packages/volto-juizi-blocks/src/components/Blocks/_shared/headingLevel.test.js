@@ -1,8 +1,10 @@
+import config from '@plone/volto/registry';
 import {
   blockLastHeading,
   headingLevels,
   levelAttrs,
   previousHeadingLevel,
+  siteTitleLevel,
 } from './headingLevel';
 
 const page = (blocks) => ({
@@ -75,5 +77,33 @@ describe('heading levels', () => {
   it('only adds aria-level when it differs from the tag', () => {
     expect(levelAttrs(3, 3)).toEqual({});
     expect(levelAttrs(2, 3)).toEqual({ 'aria-level': 2 });
+  });
+});
+
+describe('siteTitleLevel', () => {
+  afterEach(() => {
+    delete config.settings.juiziBlocks;
+  });
+
+  it('is 2 without a site rule', () => {
+    expect(siteTitleLevel({ id: 'b1' })).toBe(2);
+  });
+
+  it('asks the site, with the block id from the page or the editor', () => {
+    const titleLevel = jest.fn(() => 3);
+    config.settings.juiziBlocks = { titleLevel };
+    const properties = page([slate('h2'), { '@type': 'contentRow' }]);
+    expect(siteTitleLevel({ id: 'b1', properties })).toBe(3);
+    expect(siteTitleLevel({ block: 'b1', properties })).toBe(3);
+    expect(titleLevel).toHaveBeenLastCalledWith(
+      expect.objectContaining({ blockId: 'b1', properties }),
+    );
+  });
+
+  it('ignores anything but 2 to 4', () => {
+    config.settings.juiziBlocks = { titleLevel: () => 1 };
+    expect(siteTitleLevel({ id: 'b1' })).toBe(2);
+    config.settings.juiziBlocks = { titleLevel: () => undefined };
+    expect(siteTitleLevel({ id: 'b1' })).toBe(2);
   });
 });

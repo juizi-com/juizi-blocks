@@ -30,7 +30,12 @@ import { paddingClasses, sizeFromChoice } from '../_shared/choices';
 import { formatDate } from '../_shared/format';
 import shared from '../_shared/messages';
 import messages from './messages';
-import { blockIdOf, headingLevels, levelAttrs } from '../_shared/headingLevel';
+import {
+  blockIdOf,
+  headingLevels,
+  levelAttrs,
+  siteTitleLevel,
+} from '../_shared/headingLevel';
 import AutoplayToggle, { useAutoplayToggle } from '../_shared/AutoplayToggle';
 import { getSiteStyle } from './siteStyles';
 
@@ -620,8 +625,12 @@ const EmblaCarousel = (blockProps) => {
 
   // Slide headings one level below the carousel's title, or below the
   // page's last heading when it has none (_shared/headingLevel.js).
+  const titleLevel = siteTitleLevel(blockProps);
+  const TitleTag = `h${titleLevel}`;
   const slideHeadingAttrs = levelAttrs(
     headingLevels(blockProps.properties, blockIdOf(blockProps), {
+      designedTitle: titleLevel,
+      designedItem: data.title ? titleLevel + 1 : 3,
       hasTitle: !!data.title,
     }).item,
     3,
@@ -936,9 +945,9 @@ const EmblaCarousel = (blockProps) => {
     const heading = (
       <>
         {data.title ? (
-          <h2 className="embla__title" id={headingId}>
+          <TitleTag className="embla__title" id={headingId}>
             {data.title}
-          </h2>
+          </TitleTag>
         ) : null}
         {data.description ? (
           <p className="embla__description">{data.description}</p>
@@ -995,9 +1004,9 @@ const EmblaCarousel = (blockProps) => {
           {isLogoMarquee ? (
             <>
               {data.title ? (
-                <h2 className="embla__title" id={headingId}>
+                <TitleTag className="embla__title" id={headingId}>
                   {data.title}
-                </h2>
+                </TitleTag>
               ) : null}
               {data.description ? (
                 <p className="embla__description">{data.description}</p>
@@ -1103,9 +1112,9 @@ const EmblaCarousel = (blockProps) => {
                   <div className="embla__header-top">
                     {data.title ? (
                       // id ties this heading to the section aria-labelledby
-                      <h2 className="embla__title" id={headingId}>
+                      <TitleTag className="embla__title" id={headingId}>
                         {data.title}
-                      </h2>
+                      </TitleTag>
                     ) : null}
                     {((arrowsAtTop && slides.length > 1) || buttonAtTop) && (
                       <div className="embla__header-controls embla__header-controls--desktop">

@@ -34,6 +34,7 @@ import {
   headingLevels,
   ItemHeadingContext,
   levelAttrs,
+  siteTitleLevel,
   useItemHeadingAttrs,
 } from '../_shared/headingLevel';
 
@@ -570,8 +571,12 @@ const View = (props) => {
   // Separate ID for the heading element — used by aria-labelledby on the section wrapper.
   // Item headings one level below the row's heading, or below the page's
   // last heading when the row has none (see _shared/headingLevel.js).
+  const titleLevel = siteTitleLevel(props);
+  const TitleTag = `h${titleLevel}`;
   const itemHeadingAttrs = levelAttrs(
     headingLevels(props.properties, blockIdOf(props), {
+      designedTitle: titleLevel,
+      designedItem: data.headerText ? titleLevel + 1 : 3,
       hasTitle: !!data.headerText,
     }).item,
     3,
@@ -802,9 +807,9 @@ const View = (props) => {
                     )}
                     {data.headerText && (
                       // id ties this heading to the section aria-labelledby.
-                      <h2 className="content-row__heading" id={headingId}>
+                      <TitleTag className="content-row__heading" id={headingId}>
                         {safeString(data.headerText)}
-                      </h2>
+                      </TitleTag>
                     )}
                     {plainDescription ? (
                       <p className="content-row__description">

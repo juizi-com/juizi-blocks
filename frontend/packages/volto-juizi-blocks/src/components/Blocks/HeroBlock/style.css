@@ -183,7 +183,7 @@ html {
 .hero-content {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--juizi-header-text-gap, 0.75rem);
 }
 
 .hero-block--horizontal .hero-content {
@@ -298,7 +298,7 @@ html {
 
 .hero-breadcrumbs {
   margin-bottom: 0.25rem;
-  font-size: 0.85em;
+  font-size: var(--juizi-small-font-size, 0.85em);
   opacity: 0.75;
 }
 

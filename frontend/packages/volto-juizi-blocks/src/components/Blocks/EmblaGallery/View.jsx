@@ -30,6 +30,7 @@ import BlockWrapper from '../_shared/BlockWrapper';
 import BlockErrorBoundary from '../_shared/BlockErrorBoundary';
 import { paddingClasses, sizeFromChoice } from '../_shared/choices';
 import { isEditing } from '../_shared/editMode';
+import { siteTitleLevel } from '../_shared/headingLevel';
 import { getHref as getLinkHref } from '../_shared/links';
 import { getImageUrl, getListingImageUrl } from '../_shared/images';
 import shared from '../_shared/messages';
@@ -475,6 +476,7 @@ const EmblaGallery = (blockProps) => {
     .replace(/(^-|-$)/g, '');
   const blockId = `gallery-${slug}-${id?.slice ? id.slice(0, 6) : ''}`;
   const headingId = data.title ? `${blockId}-heading` : undefined;
+  const TitleTag = `h${siteTitleLevel(blockProps)}`;
   // Text colour follows the background colour.
   const hasBgColor =
     !!data.backgroundColor && data.backgroundColor !== 'transparent';
@@ -554,9 +556,9 @@ const EmblaGallery = (blockProps) => {
       >
         <div className="gallery__inner">
           {data.title ? (
-            <h2 className="gallery__title" id={headingId}>
+            <TitleTag className="gallery__title" id={headingId}>
               {data.title}
-            </h2>
+            </TitleTag>
           ) : null}
           {data.description ? (
             <p className="gallery__description">{data.description}</p>

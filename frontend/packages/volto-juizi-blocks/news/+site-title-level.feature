@@ -1,0 +1,1 @@
+A site's add-on can set the level of a Content Row, Carousel or Gallery title (`config.settings.juiziBlocks.titleLevel`), for example an h3 for a block that is part of the section above it. Without it, titles stay h2.

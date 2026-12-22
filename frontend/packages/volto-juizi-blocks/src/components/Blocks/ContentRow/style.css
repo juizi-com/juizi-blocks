@@ -57,7 +57,7 @@
   display: flex;
   flex-direction: column;
   margin: 0 auto;
-  gap: 2.5rem;
+  gap: var(--juizi-header-gap, 2.5rem);
 }
 
 .content-row__items {
@@ -144,13 +144,13 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--juizi-header-text-gap, 0.5rem);
 }
 
 .content-row__header-text-inner {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--juizi-header-text-gap, 0.5rem);
 }
 
 /* ── Block image (header) ────────────────────────────────────────────────── */
@@ -418,7 +418,7 @@
    content can be plain text straight in the div. Both look the same. */
 .content-row-item__text {
   margin: 0;
-  font-size: 0.8em;
+  font-size: var(--juizi-item-text-font-size, 0.8em);
   line-height: 1.4;
   opacity: 0.85;
 }
