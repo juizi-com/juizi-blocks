@@ -4,6 +4,7 @@ import { Lock } from 'lucide-react';
 import Icon from '@plone/volto/components/theme/Icon/Icon';
 import {
   blockToggleState,
+  getBlockExtensions,
   setBlockGroups,
   setBlockToggle,
 } from '../../settings';
@@ -87,11 +88,18 @@ const BlockToggles = ({ groups, lists, userGroups = null, onChange }) => {
   const translate = (text) =>
     text ? intl.formatMessage({ id: text, defaultMessage: text }) : text;
   const registered = groups.flatMap((group) => group.blocks);
+  // Our additions to other blocks, with a switch of their own.
+  const extensions = getBlockExtensions();
+  const setExtension = (id, on) =>
+    onChange(setBlockToggle(lists, id, on, true));
 
   // Only clear entries for blocks that are registered now: entries for
   // blocks missing from this build are kept for when they come back.
   const reset = () => {
-    const ids = registered.map((block) => block.id);
+    const ids = [
+      ...registered.map((block) => block.id),
+      ...extensions.map((extension) => extension.id),
+    ];
     onChange({
       disabled_blocks: lists.disabled_blocks.filter((id) => !ids.includes(id)),
       enabled_blocks: lists.enabled_blocks.filter((id) => !ids.includes(id)),
@@ -102,11 +110,13 @@ const BlockToggles = ({ groups, lists, userGroups = null, onChange }) => {
       ),
     });
   };
-  const hasChanges = registered.some(
-    ({ id }) =>
-      [...lists.disabled_blocks, ...lists.enabled_blocks].includes(id) ||
-      lists.block_groups?.[id]?.length,
-  );
+  const hasChanges =
+    extensions.some(({ id }) => lists.disabled_blocks.includes(id)) ||
+    registered.some(
+      ({ id }) =>
+        [...lists.disabled_blocks, ...lists.enabled_blocks].includes(id) ||
+        lists.block_groups?.[id]?.length,
+    );
 
   return (
     <div className="juizi-dashboard__toggles">
@@ -158,6 +168,38 @@ const BlockToggles = ({ groups, lists, userGroups = null, onChange }) => {
                             {translate(block.config.description)}
                           </div>
                         )}
+                        {extensions
+                          .filter(({ blockType }) => blockType === block.id)
+                          .map((extension) => (
+                            <div
+                              key={extension.id}
+                              className="juizi-dashboard__extension"
+                            >
+                              <label>
+                                <input
+                                  type="checkbox"
+                                  aria-describedby={`${extension.id}-help`}
+                                  checked={
+                                    !lists.disabled_blocks.includes(
+                                      extension.id,
+                                    )
+                                  }
+                                  onChange={(e) =>
+                                    setExtension(extension.id, e.target.checked)
+                                  }
+                                />{' '}
+                                {intl.formatMessage(extension.title)}
+                              </label>
+                              {extension.description && (
+                                <div
+                                  id={`${extension.id}-help`}
+                                  className="juizi-dashboard__muted"
+                                >
+                                  {intl.formatMessage(extension.description)}
+                                </div>
+                              )}
+                            </div>
+                          ))}
                         {state.contextual && (
                           <div className="juizi-dashboard__hint">
                             {intl.formatMessage(messages.contextual)}

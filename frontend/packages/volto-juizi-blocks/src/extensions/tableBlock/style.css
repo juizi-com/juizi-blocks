@@ -1,0 +1,385 @@
+/* The table block's display styles (View.jsx). Colours an editor chooses
+   arrive as --juizi-table-header, --juizi-table-card and their text colours
+   (frame.js). A site theme can set the rest on :root:
+     --juizi-table-heading-font-family, --juizi-table-heading-font-size,
+     --juizi-table-heading-font-weight   row titles and shared headings (cards)
+     --juizi-table-heading-color         the same, on no background
+     --juizi-table-accent-color          row titles in the Table style
+     --juizi-table-card-radius, --juizi-table-gap
+   Width and padding: theme/juizi-common.scss. */
+
+.juizi-table {
+  --jt-header: var(--juizi-table-header, #333);
+  --jt-header-text: var(--juizi-table-header-text, #fff);
+  --jt-group: color-mix(
+    in srgb,
+    var(--jt-header) 70%,
+    var(--juizi-table-group-shade, #000)
+  );
+  --jt-line: color-mix(in srgb, var(--jt-header) 25%, #fff);
+  --jt-shade: color-mix(in srgb, var(--jt-header) 5%, #fff);
+  --jt-card: var(
+    --juizi-table-card,
+    color-mix(in srgb, currentColor 6%, transparent)
+  );
+  --jt-heading: var(--juizi-table-heading-color, inherit);
+  --jt-gap: var(--juizi-table-gap, 1rem);
+
+  /* The "i" of an open information button: what's behind the button. */
+  --jt-info-knockout: var(--juizi-table-background, #fff);
+}
+
+.juizi-table--has-bg {
+  --jt-heading: inherit;
+  box-sizing: border-box;
+  padding: clamp(2rem, 5vw, 3.5rem) var(--juizi-gutter, 20px);
+}
+
+.juizi-table__inner {
+  container-type: inline-size;
+}
+
+.juizi-table__table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.juizi-table__table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+/* The class twice: themes style every paragraph in a page's text. */
+.juizi-table.juizi-table .juizi-table__table :is(p, ul, ol) {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.juizi-table.juizi-table .juizi-table__table :is(p, ul, ol) + :is(p, ul, ol) {
+  margin-top: 0.35rem;
+}
+
+.juizi-table.juizi-table :is(.juizi-table__label, .juizi-table__row-title) p {
+  font-weight: inherit;
+}
+
+.juizi-table__table :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+
+.juizi-table__label {
+  display: flex;
+  min-height: 24px;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  gap: 0.5rem;
+}
+
+.juizi-table__row-title--explained {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Rows in the Table style are white whatever the block's background. */
+.juizi-table__table--table tbody th {
+  --jt-info-knockout: #fff;
+}
+
+/* On the page itself, not on a card or a coloured title. */
+.juizi-table__table tbody th .juizi-table__about {
+  background: var(--jt-shade);
+}
+
+.juizi-table__info {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  margin: -10px -10px -10px 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  place-items: center;
+}
+
+.juizi-table__info svg {
+  border-radius: 50%;
+}
+
+.juizi-table__info:is(:hover, [aria-expanded='true']) svg {
+  background: currentColor;
+  stroke: var(--jt-info-knockout);
+}
+
+.juizi-table__info:focus-visible {
+  border-radius: 50%;
+  outline: 3px solid currentColor;
+  outline-offset: -5px;
+}
+
+.juizi-table__about {
+  padding: 0.75rem 1rem;
+  margin: 0.6rem 0;
+  background: #fff;
+  color: #111;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* ── Side by side ───────────────────────────────────────────────────────── */
+
+@container (min-width: 769px) {
+  .juizi-table__table:not(
+      .juizi-table__table--cards-top,
+      .juizi-table__table--titles-inside
+    )
+    :is(
+      .juizi-table__cell-label,
+      .juizi-table__row-title .juizi-table__info,
+      tbody th .juizi-table__about
+    ) {
+    display: none;
+  }
+
+  /* Table */
+  .juizi-table__table--table :is(th, td) {
+    padding: 14px 16px;
+    border: 1px solid var(--jt-line);
+    background: #fff;
+    color: #111;
+    vertical-align: top;
+  }
+
+  .juizi-table__table--table thead th {
+    --jt-info-knockout: var(--jt-header);
+
+    border-color: var(--jt-header);
+    background: var(--jt-header);
+    color: var(--jt-header-text);
+  }
+
+  .juizi-table__table--table .juizi-table__groups th {
+    border-color: var(--jt-group);
+    background: var(--jt-group);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .juizi-table__table--table .juizi-table__groups td {
+    border: 0;
+    background: none;
+  }
+
+  .juizi-table__table--table tbody th {
+    width: 22%;
+    font-weight: 400;
+  }
+
+  .juizi-table--stripes
+    .juizi-table__table--table
+    tbody
+    tr:nth-child(even)
+    > * {
+    background: var(--jt-shade);
+  }
+
+  /* Cards */
+  .juizi-table__table--cards-side tr {
+    grid-template-columns: minmax(0, 0.75fr) repeat(
+        var(--juizi-table-columns),
+        minmax(0, 1fr)
+      );
+  }
+
+  .juizi-table__table--cards-side thead {
+    display: grid;
+    margin-bottom: 1rem;
+    gap: 1rem;
+  }
+
+  .juizi-table__table--cards-side thead :is(th, td) {
+    grid-column: span var(--juizi-table-span, 1);
+  }
+
+  .juizi-table__table--cards-side thead :is(th, td):not(:first-child) {
+    padding: 0 1.25rem;
+  }
+
+  .juizi-table__table.juizi-table__table--cards-side .juizi-table__groups th {
+    padding: 0 0 0.5rem;
+    border-bottom: 2px solid var(--juizi-table-header, currentColor);
+  }
+
+  .juizi-table__table--cards-side tbody th {
+    padding: 1rem 0;
+  }
+
+  .juizi-table__table--cards-top tr {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(max(12rem, 100% / (var(--juizi-table-columns) + 1)), 1fr)
+    );
+  }
+
+  .juizi-table__table--cards-top tbody th {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1rem;
+    grid-column: 1 / -1;
+  }
+
+  .juizi-table__table.juizi-table__table--cards-top tbody {
+    gap: 3rem;
+  }
+
+  .juizi-table__table--cards-top tbody th .juizi-table__about {
+    flex: 1 0 100%;
+  }
+
+  .juizi-table__table--cards-side .juizi-table__row-text {
+    margin-top: 0.35rem;
+  }
+}
+
+.juizi-table__table--table .juizi-table__row-title {
+  color: var(--juizi-table-accent-color, inherit);
+  font-weight: 700;
+}
+
+.juizi-table__table--table .juizi-table__row-text {
+  margin-top: 0.35rem;
+}
+
+/* ── Cards, at every width ──────────────────────────────────────────────── */
+
+/* Small and in capitals like the blocks' other small headings, so a column
+   title doesn't read as the first line of the text under it. */
+:is(.juizi-table__table--cards-top, .juizi-table__table--cards-side)
+  .juizi-table__label {
+  font-size: 0.875em;
+  letter-spacing: var(--juizi-preheader-letter-spacing, 0.05em);
+  line-height: 1.3;
+  text-transform: var(--juizi-preheader-text-transform, uppercase);
+}
+
+:is(.juizi-table__table--cards-top, .juizi-table__table--cards-side),
+:is(.juizi-table__table--cards-top, .juizi-table__table--cards-side) tbody {
+  display: grid;
+  gap: var(--jt-gap);
+}
+
+:is(.juizi-table__table--cards-top, .juizi-table__table--cards-side) tr {
+  display: grid;
+  gap: var(--jt-gap);
+}
+
+:is(.juizi-table__table--cards-top, .juizi-table__table--cards-side)
+  :is(th, td) {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 400;
+}
+
+:is(.juizi-table__table--cards-top, .juizi-table__table--cards-side) tbody td {
+  --jt-info-knockout: var(
+    --juizi-table-card,
+    var(--juizi-table-background, #fff)
+  );
+
+  padding: 1rem 1.25rem;
+  border-radius: var(--juizi-table-card-radius, var(--juizi-card-radius, 4px));
+  background: var(--jt-card);
+  color: var(--juizi-table-card-text, inherit);
+}
+
+:is(.juizi-table__table--cards-top, .juizi-table__table--cards-side)
+  .juizi-table__cell-label {
+  margin-bottom: 0.4rem;
+}
+
+:is(.juizi-table__table--cards-top, .juizi-table__table--cards-side)
+  :is(.juizi-table__row-title, .juizi-table__groups th) {
+  color: var(--jt-heading);
+  font-family: var(--juizi-table-heading-font-family, inherit);
+  font-size: var(--juizi-table-heading-font-size, 1.25rem);
+  font-weight: var(--juizi-table-heading-font-weight, 700);
+  line-height: 1.2;
+}
+
+/* ── Stacked, in a narrow container: every style ────────────────────────── */
+
+@container (max-width: 768px) {
+  .juizi-table__table,
+  .juizi-table__table :is(tbody, tr, th, td) {
+    display: block;
+  }
+
+  .juizi-table__table thead {
+    display: none;
+  }
+
+  .juizi-table__table tbody {
+    display: grid;
+    gap: 2rem;
+  }
+
+  :is(.juizi-table__table--cards-top, .juizi-table__table--cards-side) tr {
+    display: grid;
+  }
+
+  .juizi-table__table .juizi-table__row-text {
+    margin-top: 0.35rem;
+  }
+
+  .juizi-table__table--table tr {
+    border: 1px solid var(--jt-line);
+    background: #fff;
+    color: #111;
+  }
+
+  .juizi-table__table--table tbody th {
+    padding: 12px 16px;
+    background: var(--jt-shade);
+    font-weight: 400;
+  }
+
+  .juizi-table__table--table tbody td {
+    padding: 0 16px 14px;
+    border-top: 1px solid var(--jt-line);
+  }
+
+  .juizi-table__table--table td:not(:has(.juizi-table__cell-label)) {
+    padding-top: 14px;
+  }
+
+  .juizi-table__table--table .juizi-table__label {
+    --jt-info-knockout: var(--jt-header);
+
+    padding: 10px 16px;
+    margin: 0 -16px 12px;
+    background: var(--jt-header);
+    color: var(--jt-header-text);
+  }
+
+  .juizi-table__table--table .juizi-table__about {
+    background: var(--jt-shade);
+  }
+
+  .juizi-table__table--table tbody th .juizi-table__about {
+    background: #fff;
+  }
+}
+
+.juizi-table__about[hidden] {
+  display: none;
+}

@@ -1,0 +1,187 @@
+/* The table block's editor (Edit.jsx). */
+
+.juizi-table-start {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.juizi-table-start__choice {
+  display: grid;
+  align-content: start;
+  padding: 1rem;
+  border: 1px solid #767676;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  font: inherit;
+  gap: 0.25rem;
+}
+
+.juizi-table-start__choice strong {
+  color: #111;
+}
+
+.juizi-table-start__choice:hover {
+  border-color: #111;
+}
+
+.juizi-table-start__note {
+  margin: 0.75rem 0 0;
+}
+
+.juizi-table-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+
+.block-placeholder .juizi-table-tools {
+  justify-content: center;
+  margin: 1rem 0 0;
+}
+
+.juizi-table-button {
+  min-height: 32px;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #767676;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.juizi-table-button:hover {
+  border-color: #111;
+}
+
+.juizi-table-button[aria-pressed='true'] {
+  border-color: #111;
+  background: #111;
+  color: #fff;
+}
+
+.juizi-table-button--apart {
+  margin-left: auto;
+}
+
+.juizi-table-button--danger {
+  border-color: #b3261e;
+  color: #b3261e;
+}
+
+.juizi-table-button:focus-visible,
+.juizi-table-start__choice:focus-visible,
+.juizi-table-paste textarea:focus-visible {
+  outline: 3px solid #1769a6;
+  outline-offset: 2px;
+}
+
+.juizi-table-paste label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.juizi-table-paste textarea {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #767676;
+  margin-bottom: 0.75rem;
+  background: #fff;
+  resize: none;
+}
+
+.juizi-table-paste__error {
+  color: #b3261e;
+  font-weight: 600;
+}
+
+.juizi-table-strip__row {
+  display: grid;
+}
+
+.juizi-table-strip__group {
+  padding: 8px 12px;
+  background: var(--jt-group);
+  color: var(--jt-header-text);
+  font-weight: 700;
+  text-align: center;
+}
+
+.juizi-table-strip__explained {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: 0.8125rem;
+  gap: 0.35rem;
+}
+
+/* What pasting did: the block's own text colour, which can be read on any
+   background. */
+.juizi-table-notes p {
+  margin: 0 0 0.25rem;
+  color: inherit;
+  font-size: 0.875rem;
+}
+
+.juizi-table-notes:not(:empty) {
+  margin-bottom: 1rem;
+}
+
+/* Fixed, like the start screen's own grey: some sites lighten it. */
+.juizi-table--placeholder.block-placeholder .block-placeholder__inner {
+  color: #555;
+}
+
+/* Volto's editing grid, as wide as what's above it, in the colours chosen. */
+.juizi-table--editing .juizi-table__inner .block.table {
+  max-width: none !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+.juizi-table--editing .ui.ui.celled.table.slate-table-block {
+  border-color: var(--jt-line);
+  margin-top: 0;
+  background: #fff;
+  color: #111;
+}
+
+.juizi-table--editing .ui.ui.celled.table.slate-table-block th {
+  /* A site theme may colour every table's titles with !important. */
+  background: var(--jt-header) !important;
+  color: var(--jt-header-text) !important;
+  vertical-align: top;
+}
+
+.juizi-table--editing .ui.ui.celled.table.slate-table-block th * {
+  color: inherit !important;
+}
+
+.juizi-table--editing .ui.ui.celled.table.slate-table-block tr td {
+  border-color: var(--jt-line);
+  vertical-align: top;
+}
+
+.juizi-table--editing.juizi-table--stripes.type-table
+  .ui.ui.celled.table.slate-table-block
+  tbody
+  tr:nth-child(even)
+  td {
+  background: var(--jt-shade);
+}
+
+.juizi-table--editing:is(.type-cards-top, .type-cards-side)
+  .ui.ui.celled.table.slate-table-block
+  tr
+  td:not(:first-child) {
+  background: var(--jt-card);
+  color: var(--juizi-table-card-text, inherit);
+}

@@ -8,6 +8,7 @@ import installMembershipSignupExtension from './extensions/membershipSignup';
 import installShopExtension from './extensions/shopBuy';
 import installFormBlockExtension from './extensions/formBlock';
 import installResourceBlocksExtension from './extensions/resourceBlocks';
+import installTableExtension from './extensions/tableBlock';
 
 import './theme/juizi-blocks.scss';
 import './config/buttons.scss';
@@ -51,6 +52,9 @@ function applyConfig(config: ConfigType) {
   // Colours, padding and buttons for collective.resourcelibrary's blocks,
   // which stay in their own group.
   installResourceBlocksExtension(config);
+  // A start screen, pasting, card layouts and colours for Volto's own table
+  // block.
+  installTableExtension(config);
   // The saved settings are applied in the browser once every add-on is
   // configured (config/settings.ts, storeExtenders).
   return config;
