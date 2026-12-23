@@ -47,6 +47,47 @@ describe('getImageUrl', () => {
   });
 });
 
+describe('getImageUrl for a set height', () => {
+  const scale = (width, height) => ({
+    download: `@@images/image-${width}.png`,
+    width,
+    height,
+  });
+  const logo = (scales) => ({
+    image_field: 'preview_image_link',
+    image_scales: {
+      preview_image_link: [
+        {
+          base_path: '/logos/logo.png',
+          download: '@@images/original.png',
+          width: 1367,
+          height: 413,
+          scales,
+        },
+      ],
+    },
+  });
+  // A wide logo: 80px high is 265px across
+  const wide = logo({
+    thumb: scale(128, 38),
+    mini: scale(200, 60),
+    preview: scale(400, 120),
+    teaser: scale(600, 181),
+    large: scale(800, 241),
+  });
+
+  it('fits the height, not the longest side', () => {
+    expect(getImageUrl(wide, 80)).toContain('image-200.png');
+    expect(getImageUrl(wide, { height: 80 })).toContain('image-600.png');
+    expect(getImageUrl(wide, { height: 48 })).toContain('image-400.png');
+  });
+
+  it('uses the original when no scale is high enough', () => {
+    expect(getImageUrl(wide, { height: 200 })).toContain('original.png');
+    expect(getImageUrl(wide, { height: 300 })).toContain('original.png');
+  });
+});
+
 describe('getPickedImageUrl', () => {
   it('adds the named scale, except for an SVG', () => {
     expect(getPickedImageUrl([{ '@id': '/logos/logo.png' }], 'large')).toBe(

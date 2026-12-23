@@ -36,6 +36,59 @@ beforeAll(() => {
   global.ResizeObserver = global.ResizeObserver || NoopObserver;
 });
 
+describe('Logos', () => {
+  it('serves a wide logo large enough for its height', () => {
+    const store = configureStore()({ search: { subrequests: {} } });
+    const { container } = render(
+      <Provider store={store}>
+        <View
+          id="abcdef123"
+          data={{
+            '@type': 'emblaCarousel',
+            displayMode: 'logo-marquee',
+            logoHeight: '80',
+            slides: [
+              {
+                '@id': 's1',
+                heading: 'Partner',
+                image: [
+                  {
+                    '@id': '/logo.png',
+                    image_field: 'image',
+                    image_scales: {
+                      image: [
+                        {
+                          base_path: '/logo.png',
+                          download: '@@images/full.png',
+                          scales: {
+                            mini: {
+                              download: '@@images/mini.png',
+                              width: 200,
+                              height: 60,
+                            },
+                            teaser: {
+                              download: '@@images/teaser.png',
+                              width: 600,
+                              height: 181,
+                            },
+                          },
+                        },
+                      ],
+                    },
+                  },
+                ],
+              },
+            ],
+          }}
+        />
+      </Provider>,
+    );
+    expect(
+      container.querySelector('.logo-marquee__img').getAttribute('src'),
+    ).toBe('/logo.png/@@images/teaser.png');
+  });
+});
+
 describe('Carousel static render', () => {
   it('renders an external slide link and its button', () => {
     const store = configureStore()({ search: { subrequests: {} } });
