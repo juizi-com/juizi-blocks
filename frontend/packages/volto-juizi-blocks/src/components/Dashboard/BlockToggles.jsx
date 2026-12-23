@@ -88,10 +88,10 @@ const BlockToggles = ({ groups, lists, userGroups = null, onChange }) => {
   const translate = (text) =>
     text ? intl.formatMessage({ id: text, defaultMessage: text }) : text;
   const registered = groups.flatMap((group) => group.blocks);
-  // Our additions to other blocks, with a switch of their own.
+  // Our additions to other blocks, with a switch of their own: off by default.
   const extensions = getBlockExtensions();
   const setExtension = (id, on) =>
-    onChange(setBlockToggle(lists, id, on, true));
+    onChange(setBlockToggle(lists, id, on, false));
 
   // Only clear entries for blocks that are registered now: entries for
   // blocks missing from this build are kept for when they come back.
@@ -111,7 +111,7 @@ const BlockToggles = ({ groups, lists, userGroups = null, onChange }) => {
     });
   };
   const hasChanges =
-    extensions.some(({ id }) => lists.disabled_blocks.includes(id)) ||
+    extensions.some(({ id }) => lists.enabled_blocks.includes(id)) ||
     registered.some(
       ({ id }) =>
         [...lists.disabled_blocks, ...lists.enabled_blocks].includes(id) ||
@@ -179,11 +179,9 @@ const BlockToggles = ({ groups, lists, userGroups = null, onChange }) => {
                                 <input
                                   type="checkbox"
                                   aria-describedby={`${extension.id}-help`}
-                                  checked={
-                                    !lists.disabled_blocks.includes(
-                                      extension.id,
-                                    )
-                                  }
+                                  checked={lists.enabled_blocks.includes(
+                                    extension.id,
+                                  )}
                                   onChange={(e) =>
                                     setExtension(extension.id, e.target.checked)
                                   }

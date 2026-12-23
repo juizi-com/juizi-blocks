@@ -7,6 +7,8 @@ saved where Volto saves them (`table.rows`) and edited with Volto's editor.
 
 ## How an editor uses it
 
+Once the options are switched on for the site (see below):
+
 1. Add **Table** from the Juizi group.
 2. Choose **Start with an empty table**, or **Paste from Word or Excel**.
 3. Type in the table. **Preview** shows it as visitors will see it.
@@ -53,12 +55,13 @@ its explanation opens from an information button beside each row title.
 - **The first header colour is one that text can be read on**, picked from the
   site's colours. The editor gets a warning on choosing one that isn't.
 
-## Switching it off
+## Switching it on
 
-Blocks dashboard, Juizi group, Table: one switch for the block, and one for
-**Juizi options for tables** (saved as `slateTable-juizi` in
-`disabled_blocks`). With the second off, the block goes back to its usual
-group.
+The options are off until a site switches them on: in the Blocks dashboard,
+find **Table** and tick **Juizi options for tables** (saved as
+`slateTable-juizi` in `enabled_blocks`). The block then moves to the Juizi
+group. Switched off again, it goes back to its usual group. The block itself
+has its own switch, as every block does.
 
 ## Theming
 
@@ -68,7 +71,7 @@ and `-color`, `--juizi-table-accent-color`, `--juizi-table-card-radius`.
 ## Known issues
 
 - Volto's "sortable" setting has no effect in the new layouts.
-- Built and tested on Volto 18 with volto-light-theme 7. Not yet tested on
-  newer versions or without volto-light-theme.
+- Built and tested on Volto 18, with volto-light-theme 7 and without it. Not
+  yet tested on newer versions.
 - Pasting was tested with HTML shaped like Word's, not yet with files copied
   from Word or Excel themselves.

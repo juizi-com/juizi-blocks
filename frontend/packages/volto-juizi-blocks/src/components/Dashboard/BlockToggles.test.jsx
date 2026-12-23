@@ -2,6 +2,7 @@ import React from 'react';
 import { render, fireEvent, screen } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import BlockToggles from './BlockToggles';
+import { registerBlockExtension } from '../../settings/runtime';
 import { readTranslations } from '../Blocks/_shared/testUtils';
 
 const groups = [
@@ -45,6 +46,27 @@ const renderToggles = (lists, onChange = jest.fn()) =>
 const none = { disabled_blocks: [], enabled_blocks: [] };
 
 describe('BlockToggles', () => {
+  it("leaves an extension off until it's switched on", () => {
+    registerBlockExtension({
+      id: 'image-extra',
+      blockType: 'image',
+      title: { id: 'image-extra', defaultMessage: 'Extra image options' },
+    });
+    const onChange = jest.fn();
+    const { unmount } = renderToggles(none, onChange);
+    const box = screen.getByLabelText('Extra image options');
+    expect(box).not.toBeChecked();
+    fireEvent.click(box);
+    const [lists] = onChange.mock.calls[0];
+    expect(lists.enabled_blocks).toEqual(['image-extra']);
+    expect(lists.disabled_blocks).toEqual([]);
+    unmount();
+    renderToggles(lists, onChange);
+    expect(screen.getByLabelText('Extra image options')).toBeChecked();
+    fireEvent.click(screen.getByLabelText('Extra image options'));
+    expect(onChange.mock.calls[1][0]).toMatchObject(none);
+  });
+
   it('says nothing about groups until they have loaded', () => {
     const renderWith = (loaded) =>
       render(

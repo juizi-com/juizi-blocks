@@ -6,8 +6,8 @@
  * it renders, so it doesn't matter whether Volto Light Theme (which replaces
  * the block's schemaEnhancer) loads before or after. See README.md.
  *
- * Nothing changes until juizi.blocks is installed on the site, or while
- * "Juizi options for tables" is switched off in the dashboard.
+ * Nothing changes until juizi.blocks is installed on the site and "Juizi
+ * options for tables" is switched on in the dashboard.
  */
 import React from 'react';
 import { isExtensionOn, registerBlockExtension } from '../../settings/runtime';

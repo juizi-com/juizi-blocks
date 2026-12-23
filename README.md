@@ -301,7 +301,7 @@ with the extra settings ignored.
 | Membership sign-up (`membershipSignup`) | `volto-collective-membership` (collective.membership) | Background and padding, form colours; the block in the Juizi group | `extensions/membershipSignup/README.md` |
 | Buy button (`shopBuy`) and shop pages | `volto-collective-shop` (collective.shop) | The site's button colours and shape on the block, cart and checkout; background and padding; button colours; the block in the Juizi group | `extensions/shopBuy/README.md` |
 | Resource type, Resource facts, Download button, Abstract, Key findings | `volto-resource-library` (collective.resourcelibrary) | Background and padding on all five; a label colour, heading position and button colours where they apply. The blocks stay in their own Resource group | `extensions/resourceBlocks/README.md` |
-| Table (`slateTable`) | Volto | A start screen; pasting from Word or Excel; three layouts; column explanations; colours; background and padding; the block in the Juizi group. Can be switched off on its own in the dashboard | `extensions/tableBlock/README.md` |
+| Table (`slateTable`) | Volto | A start screen; pasting from Word or Excel; three layouts; column explanations; colours; background and padding; the block in the Juizi group. Off until switched on in the dashboard | `extensions/tableBlock/README.md` |
 
 The donation, membership, Buy and resource blocks look up a `blockExtension`
 utility that juizi-blocks registers. volto-form-block has no such hook, so juizi-blocks

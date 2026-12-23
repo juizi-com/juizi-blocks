@@ -47,10 +47,11 @@ let juiziBlockIds: string[] = [];
 let installed = false;
 let blockExtensions: BlockExtension[] = [];
 
-/** Juizi additions to another add-on's (or Volto's) block that the dashboard
- * can switch off on their own, leaving the block itself on. */
+/** Juizi additions to another add-on's (or Volto's) block with a switch of
+ * their own in the dashboard. Off until a site switches them on, so an update
+ * never changes how a block it already uses works. */
 export type BlockExtension = {
-  /** Kept in `disabled_blocks` when switched off, so it must be a valid
+  /** Kept in `enabled_blocks` when switched on, so it must be a valid
    * block id that no block uses. */
   id: string;
   blockType: string;
@@ -123,9 +124,9 @@ export function registerBlockExtension(extension: BlockExtension) {
 export const getBlockExtensions = () => blockExtensions;
 
 /** Whether an extension applies: juizi.blocks is installed on the site and
- * the dashboard hasn't switched the extension off. */
+ * the extension is switched on in the dashboard. */
 export const isExtensionOn = (id: string) =>
-  installed && !blockLists.disabled_blocks.includes(id);
+  installed && blockLists.enabled_blocks.includes(id);
 
 /** Whether juizi.blocks is installed on the site, as the backend last said. */
 export const isInstalled = () => installed;

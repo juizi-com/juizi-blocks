@@ -20,7 +20,7 @@ import { hasRichText } from '../../components/Blocks/_shared/RichText';
 
 export const BLOCK_ID = 'slateTable';
 /** The dashboard's second switch for the block. Stored in the same list as
- * switched-off blocks, so it needs nothing from the backend. */
+ * blocks that are off by default, so it needs nothing from the backend. */
 export const EXTENSION_ID = 'slateTable-juizi';
 
 export const TABLE = 'table';

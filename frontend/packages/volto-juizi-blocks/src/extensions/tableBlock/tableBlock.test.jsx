@@ -67,23 +67,23 @@ beforeEach(() => {
   };
   installTableExtension(config);
   setInstalled(true);
-  setRuntimeSettings({ disabled_blocks: [] });
+  setRuntimeSettings({ enabled_blocks: ['slateTable-juizi'] });
 });
 afterEach(() => setInstalled(false));
 
 describe('switching the extension', () => {
   it('moves the block to the Juizi group while on', () => {
     expect(block().group).toBe('juizi');
-    setRuntimeSettings({ disabled_blocks: ['slateTable-juizi'] });
+    setRuntimeSettings({ enabled_blocks: [] });
     expect(block().group).toBe('common');
-    setRuntimeSettings({ disabled_blocks: [] });
+    setRuntimeSettings({ enabled_blocks: ['slateTable-juizi'] });
     expect(block().group).toBe('juizi');
     setInstalled(false);
     expect(block().group).toBe('common');
   });
 
-  it("shows Volto's own block while off", () => {
-    setRuntimeSettings({ disabled_blocks: ['slateTable-juizi'] });
+  it("shows Volto's own block until switched on", () => {
+    setRuntimeSettings({});
     renderView(makeData());
     expect(screen.getByText('Volto view')).toBeInTheDocument();
     renderEdit({ '@type': 'slateTable' });

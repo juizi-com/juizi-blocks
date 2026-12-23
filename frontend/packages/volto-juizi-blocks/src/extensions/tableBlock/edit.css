@@ -158,6 +158,9 @@
   /* A site theme may colour every table's titles with !important. */
   background: var(--jt-header) !important;
   color: var(--jt-header-text) !important;
+  /* As published: Volto's own layout shows them in thin capitals. */
+  font-weight: 700;
+  text-transform: none;
   vertical-align: top;
 }
 
