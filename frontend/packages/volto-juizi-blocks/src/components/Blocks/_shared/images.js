@@ -6,12 +6,17 @@ import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
 
 // Rank each named scale by its usable pixel dimension, so the best-fitting
 // one for a target display size can be picked.
-const scaleDimension = (s) => Math.max(s?.width || 0, s?.height || 0);
+const longestSide = (s) => Math.max(s?.width || 0, s?.height || 0);
+const scaleHeight = (s) => s?.height || 0;
 
 /**
- * Picks a scale from an image_scales entry. With a targetSize (px), the
- * smallest scale that still covers it at 2x (sharp on retina screens);
- * without one, a named mid-size scale, falling back to the largest.
+ * Picks a scale from an image_scales entry. With a targetSize, the smallest
+ * scale that still covers it at 2x (sharp on retina screens); without one, a
+ * named mid-size scale, falling back to the largest.
+ *
+ * targetSize is the longest side in px, or `{ height }` for a picture shown at
+ * a set height and whatever width follows: a wide logo needs far more pixels
+ * across than its height.
  */
 export const resolveScales = (scales, basePath, targetSize) => {
   try {
@@ -20,8 +25,10 @@ export const resolveScales = (scales, basePath, targetSize) => {
     if (!candidates.length) return null;
 
     let scale;
+    const byHeight = !!targetSize?.height;
+    const scaleDimension = byHeight ? scaleHeight : longestSide;
     if (targetSize) {
-      const needed = targetSize * 2;
+      const needed = (byHeight ? targetSize.height : targetSize) * 2;
       const fitting = candidates
         .filter((s) => scaleDimension(s) >= needed)
         .sort((a, b) => scaleDimension(a) - scaleDimension(b));
@@ -34,7 +41,7 @@ export const resolveScales = (scales, basePath, targetSize) => {
         scales.large ||
         scales.teaser ||
         scales.larger ||
-        candidates.sort((a, b) => scaleDimension(b) - scaleDimension(a))[0];
+        candidates.sort((a, b) => longestSide(b) - longestSide(a))[0];
     }
 
     if (!scale?.download) return null;
@@ -56,13 +63,18 @@ const isSvgEntry = (entry) =>
  * URL for one image_scales entry. An SVG always uses the original file: it is
  * sharp at any size, and Plone serves an empty file for a scale of an SVG that
  * has no width and height of its own (plone.scale can't read its size).
+ *
+ * For a set height the original counts as a scale too: Plone makes no scale
+ * larger than the picture, so a 364px logo has nothing between 200px and itself.
  */
-const entryUrl = (entry, basePath, targetSize) =>
-  resolveScales(
-    isSvgEntry(entry) && entry.download ? { original: entry } : entry?.scales,
-    basePath,
-    targetSize,
-  );
+const entryUrl = (entry, basePath, targetSize) => {
+  let scales = entry?.scales;
+  if (entry?.download) {
+    if (isSvgEntry(entry)) scales = { original: entry };
+    else if (targetSize?.height) scales = { ...scales, original: entry };
+  }
+  return resolveScales(scales, basePath, targetSize);
+};
 
 /** Whether an object browser pick or catalog brain is an SVG image. */
 const isSvgItem = (item) => {

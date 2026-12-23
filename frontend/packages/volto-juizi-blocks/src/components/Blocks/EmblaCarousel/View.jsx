@@ -1028,7 +1028,7 @@ const EmblaCarousel = (blockProps) => {
                 <div className="logo-marquee__track" ref={marqueeTrackRef}>
                   {(isMarqueeStatic ? slides : [...slides, ...slides]).map(
                     (slide, i) => {
-                      const src = imageFor(slide, logoHeight);
+                      const src = imageFor(slide, { height: logoHeight });
                       if (!src) return null;
                       const alt =
                         slide.heading || intl.formatMessage(messages.logoAlt);
