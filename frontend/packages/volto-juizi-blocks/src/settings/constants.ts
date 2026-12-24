@@ -103,5 +103,6 @@ export const EDITOR_LANGUAGES: { code: string; name: string }[] = [
   { code: 'pt', name: 'Português' },
   { code: 'pt-br', name: 'Português (Brasil)' },
   { code: 'es', name: 'Español' },
+  { code: 'it', name: 'Italiano' },
   { code: 'af', name: 'Afrikaans' },
 ];
