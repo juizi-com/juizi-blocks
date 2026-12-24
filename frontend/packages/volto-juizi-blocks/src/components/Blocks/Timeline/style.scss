@@ -195,6 +195,12 @@
     list-style-type: disc; // not the hollow bullet of a list inside a list
   }
 
+  // Volto's page numbers are one long row, wider than a card on a phone
+  .ui.pagination.menu {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
   > .block.image {
     figure:not(.left, .right) {
       width: 100%;
