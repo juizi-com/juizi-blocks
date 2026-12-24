@@ -41,6 +41,7 @@ import pricingTiers from '../components/Blocks/PricingTiers';
 import printButton from '../components/Blocks/PrintButton';
 import graph from '../components/Blocks/Graph';
 import calendar from '../components/Blocks/Calendar';
+import timelineBlocks from '../components/Blocks/Timeline';
 
 export type JuiziBlockDefinition = {
   id: string;
@@ -155,4 +156,5 @@ export const juiziBlocks: JuiziBlockDefinition[] = [
   printButton,
   graph,
   calendar,
+  ...timelineBlocks,
 ];

@@ -10,7 +10,8 @@
 Consolidated Juizi block set for Volto, with a central colour dashboard and per-block toggles
 
 - Nine blocks: Hero, Content Row, Carousel, Gallery, Callout, Audio,
-  Pricing tiers, Redirect and Print button.
+  Pricing tiers, Redirect and Print button, plus three
+  [Timeline](#blocks) blocks that turn part of a page into a timeline.
   Reviews with star ratings and scrolling logo strips are display styles of
   the Carousel (see [Blocks](#blocks)).
 - A dashboard to switch any block on or off, limit it to some user groups,
@@ -250,9 +251,13 @@ point here too.
 | Pricing tiers | `pricingTiers` | yes | | `PricingTiers/README.md` |
 | Print button | `printReport` | yes | | `PrintButton/README.md` |
 | Data visualisation | `graphBlock` | yes | | `Graph/README.md` |
+| Timeline start | `timelineStart` | yes | | `Timeline/README.md` |
+| Timeline date | `timelineDate` | as the start | | `Timeline/README.md` |
+| Timeline end | `timelineEnd` | | | `Timeline/README.md` |
 
 The ids match the previous add-on, so existing content keeps rendering.
-In the block chooser they are grouped under **Juizi** (after "Most used").
+In the block chooser they are grouped under **Juizi** (after "Most used"),
+and the timeline blocks under **Timeline**.
 A block definition can set its own `group` to go elsewhere. The decisions
 from the September 2026 block audit are summarised in each block's README.
 

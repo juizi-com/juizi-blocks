@@ -63,6 +63,25 @@ export default defineMessages({
     defaultMessage:
       'A month of events with a list beside it, filtered by the kinds of event you choose.',
   },
+  // The block chooser's section for the three timeline blocks
+  timeline: { id: 'Timeline', defaultMessage: 'Timeline' },
+  timelineStart: { id: 'Timeline start', defaultMessage: 'Timeline start' },
+  timelineStartDescription: {
+    id: 'Begins a timeline: its heading, layout, colours and spacing. Brings a first date and an end with it.',
+    defaultMessage:
+      'Begins a timeline: its heading, layout, colours and spacing. Brings a first date and an end with it.',
+  },
+  timelineDate: { id: 'Timeline date', defaultMessage: 'Timeline date' },
+  timelineDateDescription: {
+    id: 'Begins a card in a timeline. The blocks under it, up to the next date, are what the card shows.',
+    defaultMessage:
+      'Begins a card in a timeline. The blocks under it, up to the next date, are what the card shows.',
+  },
+  timelineEnd: { id: 'Timeline end', defaultMessage: 'Timeline end' },
+  timelineEndDescription: {
+    id: 'Ends a timeline. Every timeline needs one.',
+    defaultMessage: 'Ends a timeline. Every timeline needs one.',
+  },
   graph: { id: 'Data visualisation', defaultMessage: 'Data visualisation' },
   graphDescription: {
     id: 'Figures from a spreadsheet as a chart, a table or cards, kept up to date with the file.',

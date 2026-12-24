@@ -10,6 +10,7 @@ import {
 } from '../settings';
 import SettingsLoader from '../components/SettingsLoader';
 import { applyInitialSettingsExtender } from './initialSettings';
+import { wrapPageViews } from '../components/Blocks/Timeline/pageViews';
 import Dashboard from '../components/Dashboard/Dashboard';
 import paletteSVG from '@plone/volto/icons/paint.svg';
 import voltoLanguages from '@plone/volto/constants/Languages.cjs';
@@ -108,6 +109,8 @@ export default function install(config: ConfigType) {
   config.settings.storeExtenders = [
     ...(config.settings.storeExtenders || []),
     applyInitialSettingsExtender,
+    // Pages with a timeline (components/Blocks/Timeline/pageViews.jsx)
+    wrapPageViews,
   ];
 
   config.settings.appExtras = [

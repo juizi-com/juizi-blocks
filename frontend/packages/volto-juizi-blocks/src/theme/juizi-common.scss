@@ -119,6 +119,7 @@
   --juizi-audio-width: var(--juizi-content-width);
   --juizi-pricing-width: var(--juizi-content-width);
   --juizi-calendar-width: var(--juizi-content-width);
+  --juizi-timeline-width: var(--juizi-content-width);
   --juizi-table-width: var(--juizi-content-width);
   --juizi-donation-width: var(--juizi-content-width);
   // The column the page title and text sit in
@@ -184,6 +185,37 @@
   // Width of a card in the mobile carousel: one whole card at a time
   --juizi-pricing-slide-width: 100%;
 
+  // ── Timeline ────────────────────────────────────────────────────────────
+  // The date bars take these three in turn, unless an editor picks a colour.
+  // Keep each pair at 4.5:1. Set only the first for one colour throughout.
+  --juizi-timeline-bar-1: #333;
+  --juizi-timeline-bar-1-text: #fff;
+  --juizi-timeline-bar-2: var(--juizi-timeline-bar-1);
+  --juizi-timeline-bar-2-text: var(--juizi-timeline-bar-1-text);
+  --juizi-timeline-bar-3: var(--juizi-timeline-bar-1);
+  --juizi-timeline-bar-3-text: var(--juizi-timeline-bar-1-text);
+  // The box behind a date
+  --juizi-timeline-date-background: rgb(0 0 0 / 20%);
+  --juizi-timeline-date-font-size: 1.7rem;
+  --juizi-timeline-date-font-weight: 800;
+  // Dates of more than five characters, such as 2008 – 2012
+  --juizi-timeline-long-date-font-size: 1.1rem;
+  --juizi-timeline-subtitle-font-size: 0.8rem;
+  --juizi-timeline-name-font-size: 1.25rem;
+  --juizi-timeline-name-font-weight: 700;
+  --juizi-timeline-card-background: #fff;
+  --juizi-timeline-card-foreground: #111;
+  --juizi-timeline-card-padding: 20px;
+  --juizi-timeline-card-shadow: 0 1px 22px 4px rgb(0 0 0 / 10%);
+  --juizi-timeline-link-color: currentColor;
+  --juizi-timeline-line-color: color-mix(
+    in srgb,
+    currentColor 40%,
+    transparent
+  );
+  // Behind a timeline without a background colour (the gap round each dot)
+  --juizi-timeline-page-color: #fff;
+
   // ── Reviews (Carousel, Reviews style) ───────────────────────────────────
   // Star colour on light and on dark backgrounds. Keep each at 3:1 or more
   // against the backgrounds it sits on.
@@ -222,7 +254,7 @@ $juizi-preheaders: '.hero-preheader', '.content-row__preheader',
 $juizi-titles: '.hero-block--section .hero-title',
   '.hero-block--snapshot .hero-title', '.content-row__heading', '.embla__title',
   '.gallery__title', '.juizi-audio__title', '.juizi-form-side__heading',
-  '.juizi-pricing__title', '.juizi-calendar__title';
+  '.juizi-pricing__title', '.juizi-calendar__title', '.juizi-timeline__title';
 // A Section with "Large title" on takes the Hero size; the extra class
 // outranks the Section rule above.
 $juizi-hero-titles: '.hero-block--hero .hero-title',
@@ -230,13 +262,14 @@ $juizi-hero-titles: '.hero-block--hero .hero-title',
   '.juizi-form-side__heading--primary';
 $juizi-descriptions: '.hero-subtitle', '.content-row__description',
   '.embla__description', '.gallery__description', '.juizi-audio__description',
-  '.juizi-form-side__intro', '.juizi-pricing__description';
+  '.juizi-form-side__intro', '.juizi-pricing__description',
+  '.juizi-timeline__description';
 $juizi-item-preheaders: '.content-row-item__preheader', '.juizi-pricing__label';
 $juizi-item-titles: '.content-row-item__heading', '.embla .card-content h3',
   '.embla .slide__body h3', '.juizi-pricing__name';
 // Blocks with paddingTop / paddingBottom options: `<block>--pad-top-<size>`
 $juizi-padded-blocks: 'hero-block', 'content-row', 'juizi-form-wrapper',
-  'juizi-pricing', 'juizi-calendar';
+  'juizi-pricing', 'juizi-calendar', 'juizi-timeline';
 // Blocks whose paddingTop / paddingBottom are optional: left empty, the
 // block keeps its usual space above and below (no class), so saved blocks
 // don't change. `<block>: <inner layer>`: the inner layer's own space above
@@ -298,6 +331,10 @@ $juizi-layers: (
   '.juizi-calendar': (
     '.juizi-calendar__inner',
     --juizi-calendar-width,
+  ),
+  '.juizi-timeline': (
+    '.juizi-timeline__inner',
+    --juizi-timeline-width,
   ),
   // Volto's table block with a display style (extensions/tableBlock)
   '.juizi-table':
@@ -645,7 +682,8 @@ $juizi-pad-sizes: (
     .embla,
     .gallery,
     .juizi-pricing,
-    .juizi-calendar
+    .juizi-calendar,
+    .juizi-timeline
   ):not(.hero-block--full-width, .full-width),
 #page-document
   > :is(
@@ -654,7 +692,8 @@ $juizi-pad-sizes: (
     .embla,
     .gallery,
     .juizi-pricing,
-    .juizi-calendar
+    .juizi-calendar,
+    .juizi-timeline
   ):not(.hero-block--full-width, .full-width) {
   box-sizing: border-box;
   padding-right: var(--juizi-gutter);
@@ -699,6 +738,15 @@ $juizi-pad-sizes: (
   #{juizi-outrank-vlt($class)} #{$link} {
     text-decoration: underline;
   }
+}
+
+// ── Editor ────────────────────────────────────────────────────────────────
+
+// A fieldset is as wide as its widest content by default: a slideshow
+// Gallery's row of small pictures pushed the page under the sidebar.
+#page-edit .blocks-form > fieldset,
+#page-add .blocks-form > fieldset {
+  min-width: 0;
 }
 
 // ── Utilities ─────────────────────────────────────────────────────────────

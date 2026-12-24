@@ -36,6 +36,16 @@ msgstr "’n Klankopname met ’n speler, titel, beskrywing en transkripsie."
 msgid "Audio"
 msgstr "Klank"
 
+#. Default: "Begins a card in a timeline. The blocks under it, up to the next date, are what the card shows."
+#: blocks/messages
+msgid "Begins a card in a timeline. The blocks under it, up to the next date, are what the card shows."
+msgstr "Begin ’n kaart in ’n tydlyn. Die kaart wys die blokke daaronder, tot by die volgende datum."
+
+#. Default: "Begins a timeline: its heading, layout, colours and spacing. Brings a first date and an end with it."
+#: blocks/messages
+msgid "Begins a timeline: its heading, layout, colours and spacing. Brings a first date and an end with it."
+msgstr "Begin ’n tydlyn: sy opskrif, uitleg, kleure en spasiëring. Voeg ook ’n eerste datum en ’n einde by."
+
 #. Default: "Callout"
 #: blocks/messages
 msgid "Callout"
@@ -55,6 +65,11 @@ msgstr "Inhoudry"
 #: blocks/messages
 msgid "Data visualisation"
 msgstr "Datavisualisering"
+
+#. Default: "Ends a timeline. Every timeline needs one."
+#: blocks/messages
+msgid "Ends a timeline. Every timeline needs one."
+msgstr "Eindig ’n tydlyn. Elke tydlyn het een nodig."
 
 #. Default: "Events calendar"
 #: blocks/messages
@@ -126,6 +141,26 @@ msgstr "Stuur anonieme besoekers na ’n ander bladsy of URL. Redakteurs word ni
 #: blocks/messages
 msgid "Slides you add or pages found automatically, shown as a carousel, card row, reviews or scrolling logo strip."
 msgstr "Skyfies wat jy byvoeg of bladsye wat outomaties gevind word, gewys as ’n karrousel, kaartry, resensies of rollende logostrook."
+
+#. Default: "Timeline"
+#: blocks/messages
+msgid "Timeline"
+msgstr "Tydlyn"
+
+#. Default: "Timeline date"
+#: blocks/messages
+msgid "Timeline date"
+msgstr "Tydlyndatum"
+
+#. Default: "Timeline end"
+#: blocks/messages
+msgid "Timeline end"
+msgstr "Einde van tydlyn"
+
+#. Default: "Timeline start"
+#: blocks/messages
+msgid "Timeline start"
+msgstr "Begin van tydlyn"
 
 #. Default: "Add a label"
 #: components/Blocks/_shared/messages
@@ -6037,6 +6072,111 @@ msgstr "Teksbelyning"
 #: config/vlt
 msgid "juizi-theme-background-color"
 msgstr "Agtergrondkleur"
+
+#. Default: "Alternating"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-alternating"
+msgstr "Afwisselend"
+
+#. Default: "Behind the whole timeline. The heading, introduction and line follow it automatically, and cards stay light."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-background-help"
+msgstr "Agter die hele tydlyn. Die opskrif, inleiding en lyn pas outomaties aan, en kaarte bly lig."
+
+#. Default: "Colour of the date bars"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-bar-color"
+msgstr "Kleur van die datumstroke"
+
+#. Default: "Leave empty for the site’s usual colours. Any date can also have a colour of its own."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-bar-color-help"
+msgstr "Los leeg vir die werf se gewone kleure. Enige datum kan ook sy eie kleur hê."
+
+#. Default: "Date or number"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-date"
+msgstr "Datum of nommer"
+
+#. Default: "Colour of this date’s bar"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-date-bar-color"
+msgstr "Kleur van hierdie datum se strook"
+
+#. Default: "Leave empty to follow the rest of the timeline."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-date-bar-color-help"
+msgstr "Los leeg om die res van die tydlyn te volg."
+
+#. Default: "Add a date and a title in the sidebar. The blocks under this one become its card."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-date-empty"
+msgstr "Voeg ’n datum en ’n titel in die kantbalk by. Die blokke onder hierdie een word sy kaart."
+
+#. Default: "Shown as you type it, such as 1992, 2008 – 2012 or 01."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-date-help"
+msgstr "Wys soos jy dit tik, byvoorbeeld 1992, 2008 – 2012 of 01."
+
+#. Default: "This timeline has no end. Add a Timeline end after its last card."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-date-no-end"
+msgstr "Hierdie tydlyn het geen einde nie. Voeg ’n Einde van tydlyn na sy laaste kaart by."
+
+#. Default: "This date is outside a timeline. Move it under a Timeline start, or add one above it."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-date-outside"
+msgstr "Hierdie datum is buite ’n tydlyn. Skuif dit onder ’n Begin van tydlyn in, of voeg een daarbo by."
+
+#. Default: "Edit timeline"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-edit"
+msgstr "Wysig tydlyn"
+
+#. Default: "The timeline stops here. Blocks under this one are an ordinary part of the page. Every timeline needs an end, even at the bottom of the page."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-end-help"
+msgstr "Die tydlyn stop hier. Blokke onder hierdie een is ’n gewone deel van die bladsy. Elke tydlyn het ’n einde nodig, selfs onderaan die bladsy."
+
+#. Default: "Introduction"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-introduction"
+msgstr "Inleiding"
+
+#. Default: "Alternating puts cards left and right of the line on wide screens. One side gives each card more room, for wide pictures or galleries. Phones always show one side."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-layout-help"
+msgstr "Afwisselend plaas kaarte links en regs van die lyn op breë skerms. Een kant gee elke kaart meer plek, vir breë prente of galerye. Fone wys altyd een kant."
+
+#. Default: "One side"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-one-side"
+msgstr "Een kant"
+
+#. Default: "Preview"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-preview"
+msgstr "Voorskou"
+
+#. Default: "A timeline only works directly on the page. Inside another block, such as columns, visitors see ordinary blocks."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-start-nested"
+msgstr "’n Tydlyn werk net direk op die bladsy. Binne ’n ander blok, soos kolomme, sien besoekers gewone blokke."
+
+#. Default: "This timeline has no end, so visitors see ordinary blocks and there is no preview. Add a Timeline end after the last card."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-start-no-end"
+msgstr "Hierdie tydlyn het geen einde nie, so besoekers sien gewone blokke en daar is geen voorskou nie. Voeg ’n Einde van tydlyn na die laaste kaart by."
+
+#. Default: "Small text above the title"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-subtitle"
+msgstr "Klein teks bo die titel"
+
+#. Default: "Edit or preview the timeline"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-tools"
+msgstr "Wysig of voorskou die tydlyn"
 
 #. Default: "Title"
 #: components/Blocks/_shared/messages
