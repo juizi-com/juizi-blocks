@@ -32,7 +32,7 @@ Consolidated Juizi block set for Volto, with a central colour dashboard and per-
 
 | Part | Version |
 | --- | --- |
-| Plone (`Products.CMFPlone`) | 6.1.5 or later (this repository's site: 6.1.5; also installed on 6.2.0) |
+| Plone (`Products.CMFPlone`) | 6.1.5 or later (this repository's site: 6.1.7; also installed on 6.2.0) |
 | Volto | 18 (this repository's site: 18.32.1; also tested on 18.35.0) |
 | Volto Light Theme (`@kitconcept/volto-light-theme` / `kitconcept.voltolighttheme`) | optional, the site's choice: any 7.x from 7.8.1 (the 7.x line is the one for Volto 18; 8.x needs Volto 19). This repository's site uses 7.8.6 |
 | `embla-carousel-react` | ^8.6.0 |
@@ -1157,7 +1157,18 @@ Deploy a local Docker Compose environment that includes the following.
 - A stack with a Traefik router and a PostgreSQL database 🗃️
 - Accessible at [http://juizi-blocks.localhost](http://juizi-blocks.localhost) 🌐
 
-Run the following commands in a shell session.
+Choose a database password first. Docker Compose reads it from a `.env` file in
+the repository's root, which git ignores, and won't start without it:
+
+```shell
+echo "DB_PASSWORD=$(openssl rand -hex 16)" >> .env
+```
+
+PostgreSQL keeps the password its data was created with. If you already have a
+local stack, put its old password in `.env`, or start again with
+`make stack-rm` (this deletes the local stack's data).
+
+Then run the following commands in a shell session.
 
 ```shell
 make stack-create-site
@@ -1187,12 +1198,13 @@ One release has one version, kept in four places. Bump them together:
 
 | File | Format | Shown in |
 | --- | --- | --- |
-| `version.txt` | `1.0.0b1` | the repository's release |
-| `backend/src/juizi/blocks/__init__.py` (`__version__`) | `1.0.0b1` | the backend package, Site Setup → Add-ons once installed |
-| `frontend/packages/volto-juizi-blocks/package.json` | `1.0.0-beta.1` | Site Setup → Add-ons before it's installed, the dashboard's footer |
-| `frontend/package.json` | `1.0.0-beta.1` | the development workspace |
+| `version.txt` | `1.0.0` | the repository's release |
+| `backend/src/juizi/blocks/__init__.py` (`__version__`) | `1.0.0` | the backend package, Site Setup → Add-ons once installed |
+| `frontend/packages/volto-juizi-blocks/package.json` | `1.0.0` | Site Setup → Add-ons before it's installed, the dashboard's footer |
+| `frontend/package.json` | `1.0.0` | the development workspace |
 
-npm writes a pre-release as `1.0.0-beta.1`, Python as `1.0.0b1`. A test on
+A release is written the same way everywhere. A pre-release differs: npm
+writes `1.1.0-beta.1`, Python `1.1.0b1`. A test on
 each side (`backend/tests/unit/test_versions.py`,
 `frontend/packages/volto-juizi-blocks/src/versions.test.js`) fails when they
 disagree, naming the file that's out of step.

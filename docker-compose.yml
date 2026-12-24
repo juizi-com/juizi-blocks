@@ -58,7 +58,7 @@ services:
       args:
         - PLONE_VERSION=${PLONE_VERSION}
     environment:
-      RELSTORAGE_DSN: "dbname='${DB_NAME:-plone}' user='${DB_NAME:-plone}' host='${DB_HOST:-db}' password='${DB_PASSWORD:-YweGkTrATtdi}' port='${DB_PORT:-5432}'"
+      RELSTORAGE_DSN: "dbname='${DB_NAME:-plone}' user='${DB_NAME:-plone}' host='${DB_HOST:-db}' password='${DB_PASSWORD:?Set DB_PASSWORD in .env first}' port='${DB_PORT:-5432}'"
     depends_on:
       - db
     labels:
@@ -98,7 +98,7 @@ services:
     image: postgres:14.15
     environment:
       POSTGRES_USER: plone
-      POSTGRES_PASSWORD: YweGkTrATtdi
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env first}"
       POSTGRES_DB: plone
     volumes:
       - vol-site-data:/var/lib/postgresql/data
