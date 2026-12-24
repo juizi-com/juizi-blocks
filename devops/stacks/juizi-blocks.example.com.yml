@@ -100,7 +100,7 @@ services:
   backend:
     image: ghcr.io/juizi-com/juizi-blocks-backend:${STACK_PARAM:-latest}
     environment:
-      RELSTORAGE_DSN: "dbname='${DB_NAME:-plone}' user='${DB_USER:-plone}' host='${DB_HOST:-db}' password='${DB_PASSWORD:-YweGkTrATtdi}' port='${DB_PORT:-5432}'"
+      RELSTORAGE_DSN: "dbname='${DB_NAME:-plone}' user='${DB_USER:-plone}' host='${DB_HOST:-db}' password='${DB_PASSWORD:?Set DB_PASSWORD first}' port='${DB_PORT:-5432}'"
     depends_on:
       - db
     networks:
@@ -150,7 +150,7 @@ services:
     image: postgres:14.15
     environment:
       POSTGRES_USER: plone
-      POSTGRES_PASSWORD: YweGkTrATtdi
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD first}"
       POSTGRES_DB: plone
     deploy:
       replicas: 1

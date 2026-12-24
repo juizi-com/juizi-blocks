@@ -4,6 +4,9 @@ node_modules
 /public
 *.mo
 
+# Passwords and other settings for the Docker stack
+.env
+
 # Audit notes and other working papers: for local use and testing only,
 # never committed.
 *audit*.md
