@@ -67,13 +67,14 @@ describe('Juizi block registration', () => {
     expect(emblaCarousel.usesColors).toBeUndefined();
   });
 
-  it('adds a Juizi chooser group after "Most used", once', () => {
+  it('adds the Juizi and Timeline chooser groups after "Most used", once', () => {
     const config = makeConfig();
     installBlocks(config);
     installBlocks(config);
     expect(config.blocks.groupBlocksOrder.map((g) => g.id)).toEqual([
       'mostUsed',
       'juizi',
+      'timeline',
       'text',
       'common',
     ]);

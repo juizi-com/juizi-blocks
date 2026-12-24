@@ -100,7 +100,7 @@ shared look above applies.
 The form keeps a light box with dark text on any background
 (`--juizi-form-box-background`, `--juizi-form-box-foreground`), so its
 labels, field errors, and error and success messages read the same on any
-background. Checked on IRR-test against every site colour and a background
+background. Checked on a test site against every site colour and a background
 image, for field errors, the "errors in the form" message, a server error
 and the success message.
 

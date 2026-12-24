@@ -4,7 +4,8 @@ import { themeStylingSchema } from './vlt';
 import { juiziBlocks } from '../blocks';
 import { registerJuiziBlocks, registerThemedBlocks } from '../settings/runtime';
 import { withEditorLanguage } from '../editorLanguage/EditorLanguage';
-import { JUIZI_GROUP } from './group';
+import { JUIZI_GROUP, TIMELINE_GROUP } from './group';
+import { withSharpSideImages } from './imageSizes';
 import { WITHOUT_TITLES, withLeaveOutField } from './headerButtons';
 import ReorderList, {
   ITEM_POSITION,
@@ -34,7 +35,12 @@ export default function install(config: ConfigType) {
   const groups = config.blocks.groupBlocksOrder || [];
   if (!groups.some((group) => group.id === JUIZI_GROUP)) {
     const mostUsed = groups.findIndex((group) => group.id === 'mostUsed');
-    groups.splice(mostUsed + 1, 0, { id: JUIZI_GROUP, title: 'Juizi' });
+    groups.splice(
+      mostUsed + 1,
+      0,
+      { id: JUIZI_GROUP, title: 'Juizi' },
+      { id: TIMELINE_GROUP, title: 'Timeline' },
+    );
     config.blocks.groupBlocksOrder = groups;
   }
 
@@ -86,6 +92,8 @@ export default function install(config: ConfigType) {
         : undefined,
     };
   });
+
+  withSharpSideImages(blocksConfig.image);
 
   registerJuiziBlocks(juiziBlocks.map((block) => block.id));
   registerThemedBlocks(

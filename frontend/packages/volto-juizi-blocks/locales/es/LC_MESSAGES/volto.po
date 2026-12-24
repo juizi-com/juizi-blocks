@@ -38,6 +38,16 @@ msgstr "Una grabación de audio con reproductor, título, descripción y transcr
 msgid "Audio"
 msgstr "Audio"
 
+#. Default: "Begins a card in a timeline. The blocks under it, up to the next date, are what the card shows."
+#: blocks/messages
+msgid "Begins a card in a timeline. The blocks under it, up to the next date, are what the card shows."
+msgstr "Comienza una tarjeta en una cronología. La tarjeta muestra los bloques que hay debajo, hasta la fecha siguiente."
+
+#. Default: "Begins a timeline: its heading, layout, colours and spacing. Brings a first date and an end with it."
+#: blocks/messages
+msgid "Begins a timeline: its heading, layout, colours and spacing. Brings a first date and an end with it."
+msgstr "Comienza una cronología: su título, diseño, colores y espaciado. Añade también una primera fecha y un final."
+
 #. Default: "Callout"
 #: blocks/messages
 msgid "Callout"
@@ -57,6 +67,11 @@ msgstr "Fila de contenido"
 #: blocks/messages
 msgid "Data visualisation"
 msgstr "Visualización de datos"
+
+#. Default: "Ends a timeline. Every timeline needs one."
+#: blocks/messages
+msgid "Ends a timeline. Every timeline needs one."
+msgstr "Termina una cronología. Toda cronología necesita un final."
 
 #. Default: "Events calendar"
 #: blocks/messages
@@ -128,6 +143,26 @@ msgstr "Envía a los visitantes anónimos a otra página o URL. Los editores no 
 #: blocks/messages
 msgid "Slides you add or pages found automatically, shown as a carousel, card row, reviews or scrolling logo strip."
 msgstr "Diapositivas que añada o páginas encontradas automáticamente, mostradas como carrusel, fila de tarjetas, reseñas o franja de logotipos en movimiento."
+
+#. Default: "Timeline"
+#: blocks/messages
+msgid "Timeline"
+msgstr "Cronología"
+
+#. Default: "Timeline date"
+#: blocks/messages
+msgid "Timeline date"
+msgstr "Fecha de la cronología"
+
+#. Default: "Timeline end"
+#: blocks/messages
+msgid "Timeline end"
+msgstr "Fin de la cronología"
+
+#. Default: "Timeline start"
+#: blocks/messages
+msgid "Timeline start"
+msgstr "Inicio de la cronología"
 
 #. Default: "Add a label"
 #: components/Blocks/_shared/messages
@@ -6039,6 +6074,111 @@ msgstr "Alineación del texto"
 #: config/vlt
 msgid "juizi-theme-background-color"
 msgstr "Color de fondo"
+
+#. Default: "Alternating"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-alternating"
+msgstr "Alternado"
+
+#. Default: "Behind the whole timeline. The heading, introduction and line follow it automatically, and cards stay light."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-background-help"
+msgstr "Detrás de toda la cronología. El título, la introducción y la línea se adaptan automáticamente, y las tarjetas siguen siendo claras."
+
+#. Default: "Colour of the date bars"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-bar-color"
+msgstr "Color de las barras de fecha"
+
+#. Default: "Leave empty for the site’s usual colours. Any date can also have a colour of its own."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-bar-color-help"
+msgstr "Déjelo vacío para usar los colores habituales del sitio. Cada fecha también puede tener su propio color."
+
+#. Default: "Date or number"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-date"
+msgstr "Fecha o número"
+
+#. Default: "Colour of this date’s bar"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-date-bar-color"
+msgstr "Color de la barra de esta fecha"
+
+#. Default: "Leave empty to follow the rest of the timeline."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-date-bar-color-help"
+msgstr "Déjelo vacío para seguir el resto de la cronología."
+
+#. Default: "Add a date and a title in the sidebar. The blocks under this one become its card."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-date-empty"
+msgstr "Añada una fecha y un título en la barra lateral. Los bloques que hay debajo forman su tarjeta."
+
+#. Default: "Shown as you type it, such as 1992, 2008 – 2012 or 01."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-date-help"
+msgstr "Se muestra tal como lo escriba, por ejemplo 1992, 2008 – 2012 o 01."
+
+#. Default: "This timeline has no end. Add a Timeline end after its last card."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-date-no-end"
+msgstr "Esta cronología no tiene final. Añada un «Fin de la cronología» después de su última tarjeta."
+
+#. Default: "This date is outside a timeline. Move it under a Timeline start, or add one above it."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-date-outside"
+msgstr "Esta fecha está fuera de una cronología. Muévala debajo de un «Inicio de la cronología» o añada uno encima."
+
+#. Default: "Edit timeline"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-edit"
+msgstr "Editar cronología"
+
+#. Default: "The timeline stops here. Blocks under this one are an ordinary part of the page. Every timeline needs an end, even at the bottom of the page."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-end-help"
+msgstr "La cronología termina aquí. Los bloques que hay debajo son una parte normal de la página. Toda cronología necesita un final, incluso al pie de la página."
+
+#. Default: "Introduction"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-introduction"
+msgstr "Introducción"
+
+#. Default: "Alternating puts cards left and right of the line on wide screens. One side gives each card more room, for wide pictures or galleries. Phones always show one side."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-layout-help"
+msgstr "«Alternado» coloca las tarjetas a la izquierda y a la derecha de la línea en pantallas anchas. «Un solo lado» da más espacio a cada tarjeta, para imágenes anchas o galerías. Los teléfonos muestran siempre un solo lado."
+
+#. Default: "One side"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-one-side"
+msgstr "Un solo lado"
+
+#. Default: "Preview"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-preview"
+msgstr "Vista previa"
+
+#. Default: "A timeline only works directly on the page. Inside another block, such as columns, visitors see ordinary blocks."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-start-nested"
+msgstr "Una cronología solo funciona directamente en la página. Dentro de otro bloque, como columnas, los visitantes ven bloques normales."
+
+#. Default: "This timeline has no end, so visitors see ordinary blocks and there is no preview. Add a Timeline end after the last card."
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-start-no-end"
+msgstr "Esta cronología no tiene final, así que los visitantes ven bloques normales y no hay vista previa. Añada un «Fin de la cronología» después de la última tarjeta."
+
+#. Default: "Small text above the title"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-subtitle"
+msgstr "Texto pequeño encima del título"
+
+#. Default: "Edit or preview the timeline"
+#: components/Blocks/Timeline/messages
+msgid "juizi-timeline-tools"
+msgstr "Editar o previsualizar la cronología"
 
 #. Default: "Title"
 #: components/Blocks/_shared/messages

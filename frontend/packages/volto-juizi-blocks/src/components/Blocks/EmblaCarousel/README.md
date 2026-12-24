@@ -40,7 +40,7 @@ After a style is chosen and there are no slides, editors see what to do next, un
 
 ## Site display styles
 
-A site add-on can add its own display style, for slides the Carousel's styles can't draw (CRA's "Grid cards" uses the site's listing card):
+A site add-on can add its own display style, for slides the Carousel's styles can't draw (for example cards that match the site's listings):
 
 ```js
 config.blocks.blocksConfig.emblaCarousel.siteStyles = [

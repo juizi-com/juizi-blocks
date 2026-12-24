@@ -20,7 +20,13 @@ import { defineMessages } from 'react-intl';
 export const LEAVE_OUT_FIELD = 'leaveOutOfHeaderButtons';
 
 // Blocks with nothing a Hero could link to.
-export const WITHOUT_TITLES = ['redirectBlock', 'printReport'];
+export const WITHOUT_TITLES = [
+  'redirectBlock',
+  'printReport',
+  // A date is part of its timeline, which has the setting on its start.
+  'timelineDate',
+  'timelineEnd',
+];
 
 const messages = defineMessages({
   leaveOut: {

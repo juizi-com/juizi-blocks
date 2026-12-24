@@ -4,6 +4,8 @@ Code every Juizi block uses: the start screen (`BlockPlaceholder`), edit-only hi
 
 It's documented with everything else the blocks share in the repository's root `README.md`, under **Shared block toolkit** and **Conventions every block follows**.
 
+**`page.js`**: `wholePage(properties)` gives the whole page a block is on. A block in a timeline card gets only its card's blocks as `properties`; use this in code that counts or looks at the blocks before it.
+
 ## Accessibility helpers
 
 - **`headingLevel.js`**: heading levels that never skip one, without changing how pages look. Blocks keep their tags (title `<h2>`, items `<h3>`) and add `aria-level` only where the tag would skip a level after the page's previous heading, worked out from the page's saved blocks (`properties`), so server and browser agree. `headingLevels(properties, blockId, { hasTitle })` gives `{ title, item }`; `levelAttrs(level, tagLevel)` gives the attribute (or nothing). Item components deep in a block read theirs from `ItemHeadingContext` / `useItemHeadingAttrs()`. Blocks nested in a grid aren't found and keep their tags. Used by Content row, Carousel and Data visualisation. Pricing tiers already uses `<h2>` tier names when it has no title.

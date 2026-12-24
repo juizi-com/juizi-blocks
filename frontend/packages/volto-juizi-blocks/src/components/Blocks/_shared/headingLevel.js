@@ -23,6 +23,7 @@
 
 import { createContext, useContext } from 'react';
 import config from '@plone/volto/registry';
+import { wholePage } from './page';
 
 const HEADING_TYPES = { h1: 1, h2: 2, h3: 3, h4: 4, h5: 5, h6: 6 };
 
@@ -70,7 +71,8 @@ export const blockLastHeading = (block, prev) => {
 };
 
 /** The level of the last heading before `blockId` on the page, or null. */
-export const previousHeadingLevel = (properties, blockId) => {
+export const previousHeadingLevel = (pageProperties, blockId) => {
+  const properties = wholePage(pageProperties);
   const blocks = properties?.blocks;
   const items = properties?.blocks_layout?.items;
   if (!blocks || !Array.isArray(items) || !blockId) return null;
@@ -79,8 +81,19 @@ export const previousHeadingLevel = (properties, blockId) => {
   // Every content page has its title as the <h1>, shown by a title block or
   // by the page itself.
   let prev = 1;
+  // A timeline's dates sit below its title, or take its place without one.
+  let dateLevel = 2;
   items.slice(0, at).forEach((id) => {
-    prev = blockLastHeading(blocks[id], prev);
+    const block = blocks[id];
+    if (block?.['@type'] === 'timelineStart') {
+      dateLevel = text(block.title) ? 3 : 2;
+    }
+    prev =
+      block?.['@type'] === 'timelineDate'
+        ? text(block.date) || text(block.subtitle) || text(block.title)
+          ? dateLevel
+          : prev
+        : blockLastHeading(block, prev);
   });
   return prev;
 };
@@ -119,7 +132,7 @@ export const headingLevels = (
 export const siteTitleLevel = (props) => {
   const level = config.settings?.juiziBlocks?.titleLevel?.({
     blockId: blockIdOf(props),
-    properties: props?.properties,
+    properties: wholePage(props?.properties),
     data: props?.data,
   });
   return [2, 3, 4].includes(level) ? level : 2;

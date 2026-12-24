@@ -53,7 +53,7 @@ describe('blockToggleState', () => {
   });
 
   it('reads a restricted reassigned after the wrapping, not the kept one', () => {
-    // A site's config replacing a wrapped block's `restricted` (CRA's
+    // A site's config replacing a wrapped block's `restricted` (such as
     // `leadimage.restricted = false`) before it's wrapped again: the
     // dashboard must not show the old value (it differed between the
     // server's page and the browser's first render).

@@ -8,9 +8,9 @@ Consolidated Juizi block set for Volto, with a central colour dashboard and per-
 
 ## Features
 
-- A consolidated block set: Hero, Content Row, Carousel, Gallery, Callout, Audio, Pricing tiers, Redirect and Print button.
-- A dashboard (Site Setup → Juizi Blocks) to switch blocks on or off, limit them to some user groups, manage the colours and themes they share, the editing language and the printout, and export those settings to a file to import on another site (Managers and Site Administrators).
-- Available in English, French, Portuguese (`pt` and `pt_BR`), Spanish and Afrikaans; German is scaffolded and falls back to English.
+- A consolidated block set: Hero, Content Row, Carousel, Gallery, Callout, Audio, Pricing tiers, Redirect, Print button, Data visualisation, Events calendar and the three Timeline blocks.
+- A dashboard (Site Setup → Juizi Blocks) to switch blocks on or off, limit them to some user groups, manage the colours and themes they share, what calendars may show, the editing language and the printout, and export those settings to a file to import on another site (Managers only).
+- Available in English, French, Portuguese (`pt` and `pt_BR`), Spanish, Italian and Afrikaans; German is scaffolded and falls back to English.
 
 ## Languages
 
@@ -61,12 +61,12 @@ const theme = '@kitconcept/volto-light-theme';
 
 The add-on doesn't set the site's language. `volto-juizi-blocks:languageDemo`
 (instead of `volto-juizi-blocks`) is this repository's own development setup:
-it makes Volto multilingual in every translated language.
+it makes Volto multilingual in the languages of the demo content.
 
 ## Test installation
 
 Visit http://localhost:3000/ in a browser and log in. The Juizi blocks are in
-the block chooser under **Juizi**, and the dashboard is under Site Setup →
+the block chooser under **Juizi** and **Timeline**, and the dashboard is under Site Setup →
 Juizi Blocks.
 
 How the blocks, the dashboard, the colours and the shared styling work is

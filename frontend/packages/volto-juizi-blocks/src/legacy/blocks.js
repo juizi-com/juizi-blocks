@@ -1,6 +1,6 @@
 /**
- * Converts blocks saved by earlier Juizi block add-ons (the doi / jet /
- * nithecs generation) to the current block set.
+ * Converts blocks saved by earlier Juizi block add-ons (the
+ * older generation in COMPATIBILITY.md) to the current block set.
  *
  * Runs as a Volto content transform (see legacy/index.js): every page load
  * converts old blocks in memory, so visitors see the current block and an
@@ -51,7 +51,7 @@ const OVERLAYS = {
 };
 
 /** Volto icon names used by the old IconLinkRow → Lucide names used by the
- * Content Row. Unknown names (e.g. doi's custom SVGs) are kept: the Content
+ * Content Row. Unknown names (e.g. a site's custom SVGs) are kept: the Content
  * Row also resolves custom SVGs by name, from the site's icons
  * (config.settings.juiziBlocks.icons) or its own icons/ folder. */
 const ICONS = {

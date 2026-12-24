@@ -31,7 +31,7 @@ export type BlockLists = {
 };
 
 /** The block's own `restricted`: kept by the wrapper while it's in place.
- * A site that reassigns `restricted` after the wrapping (CRA:
+ * A site that reassigns `restricted` after the wrapping (such as
  * `leadimage.restricted = false`) replaces the wrapper, and the kept value
  * is stale until the next wrap; the current value is the block's own. */
 export const getOwnRestricted = (blockConfig: any): Restricted =>

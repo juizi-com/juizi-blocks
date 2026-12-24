@@ -21,7 +21,7 @@ const OUT = path.join(ROOT, 'src', 'locales');
 
 // The languages the editing interface can be shown in, as directory names
 // (Volto's gettext form). English uses the messages' own defaults.
-const LANGUAGES = ['fr', 'pt', 'pt_BR', 'es', 'af'];
+const LANGUAGES = ['fr', 'pt', 'pt_BR', 'es', 'it', 'af'];
 
 // The text between a line's outer quotes, unescaped. Tolerant of quotes
 // left unescaped inside a translation, as the add-on's tests are.

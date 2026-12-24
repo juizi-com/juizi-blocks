@@ -177,7 +177,7 @@ def test_load_block_groups_falls_back_to_everybody(raw):
     assert load_block_groups(raw) == {}
 
 
-@pytest.mark.parametrize("value", [None, "", "en", "pt-br", "af"])
+@pytest.mark.parametrize("value", [None, "", "en", "pt-br", "it", "af"])
 def test_editor_language_accepts_known_values(value):
     from juizi.blocks.settings import validate_editor_language
 

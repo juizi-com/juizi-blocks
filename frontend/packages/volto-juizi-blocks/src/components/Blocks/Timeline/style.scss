@@ -1,0 +1,434 @@
+// Timelines: cards on a line, each with a coloured bar. Cards are as tall as
+// their content. Colours and sizes are tokens in theme/juizi-common.scss
+// (--juizi-timeline-*); padding, width and the title come from the shared
+// rules there too.
+//
+// Set by the view: --timeline-band and --timeline-ink (the background colour
+// and its text colour, when there is one) on the section, --timeline-bar and
+// --timeline-bar-text on each card.
+
+.juizi-timeline {
+  box-sizing: border-box;
+  padding-right: var(--juizi-gutter);
+  padding-left: var(--juizi-gutter);
+}
+
+.juizi-timeline__inner {
+  max-width: var(--juizi-timeline-width);
+  margin: 0 auto;
+}
+
+.juizi-timeline .juizi-timeline__title,
+.juizi-timeline .juizi-timeline__description {
+  max-width: none;
+  text-align: center;
+}
+
+.juizi-timeline__title + .juizi-timeline__items,
+.juizi-timeline__description + .juizi-timeline__items {
+  margin-top: 2.5rem;
+}
+
+.juizi-timeline__items.juizi-timeline__items {
+  position: relative;
+  display: flow-root; // round the floats
+  padding: 0 0 0 36px;
+  margin-bottom: 0;
+  list-style: none;
+
+  // The line
+  &::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 7px;
+    width: 2px;
+    background: var(--juizi-timeline-line-color);
+    content: '';
+  }
+}
+
+.juizi-timeline__item.juizi-timeline__item {
+  padding: 0;
+  margin: 0;
+
+  &::before {
+    content: none;
+  }
+
+  + .juizi-timeline__item {
+    margin-top: 40px;
+  }
+}
+
+.juizi-timeline__card {
+  // Links in a card follow its text, not the timeline's background
+  --link-foreground-color: var(--juizi-timeline-link-color);
+
+  position: relative;
+  box-sizing: border-box;
+  border-radius: var(--juizi-card-radius);
+  background: var(--juizi-timeline-card-background);
+  box-shadow: var(--juizi-timeline-card-shadow);
+  color: var(--juizi-timeline-card-foreground);
+
+  // The dot on the line
+  &::before {
+    position: absolute;
+    top: 34px;
+    left: -36px;
+    width: 16px;
+    height: 16px;
+    box-sizing: border-box;
+    border: 3px solid var(--timeline-band, var(--juizi-timeline-page-color));
+    border-radius: 50%;
+    background: var(--timeline-bar);
+    box-shadow: 0 0 0 2px var(--juizi-timeline-line-color);
+    color: var(--timeline-ink, inherit); // what the ring's colour is mixed from
+    content: '';
+  }
+
+  // The bar's point
+  &::after {
+    position: absolute;
+    top: 27px;
+    left: -14px;
+    border: 15px solid transparent;
+    border-right-color: var(--timeline-bar);
+    border-left-width: 0;
+    content: '';
+  }
+}
+
+.juizi-timeline__heading.juizi-timeline__heading.juizi-timeline__heading {
+  display: flex;
+  min-height: 84px;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: var(--juizi-card-radius) var(--juizi-card-radius) 0 0;
+  margin: 0;
+  background: var(--timeline-bar);
+  color: var(--timeline-bar-text);
+  font-family: var(--juizi-heading-font-family);
+  gap: 10px 16px;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-transform: none;
+
+  // A card with nothing under its bar
+  &:last-child {
+    border-radius: var(--juizi-card-radius);
+  }
+}
+
+.juizi-timeline__date {
+  flex: none;
+  padding: 10px 12px;
+  background: var(--juizi-timeline-date-background);
+  font-size: var(--juizi-timeline-date-font-size);
+  font-variant-numeric: lining-nums;
+  font-weight: var(--juizi-timeline-date-font-weight);
+  line-height: 1.2;
+}
+
+.juizi-timeline__date--long {
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: var(--juizi-timeline-long-date-font-size);
+}
+
+.juizi-timeline__words {
+  min-width: min(100%, 180px);
+  flex: 1 1 0;
+}
+
+.juizi-timeline__subtitle {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--juizi-timeline-subtitle-font-size);
+  font-weight: var(--juizi-preheader-font-weight);
+  letter-spacing: var(--juizi-preheader-letter-spacing);
+  text-transform: var(--juizi-preheader-text-transform);
+}
+
+.juizi-timeline__name {
+  display: block;
+  font-size: var(--juizi-timeline-name-font-size);
+  font-weight: var(--juizi-timeline-name-font-weight);
+}
+
+// The blocks in a card: its own padding in place of the page's widths and
+// spacing. Volto Light Theme puts them in one or more .blocks-group-wrapper;
+// without it they sit straight in the card. `:not(#_)` matches everything,
+// and outranks the theme's rules that start with an id, whatever the order
+// the stylesheets load in.
+:is(
+    .juizi-timeline__content > .blocks-group-wrapper,
+    .juizi-timeline__content:not(:has(> .blocks-group-wrapper))
+  ):not(#_):not(#_) {
+  display: flow-root; // round pictures on the left or right
+  padding: var(--juizi-timeline-card-padding);
+  margin: 0 !important; // VLT pulls a page's last group up with !important
+
+  > * {
+    max-width: none;
+    margin: 0 0 16px;
+    margin-inline: 0 !important; // themes inset blocks on phones
+
+    &:not(blockquote, ul, ol) {
+      padding-inline: 0 !important; // the same for listings
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  > :is(ul, ol) {
+    overflow: hidden; // bullets stay clear of a picture on the left
+    padding-inline-start: 24px;
+  }
+
+  > ul {
+    list-style-type: disc; // not the hollow bullet of a list inside a list
+  }
+
+  // Volto's page numbers are one long row, wider than a card on a phone
+  .ui.pagination.menu {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  > .block.image {
+    figure:not(.left, .right) {
+      width: 100%;
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  // Blocks that bring their own page gutter and spacing: the card has both.
+  // A block with a background colour keeps its padding.
+  > .block {
+    > :is(
+        .embla,
+        .gallery,
+        .content-row,
+        .juizi-pricing,
+        .juizi-calendar,
+        .juizi-table,
+        .juizi-callout-wrapper,
+        .juizi-audio-wrapper
+      ):is(:not([style*='background']), [style*='transparent']) {
+      padding-inline: 0;
+    }
+
+    > :is(
+        .content-row--pad-top-default,
+        .juizi-pricing--pad-top-default,
+        .juizi-calendar--pad-top-default
+      ),
+    > .button.container {
+      padding-top: 0;
+    }
+
+    > :is(
+        .content-row--pad-bottom-default,
+        .juizi-pricing--pad-bottom-default,
+        .juizi-calendar--pad-bottom-default
+      ) {
+      padding-bottom: 0;
+    }
+
+    // Not beside text, where the margin is the gap between the two
+    &.video:not(.left, .right) .video-inner {
+      margin-inline: 0 !important;
+    }
+
+    &:last-child :is(.juizi-callout, .juizi-audio, .juizi-pricing) {
+      margin-bottom: 0;
+    }
+  }
+
+  > .columns-view > .column-grid > .column {
+    padding-block: 0;
+
+    @media (max-width: 768px) {
+      > .blocks-group-wrapper {
+        padding-bottom: 0;
+        margin-bottom: 0 !important;
+      }
+
+      .block.image,
+      .block.image figure {
+        margin: 0;
+      }
+
+      + .column {
+        margin-top: 20px;
+      }
+    }
+  }
+
+  // Left and right: text starts level with the picture and wraps round it
+  > .block:is(.image, .video):is(.left, .right) {
+    margin-top: 0;
+    margin-bottom: 0 !important;
+  }
+
+  > .block.image figure:is(.left, .right) {
+    margin-bottom: 16px;
+  }
+
+  // Blocks with a layout of their own start below a picture
+  > .block:not(.image, .video, .__button),
+  > .block:is(.image, .video):not(.left, .right) {
+    clear: both;
+  }
+}
+
+// Blocks between the start and the first date: on the timeline's background
+.juizi-timeline__inner > .juizi-timeline__content {
+  margin-bottom: 40px;
+
+  &:not(#_):not(#_):not(#_),
+  &:not(#_):not(#_):not(#_) > .blocks-group-wrapper:first-child:last-child {
+    padding: 0;
+    background: none;
+    color: inherit;
+  }
+}
+
+// Alternating, once two cards fit side by side. The cards float left and
+// right, each after an empty float on its own side (::before). That float is
+// the gap to the last card on that side, and also starts no higher than the
+// card before it, so every card sits lower than the previous one whatever
+// their heights.
+@media (min-width: 992px) {
+  .juizi-timeline:not(.juizi-timeline--one-side) {
+    .juizi-timeline__items {
+      padding: 0;
+
+      &::before {
+        left: calc(50% - 1px);
+      }
+    }
+
+    .juizi-timeline__item {
+      display: contents;
+
+      &::before,
+      .juizi-timeline__card {
+        clear: left;
+        float: left;
+      }
+
+      &:nth-child(even)::before,
+      &:nth-child(even) .juizi-timeline__card {
+        clear: right;
+        float: right;
+      }
+
+      + .juizi-timeline__item::before {
+        width: 0;
+        height: 80px;
+        content: '';
+      }
+
+      &:nth-child(2)::before {
+        height: 135px;
+      }
+    }
+
+    .juizi-timeline__card {
+      width: calc(50% - 45px);
+
+      &::before {
+        left: calc(100% + 37px);
+      }
+
+      &::after {
+        right: -14px;
+        left: auto;
+        border-width: 15px 0 15px 15px;
+        border-color: transparent transparent transparent var(--timeline-bar);
+      }
+    }
+
+    .juizi-timeline__item:nth-child(even) .juizi-timeline__card {
+      &::before {
+        right: calc(100% + 37px);
+        left: auto;
+      }
+
+      &::after {
+        right: auto;
+        left: -14px;
+        border-width: 15px 15px 15px 0;
+        border-color: transparent var(--timeline-bar) transparent transparent;
+      }
+    }
+  }
+}
+
+// ── In the editor ──────────────────────────────────────────────────────────
+// Fixed colours, as editing tools look the same on every site.
+.juizi-timeline-marker {
+  padding: 12px 16px;
+  border-left: 4px solid #555;
+  background: #f3f4f6;
+  color: #111;
+
+  p {
+    margin: 0;
+  }
+
+  .juizi-timeline__heading {
+    margin-top: 8px;
+  }
+}
+
+.juizi-timeline-marker__label.juizi-timeline-marker__label {
+  color: #555;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.juizi-timeline-tools {
+  display: flex;
+  margin-bottom: 8px;
+  gap: 8px;
+
+  button {
+    padding: 6px 14px;
+    border: 1px solid #333;
+    border-radius: 6px;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    font-size: 15px;
+
+    &[aria-pressed='true'] {
+      background: #333;
+      color: #fff;
+    }
+
+    &:disabled {
+      border-color: #666;
+      background: #f3f4f6;
+      color: #666;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #111;
+      outline-offset: 2px;
+    }
+  }
+}

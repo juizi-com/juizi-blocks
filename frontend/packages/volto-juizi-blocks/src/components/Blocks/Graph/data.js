@@ -10,6 +10,7 @@
  * Both have the same shape: { columns: [...], rows: [[...], ...] } with
  * cells as text. Numbers are read here, the same way for both.
  */
+import { wholePage } from '../_shared/page';
 
 /** Blocks saved by the older GraphBlock have a file and no dataSource. */
 export const getDataSource = (data = {}) =>
@@ -81,7 +82,8 @@ export const getLabels = (table) =>
  * server and the browser agree (the older block counted in the browser).
  * Blocks inside other blocks (columns, grids) aren't counted.
  */
-export const getFigureNumber = (properties, blockId) => {
+export const getFigureNumber = (pageProperties, blockId) => {
+  const properties = wholePage(pageProperties);
   const items = properties?.blocks_layout?.items || [];
   const blocks = properties?.blocks || {};
   let count = 0;

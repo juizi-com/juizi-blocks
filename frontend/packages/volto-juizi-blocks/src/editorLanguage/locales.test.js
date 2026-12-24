@@ -33,6 +33,7 @@ describe('editing language translations', () => {
       'pt',
       'pt-br',
       'es',
+      'it',
       'af',
     ]);
   });

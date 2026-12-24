@@ -9,21 +9,24 @@
 
 Consolidated Juizi block set for Volto, with a central colour dashboard and per-block toggles
 
-- Nine blocks: Hero, Content Row, Carousel, Gallery, Callout, Audio,
-  Pricing tiers, Redirect and Print button.
+- Eleven blocks: Hero, Content Row, Carousel, Gallery, Callout, Audio,
+  Pricing tiers, Redirect, Print button, Data visualisation and Events
+  calendar, plus three Timeline blocks that turn part of a page into a
+  timeline.
   Reviews with star ratings and scrolling logo strips are display styles of
   the Carousel (see [Blocks](#blocks)).
 - A dashboard to switch any block on or off, limit it to some user groups,
-  and manage the colours and themes the blocks share, the editing language
-  and the printout. Its settings can be exported to a file and imported on
-  another site.
+  and manage the colours and themes the blocks share, what calendars may
+  show, the editing language and the printout. Its settings can be exported
+  to a file and imported on another site.
 - Extras for blocks from other add-ons, when a site has them: the Form block
   (`volto-form-block`) gets a cleaner look, text beside the form, label and
-  help text options, the site's button styles and a background; the donation
-  and membership sign-up blocks get a background and form colours (see
-  [Other add-ons' blocks](#other-add-ons-blocks)).
-- Available in English, French, Portuguese, Brazilian Portuguese, Spanish and
-  Afrikaans (see [Languages](#languages-)).
+  help text options, the site's button styles and a background; the donation,
+  membership sign-up, Buy and resource blocks get a background and colours.
+  Volto's own Table can get pasting from Word or Excel, card layouts and
+  column explanations (see [Other add-ons' blocks](#other-add-ons-blocks)).
+- Available in English, French, Portuguese, Brazilian Portuguese, Spanish,
+  Italian and Afrikaans (see [Languages](#languages-)).
 
 ## Stack
 
@@ -153,6 +156,23 @@ const addons = [
 const theme = '@kitconcept/volto-light-theme';
 ```
 
+**Where the list lives:** what matters is the order Volto loads add-ons in,
+not which file names them. Volto loads each add-on's own `addons` (from its
+`package.json`) just before that add-on. So if the site's add-on lists the
+block add-ons and the theme in its `package.json`, putting `volto-juizi-blocks`
+in `volto.config.js` ahead of it loads juizi-blocks before them. Either list
+every add-on above in `volto.config.js`, or keep `volto.config.js` to the
+site's add-on and give that add-on's `addons` the whole order:
+
+```json
+"addons": [
+  "...the kitconcept / eeacms block add-ons the site uses...",
+  "volto-form-block",
+  "@kitconcept/volto-light-theme",
+  "volto-juizi-blocks"
+]
+```
+
 Volto Light Theme's logos block asks for its own copy of the theme (7.6.0);
 add a pnpm override in the frontend's `package.json` so there is one:
 `"pnpm": { "overrides": { "@kitconcept/volto-light-theme": "<version>" } }`.
@@ -250,9 +270,14 @@ point here too.
 | Pricing tiers | `pricingTiers` | yes | | `PricingTiers/README.md` |
 | Print button | `printReport` | yes | | `PrintButton/README.md` |
 | Data visualisation | `graphBlock` | yes | | `Graph/README.md` |
+| Events calendar | `juiziCalendar` | yes | | `Calendar/README.md` |
+| Timeline start | `timelineStart` | yes | | `Timeline/README.md` |
+| Timeline date | `timelineDate` | as the start | | `Timeline/README.md` |
+| Timeline end | `timelineEnd` | | | `Timeline/README.md` |
 
 The ids match the previous add-on, so existing content keeps rendering.
-In the block chooser they are grouped under **Juizi** (after "Most used").
+In the block chooser they are grouped under **Juizi** (after "Most used"),
+and the timeline blocks under **Timeline**.
 A block definition can set its own `group` to go elsewhere. The decisions
 from the September 2026 block audit are summarised in each block's README.
 
@@ -265,6 +290,7 @@ style** of one of these blocks, chosen as the block's first option:
 | A scrolling strip of partner or sponsor logos | Carousel | Scrolling logo strip |
 | Cards with a picture above the text | Carousel | Image above content |
 | Numbered steps, icon links, statistics, image cards | Content Row | Numbered, Icon, Statistics, Image card |
+| A chart, key figures or a searchable table from a spreadsheet | Data visualisation | Chosen under "How to show it" |
 | A slideshow or a grid of pictures | Gallery | Slideshow, Even grid, Natural grid |
 | A page header, or a coloured band with a heading and buttons | Hero | Hero (page header), Section (content band) |
 
@@ -284,7 +310,7 @@ Blocks:
 
 Switching a block off only hides it from the chooser: pages that already
 use it keep rendering. Add this check to each site's launch checklist.
-The Hero's Snapshot summary mode was removed: it depended on the NQF
+The Hero's Snapshot summary mode was removed: it depended on a
 `Snapshot` content type and utilities that are not part of this project.
 
 ### Other add-ons' blocks
@@ -364,12 +390,14 @@ dashboard sections should reuse its classes (`juizi-dashboard__section`,
 `__btn`, `__badge`, `__table`, `__input`, …) rather than Semantic UI
 components.
 
-**Editing language** (top of the Blocks tab) — shows the Juizi blocks'
+**Editing language** (bottom of the Blocks tab, under the list of blocks) — shows the Juizi blocks'
 editing interface in one chosen language, whatever the page's language:
 handy when building a multilingual site in a language you don't read. See
 [Editing in another language](#editing-in-another-language). "Same as the
 page" (the default) switches it off; set it back when the site launches.
-Stored as `editor_language` (`''`, `en`, `fr`, `pt`, `pt-br`, `es`, `af`).
+Stored as `editor_language` (`''`, `en`, `fr`, `pt`, `pt-br`, `es`, `it`, `af`).
+The backend refuses a language it doesn't know, so update it along with the
+frontend when a language is added.
 
 **Blocks tab** — a checkbox for every block registered in the site (Volto,
 Volto Light Theme, add-ons and Juizi), with an Enabled / Disabled badge,
@@ -382,8 +410,8 @@ grouped as in the block chooser with the Juizi group first.
 - A block's own `restricted` setting is its default. `true` means off by
   default; you can switch it on. A function (e.g. Title once per page,
   Event metadata only on Events) keeps its constraint while switched on.
-  A site's own config may change a block's `restricted` (CRA makes Lead
-  Image available everywhere); its value is then the block's default.
+  A site's own config may change a block's `restricted` (for example, to make
+  Lead Image available everywhere); its value is then the block's default.
 - Text (`slate`), Description, Image and Title are locked on
   (`LOCKED_BLOCKS` in `settings/constants.ts`).
 - Switched-off blocks disappear from the block chooser and the `/` menu.
@@ -424,6 +452,9 @@ grouped as in the block chooser with the Juizi group first.
   Callout type (Information, Tip, Warning, …). Shown while the Callout is
   registered; stored under `color_config.blocks.juiziCallout.calloutTypes`.
   See `Callout/README.md`.
+- **Chart colours** — the colours charts use, in order. Left empty, they use
+  the site's colours without the very light ones. Shown while Data
+  visualisation is registered. See `Graph/README.md`.
 - A "Themes per block" table appears for any Juizi block defined with
   `usesThemes` (none are right now), on sites with Volto Light Theme.
 
@@ -436,6 +467,14 @@ kinds of blocks left out. Text can use `[title]`, `[section]`,
 `[publication date]`, `[today]`, `[site name]` and `[page address]`. Under
 Advanced, a custom HTML header and footer for the web team replace the
 fields when filled in. See `PrintButton/README.md`.
+
+**Calendar tab** — what Events calendars on this site may show: the kinds of
+event, the lists (taxonomies) editors can choose events by, and whether
+editors may add other calendars by their link. Editors are offered the block
+from the start, but it shows no events of the site until a kind of event is
+switched on here. These settings have their own service
+(`@juizi-calendar-settings`) and aren't part of Export and import. See
+`Calendar/README.md`.
 
 **Export and import tab** — copies the settings from one site to another,
 e.g. from a development site to production.
@@ -465,6 +504,19 @@ The settings are fetched during server-side rendering and applied before the
 page renders (and in the browser from the serialised state before hydration),
 so `MASTER_COLOR_LIST`, `getBlockColorList()` and VLT's themes are correct in
 the first response.
+
+## What a site's add-on can set
+
+Most of a site's choices are made in the dashboard. These are made in code,
+in the site's own add-on, which loads after juizi-blocks:
+
+| Setting | What it does | Where it's described |
+|---|---|---|
+| `--juizi-*` tokens | Sizes, spacing, corners and colours of every block | [Tokens](#tokens) |
+| `config.settings.juiziBlocks.overlays` | The list of image overlays | [Image overlays](#image-overlays-srcconfiggradientsts) |
+| `config.settings.juiziBlocks.titleLevel` | The heading level of Content Row, Carousel and Gallery titles | [Block title levels](#block-title-levels-configsettingsjuiziblockstitlelevel) |
+| `config.settings.juiziBlocks.icons` | Extra icons for the Content Row | the top of `src/config/iconChoices.js` |
+| `config.blocks.blocksConfig.emblaCarousel.siteStyles` | Extra display styles for the Carousel | `EmblaCarousel/README.md` |
 
 ## Colours and buttons
 
@@ -596,9 +648,6 @@ Saved blocks keep their look when the list changes: a built-in overlay the
 site left out is still drawn, and stays in that block's list as a choice so
 the field isn't blank. An overlay removed altogether draws nothing.
 
-IRR's list (`volto-irr-test/src/config/gradients.ts` in the IRR project) is a
-worked example: None, Gradient and six brand gradients.
-
 | Function | Purpose |
 |---|---|
 | `getOverlays()` | The current list: the site's, else `DEFAULT_OVERLAYS` |
@@ -710,6 +759,9 @@ override on a narrower selector wouldn't reach them.
 | Icon backgrounds | `--juizi-icon-background-radius` (the Content Row's icon and number circles: `50%` round, `0` square) |
 | Reviews | `--juizi-review-star-color`, `--juizi-review-star-color-on-dark` (the Carousel's Reviews style; keep each at 3:1 or more against its background) |
 | Buttons | `--juizi-button-radius`, `--juizi-button-border-width` |
+| Timeline | `--juizi-timeline-bar-1` to `-3` (the date bars take turns) and their `-text`, `--juizi-timeline-line-color`, `--juizi-timeline-page-color`, `--juizi-timeline-card-*`, `--juizi-timeline-date-*`; all in `Timeline/README.md` |
+| Pricing tiers | `--juizi-pricing-*`: see `PricingTiers/README.md` |
+| Events calendar | `--juizi-calendar-unit`, `--juizi-calendar-radius`: see `Calendar/README.md` |
 | Form block | `--juizi-form-box-background` / `-foreground` / `-border` / `-radius` / `-shadow` / `-padding`, `--juizi-form-field-background` / `-border` / `-radius`, `--juizi-form-accent` (focus), `--juizi-form-error`, `--juizi-form-success` |
 
 Defaults follow Volto Light Theme's sizes, and the blocks' own stylesheets
@@ -717,11 +769,12 @@ don't set these values themselves.
 
 ### Padding scale
 
-Blocks with top/bottom padding options share one scale: the Hero and
-Content Row (always set), and the Carousel, Gallery, form, donation and
-membership sign-up blocks (optional: left empty, the block keeps its usual
-space, so saved blocks don't change; `$juizi-optional-padded-blocks` in
-`juizi-common.scss`). The Callout, Audio and Redirect blocks are boxes in
+Blocks with top/bottom padding options share one scale. The Hero, Content
+Row, Form, Pricing tiers, Events calendar and Timeline are in
+`$juizi-padded-blocks` in `juizi-common.scss`. For the Carousel, Gallery,
+Data visualisation, Table, donation, membership sign-up, Buy and resource
+blocks the options are optional: left empty, the block keeps its usual space,
+so saved blocks don't change (`$juizi-optional-padded-blocks`). The Callout, Audio and Redirect blocks are boxes in
 the flow of the page and follow its usual spacing, so they don't offer it.
 
 | Value | Desktop | Mobile |
@@ -904,6 +957,10 @@ printout started mid-count.
 
 **`NavArrowIcon`** — the left / right arrow used on the Carousel's and the mobile carousel's buttons (`direction`, `className`).
 
+**`ReorderList`** — a list field editors can put in order without dragging:
+each item gets Move up and Move down, and its new place is announced. In a
+schema, `widget: REORDER_LIST` instead of `object_list`.
+
 **`RichText`** — shows a `richtext` field's saved value (HTML, Slate nodes or
 an HTML string) with a `className`; renders nothing for an empty value
 (`<p></p>`, nodes without text). `hasRichText(value)` tells you whether
@@ -923,6 +980,7 @@ once a style exists (`WrappedEmblaCarousel`, `WrappedEmblaGallery`).
 | `choices.js` | `getAlignmentChoices(t)` (Left / Centre / Right, not icons), `getPaddingChoices(t)`, `getOptionalPaddingProperties(t)` (optional `paddingTop` / `paddingBottom` fields, no default), `paddingClasses(base, data)` (`{base}--pad-top-*` / `--pad-bottom-*` for the sides chosen), `getVerticalChoices(t)`, `withSavedChoice(choices, saved, formatLabel, t)` for fields that became named choices ("Custom (…)" for unusual saved values; values as strings, see above), `msToSeconds(ms, t)` |
 | `i18n.js`, `messages.js` | `translator(intl)` gives schemas and choice lists their `t(message, values)`; `messages.js` holds the text several blocks share. See [Languages](#languages-) |
 | `format.js` | `formatDate(value, options, language)`, `formatNumber(value, language)`: in the site's language (pass `intl.locale`), British English for English ("13 November 2024", "1,000"), so the server and every browser agree |
+| `page.js` | `wholePage(properties)`: the whole page a block is on. A block in a timeline card gets only its card's blocks as `properties`, so use this to count or look at the blocks before it |
 | `anchors.js` | `slugify`, `blockAnchorId(heading, blockId, fallback)` |
 | `items.js` | `withItemTitles(items, ...fields)` names list items in the sidebar after their own heading (VLT's list widget shows `item.title`); `ensureIds(items)` |
 | `skeleton.css` | Loading skeleton tiles (`block-skeleton`, `block-skeleton__tile`, `--mixed`) |
@@ -1139,7 +1197,7 @@ each side (`backend/tests/unit/test_versions.py`,
 `frontend/packages/volto-juizi-blocks/src/versions.test.js`) fails when they
 disagree, naming the file that's out of step.
 
-The backend's install profile has its own number (`metadata.xml`, `1002`):
+The backend's install profile has its own number (`metadata.xml`):
 raise it only with an upgrade step, not for every release.
 
 ## Code quality assurance 🧐
@@ -1212,6 +1270,7 @@ The dashboard and every Juizi block are available in:
 | Portuguese | `pt` | Translated |
 | Portuguese (Brazil) | `pt_BR` | Translated |
 | Spanish | `es` | Translated |
+| Italian | `it` | Translated |
 | Afrikaans | `af` | Translated |
 | German | `de` | Scaffolding only: falls back to English until translated |
 
@@ -1273,8 +1332,8 @@ language).
 
 ### The development site is multilingual
 
-This repository's own site runs in all six languages, so every translation
-can be seen in place:
+This repository's own site runs in six of the languages (not yet Italian), so
+those translations can be seen in place:
 
 | Language | Block showcase page |
 | --- | --- |
@@ -1317,10 +1376,16 @@ stay in that language.
   (the add-on's name and the registry field descriptions).
 
 To correct a translation, edit the `msgstr` in the `.po` file. To add a
-language, copy a language folder, change the `Language` headers and translate
-(or leave `msgstr ""` to fall back to English), then add the code to
-`TRANSLATED` in `src/locales.test.js`, which checks that every listed language
-is complete, keeps every `{placeholder}` and is valid for react-intl.
+language, copy a language folder in both places, change the `Language` headers
+and translate (or leave `msgstr ""` to fall back to English). Then add the
+code to:
+
+- `TRANSLATED` in `src/locales.test.js`, which checks that every listed
+  language is complete, keeps every `{placeholder}` and is valid for
+  react-intl;
+- `LANGUAGES` in `scripts/locales-json.js`, and `EDITOR_LANGUAGES` in both
+  `src/settings/constants.ts` and the backend's `settings.py`, which offer it
+  as an Editing language.
 
 `src/locales/<code>.json` (used by the Editing language setting) is
 generated from the `.po` files by `scripts/locales-json.js`, which `pnpm

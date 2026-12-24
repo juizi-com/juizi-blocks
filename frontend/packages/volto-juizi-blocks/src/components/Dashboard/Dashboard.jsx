@@ -319,6 +319,22 @@ const DashboardPanel = () => {
 
       {tab === 'blocks' && (
         <Section
+          title={intl.formatMessage(messages.blocks)}
+          help={intl.formatMessage(messages.blocksHelp)}
+        >
+          <BlockToggles
+            groups={blockGroups}
+            lists={draft}
+            userGroups={userGroups}
+            onChange={(lists) =>
+              setDraft((current) => ({ ...current, ...lists }))
+            }
+          />
+        </Section>
+      )}
+
+      {tab === 'blocks' && (
+        <Section
           title={intl.formatMessage(messages.editingLanguage)}
           help={intl.formatMessage(messages.editingLanguageHelp)}
         >
@@ -342,22 +358,6 @@ const DashboardPanel = () => {
               </option>
             ))}
           </select>
-        </Section>
-      )}
-
-      {tab === 'blocks' && (
-        <Section
-          title={intl.formatMessage(messages.blocks)}
-          help={intl.formatMessage(messages.blocksHelp)}
-        >
-          <BlockToggles
-            groups={blockGroups}
-            lists={draft}
-            userGroups={userGroups}
-            onChange={(lists) =>
-              setDraft((current) => ({ ...current, ...lists }))
-            }
-          />
         </Section>
       )}
 

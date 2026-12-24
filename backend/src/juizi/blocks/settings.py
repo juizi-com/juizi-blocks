@@ -158,7 +158,7 @@ def validate_block_groups(value) -> dict[str, list[str]]:
 
 # Languages the Juizi blocks' editing interface can be shown in: the ones
 # volto-juizi-blocks ships translated (frontend src/locales). Volto's codes.
-EDITOR_LANGUAGES = ("en", "fr", "pt", "pt-br", "es", "af")
+EDITOR_LANGUAGES = ("en", "fr", "pt", "pt-br", "es", "it", "af")
 
 
 def validate_editor_language(value) -> str:

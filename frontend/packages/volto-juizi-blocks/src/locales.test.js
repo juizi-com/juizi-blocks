@@ -7,7 +7,7 @@
 import { createIntl } from 'react-intl';
 import { readPo } from './components/Blocks/_shared/testUtils';
 
-const TRANSLATED = ['fr', 'pt', 'pt_BR', 'es', 'af'];
+const TRANSLATED = ['fr', 'pt', 'pt_BR', 'es', 'it', 'af'];
 
 const placeholders = (message) =>
   [...new Set((message.match(/\{\w+/g) || []).map((name) => name.slice(1)))]

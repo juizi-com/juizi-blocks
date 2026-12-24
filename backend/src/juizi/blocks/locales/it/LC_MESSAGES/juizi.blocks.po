@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: juizi.blocks\n"
+"POT-Creation-Date: 2026-10-15 09:22+0000\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language-Code: it\n"
+"Language-Name: Italiano\n"
+"Preferred-Encodings: utf-8 latin1\n"
+"Domain: juizi.blocks\n"
+
+#: juizi/blocks/interfaces.py:46
+msgid "Block groups"
+msgstr "Gruppi per blocco"
+
+#: juizi/blocks/interfaces.py:23
+msgid "Block type ids switched off in the dashboard: editors can no longer add them. Existing blocks of these types keep rendering."
+msgstr "Identificativi dei tipi di blocco disattivati nel pannello: i redattori non possono più aggiungerli. I blocchi esistenti di questi tipi restano visibili."
+
+#: juizi/blocks/interfaces.py:35
+msgid "Block type ids switched on in the dashboard although their own configuration keeps them out of the block chooser."
+msgstr "Identificativi dei tipi di blocco attivati nel pannello anche se la loro configurazione li esclude dal selettore dei blocchi."
+
+#: juizi/blocks/interfaces.py:69
+msgid "Colour configuration"
+msgstr "Configurazione dei colori"
+
+#: juizi/blocks/profiles.zcml:31
+msgid "Create example content to showcase the new website"
+msgstr "Crea contenuti di esempio per presentare il nuovo sito"
+
+#: juizi/blocks/interfaces.py:22
+msgid "Disabled blocks"
+msgstr "Blocchi disattivati"
+
+#: juizi/blocks/interfaces.py:57
+msgid "Editing language"
+msgstr "Lingua di modifica"
+
+#: juizi/blocks/interfaces.py:34
+msgid "Enabled blocks"
+msgstr "Blocchi attivati"
+
+#: juizi/blocks/interfaces.py:70
+msgid "JSON document holding the master colour list, the block themes built from it, and per-block allow lists."
+msgstr "Documento JSON con l’elenco principale dei colori, i temi dei blocchi che ne derivano e gli elenchi consentiti per ogni blocco."
+
+#: juizi/blocks/interfaces.py:47
+msgid "JSON object mapping block type ids to the user groups that may add them. Blocks without an entry are offered to everybody."
+msgstr "Oggetto JSON che associa gli identificativi dei tipi di blocco ai gruppi di utenti che possono aggiungerli. I blocchi senza una voce sono proposti a tutti."
+
+#: juizi/blocks/profiles.zcml:13
+msgid "Juizi Blocks"
+msgstr "Juizi Blocks"
+
+#: juizi/blocks/profiles.zcml:21
+msgid "Juizi Blocks: Development site"
+msgstr ""
+
+#: juizi/blocks/profiles.zcml:31
+msgid "Juizi Blocks: Example content"
+msgstr "Juizi Blocks: contenuti di esempio"
+
+#: juizi/blocks/profiles.zcml:13
+msgid "Juizi's block set (Hero, Content Row, Carousel, Gallery, Callout, Redirect) with a dashboard for colours and block switches. Needs the volto-juizi-blocks frontend add-on."
+msgstr "L’insieme di blocchi di Juizi (Hero, Riga di contenuti, Carosello, Galleria, Riquadro, Reindirizzamento) con un pannello per i colori e l’attivazione dei blocchi. Richiede l’add-on frontend volto-juizi-blocks."
+
+#: juizi/blocks/profiles.zcml:21
+msgid "Set up this add-on's own development site: Volto Light Theme, its site settings, and the site title and email sender name"
+msgstr ""
+
+#: juizi/blocks/interfaces.py:58
+msgid "The language of the Juizi blocks' editing interface (sidebar, hints), whatever the page's language. Empty: the page's language. Visitors always see the page's language."
+msgstr "La lingua dell’interfaccia di modifica dei blocchi Juizi (barra laterale, suggerimenti), qualunque sia la lingua della pagina. Vuoto: la lingua della pagina. I visitatori vedono sempre la lingua della pagina."
