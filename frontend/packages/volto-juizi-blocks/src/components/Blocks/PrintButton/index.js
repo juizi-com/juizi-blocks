@@ -4,7 +4,7 @@ import View from './View';
 import { printButtonSchema } from './schema';
 
 const printButton = {
-  // The id of the Print Report block sites already have (CRA), so their
+  // The id of the Print Report block sites already have, so their
   // saved blocks become this one without being edited.
   id: 'printReport',
   title: 'Print button',

@@ -4,7 +4,7 @@ Figures from a spreadsheet shown as a chart, a table or cards. The figures come
 from a CSV file on the site (the block always shows what's in the file) or are
 pasted from a spreadsheet and kept with the page.
 
-It replaces the separate GraphBlock add-on (`volto-GraphBlock`, used by CRA)
+It replaces the separate GraphBlock add-on (`volto-GraphBlock`)
 and keeps its block id and field ids, so saved blocks keep working. See
 **Saved content** below for what changes on those pages.
 
@@ -27,7 +27,7 @@ definition's `widgets` key (`src/config/blocks.ts` merges them into
   reads them through the backend and stores `{ columns, rows }`.
 
 A site that registered the old GraphBlock itself must remove that registration
-(CRA: `volto-crasa/src/index.js`), or the two will fight over `graphBlock`.
+from its own add-on, or the two will fight over `graphBlock`.
 
 ## Dependencies
 
@@ -214,7 +214,7 @@ From a spreadsheet:
 
 ## Saved content
 
-Changes for blocks saved with the old GraphBlock (CRA):
+Changes for blocks saved with the old GraphBlock:
 
 - **Colours change** until the site's Chart colours are set on the dashboard:
   the old block had its own hard-coded palette.
@@ -231,7 +231,7 @@ Changes for blocks saved with the old GraphBlock (CRA):
   `paddingTop`, `paddingBottom`. The
   title stays a level-3 heading unless `titleLevel` is set.
 - Long files: series views now draw at most 1,000 points and tables show the
-  first 1,000 rows (CRA's SOX index has 7,612).
+  first 1,000 rows (one real file has 7,612).
 
 ## Known issues
 

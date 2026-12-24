@@ -48,7 +48,7 @@ jest.mock(
       children,
 );
 
-// CRA's live report (city-of-johannesburg-tariff-increases…), as saved by
+// A published report on tariff increases, as saved by
 // the older GraphBlock, with the data the backend adds.
 const increases = {
   columns: ['Service', 'Approved average increase'],
@@ -366,7 +366,7 @@ describe('Data visualisation block', () => {
       expect(plain.querySelector('.graph-block').className).not.toMatch(/pad-/);
     });
 
-    it('renders CRA’s saved table block unchanged', () => {
+    it('renders an older saved table block unchanged', () => {
       const { container } = renderView({ data: craTable });
       const cells = [...container.querySelectorAll('tbody td')].map(
         (td) => td.textContent,

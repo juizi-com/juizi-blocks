@@ -1,6 +1,8 @@
 # Backward compatibility with earlier Juizi block add-ons
 
-Compared against the setups in `../old-block-setups` (acqf, doi, jet, nithecs).
+Compared against the block add-ons of the sites that used them before
+juizi-blocks. Two generations are covered: the previous one, with the same
+block types as here, and an older one.
 
 ## How old content is handled
 
@@ -33,9 +35,9 @@ A block that needs more than one repair gets them all.
 Link fields saved as a plain URL string (older Redirect blocks) are read as
 well as the link picker's format (`_shared/links.js`).
 
-## volto-GraphBlock (CRA)
+## volto-GraphBlock
 
-CRA's charts were a separate add-on with the same block id, `graphBlock`. The
+These charts were a separate add-on with the same block id, `graphBlock`. The
 Data visualisation block reads its saved blocks as they are, with no
 conversion: the field ids and `chartType` values are the same. What changes on
 those pages (colours from the dashboard, no chart animation, long files cut to
@@ -43,14 +45,14 @@ those pages (colours from the dashboard, no chart animation, long files cut to
 content** in `Graph/README.md`. Remove the site's own registration of the old
 block when switching.
 
-## acqf
+## The previous generation
 
 Same block generation as juizi-blocks (`juiziHero`, `contentRow`,
 `emblaCarousel`, `emblaGallery`, `redirectBlock`). Every data field these
-blocks read in acqf is read by the current blocks too. **Compatible.**
+blocks read there is read by the current blocks too. **Compatible.**
 
 - **Hero, Snapshot summary mode** (`blockMode: "snapshot"`): removed in
-  juizi-blocks (it depended on acqf's Snapshot content type). Such blocks
+  juizi-blocks (it depended on a site's own Snapshot content type). Such blocks
   still render as a section band, but without the framework/status/
   institution bar and flag.
 - **FooterConfigBlock**: not part of the set (out of scope by request).
@@ -96,7 +98,7 @@ Blocks before its own copies are removed:
   under the same names first (theme names may use capitals for this), or
   saved blocks lose their theme colours.
 
-## doi, jet, nithecs
+## The older generation
 
 These use an older block generation with different block types:
 
@@ -109,16 +111,16 @@ These use an older block generation with different block types:
 | `iconLinkRow` | `contentRow` (`icon`) | Good: header, alignment, columns, background colours, items (icon, heading, text, link), call-to-action button → view-all. |
 | `EmblaRatings` | `emblaCarousel` (`reviews`) | Full: each testimonial becomes a review (author → name, testimonial → text, company → role / organisation, rating, picture, link); slides to show, loop, autoplay, arrows, dots, alignment, full width. `verticalAlignment` has no equivalent. |
 | `redirectBlock` | unchanged | Full (same block). |
-| `Events` (nithecs) | not converted | No equivalent in the set: renders as an unknown block. Porting it is a separate job. |
+| `Events` | not converted | No equivalent in the set: renders as an unknown block. Porting it is a separate job. |
 
 ### Partly supported (kept in `legacyData`)
 
 - **customHero with multiple heroes / carousel mode**: only one hero is
   shown: the block's own fields, or the first carousel hero when "carousel
   mode" hid the first one. Carousel autoplay/navigation settings are dropped.
-- **customHero image-stack layout** (nithecs): the first decorative image
+- **customHero image-stack layout**: the first decorative image
   becomes the Hero's side image; images 2 and 3 are dropped.
-- **customHero content blocks** (nithecs rich text between subtitle and
+- **customHero content blocks** (rich text between subtitle and
   buttons): no equivalent field.
 - **customHero "dark foreground"**: kept as the class
   `hero-block--foreground-dark` (dark text, see `juizi-common.scss`).
@@ -132,7 +134,7 @@ These use an older block generation with different block types:
 
 The old Icon Link Row used Volto's own icons (`link`, `home`, `folder`, `user`,
 `pencil`, `briefcase`, `fingerprint`, `bell`); they are mapped to the matching
-Lucide icons. doi's custom icons (`communication`, `hourglass`, `starburst`,
+Lucide icons. The custom icons (`communication`, `hourglass`, `starburst`,
 `tech`) were copied into `ContentRow/icons/`, so they keep working (this also
 fixed custom SVG icons crashing the Content Row).
 
@@ -144,14 +146,14 @@ Old content stored colours in several ways. All of these now render:
 |---|---|
 | `var(--coral)` | as before; add `coral` to the dashboard colours to manage it (until then it uses the CSS variable the site theme defines) |
 | `#ffffff` (raw hex) | used as is; light/dark and text colour worked out from the hex |
-| `var(--darkturquoise` (missing `)`, jet) | repaired to `var(--darkturquoise)` |
-| `solid__coral` / `outline__coral` (doi, acqf) | as before |
+| `var(--darkturquoise` (missing `)`) | repaired to `var(--darkturquoise)` |
+| `solid__coral` / `outline__coral` | as before |
 | `solid__ffffff` | the key is read as the hex colour `#ffffff` |
-| `white-outline`, `primary-filled` (nithecs hero buttons) | read as `outline__white`, `solid__primary` |
+| `white-outline`, `primary-filled` (hero buttons) | read as `outline__white`, `solid__primary` |
 | `black`, `white` keys not in the dashboard | used as CSS colour keywords |
 
 **To finish a site migration:** add the site's colour names (e.g. coral,
-charcoal, turquoise for doi/jet; primary, secondary, teal for nithecs) to
+charcoal, turquoise, primary, secondary, teal) to
 Site Setup → Juizi Blocks → Colours with their hex values. Their old block
 data then picks up the dashboard colours and text colours.
 
@@ -160,14 +162,14 @@ data then picks up the dashboard colours and text colours.
 From the projects' `_main.scss` files. Now available as tokens (set them in a
 project theme instead of writing overrides):
 
-| Override seen in | Token(s) |
+| Override | Token(s) |
 |---|---|
-| acqf: preheaders 16px / 400 for Hero and Content Row | `--juizi-preheader-font-size`, `--juizi-preheader-font-weight` |
-| acqf: one title size for Hero, Content Row and Carousel titles | `--juizi-title-font-size`, `--juizi-title-line-height` |
-| acqf: one description size for Hero and Content Row | `--juizi-description-font-size` |
-| acqf, doi: rounded cards with a shadow (Content Row, carousel) | `--juizi-card-radius`, `--juizi-card-shadow` |
-| acqf, doi, nithecs: 20px gutter on edge-to-edge blocks, content held to the layout width (Hero, Content Row, carousels) | built in: every block has a full-width outer layer with `--juizi-gutter` and an inner layer at the one shared `--juizi-content-width` |
-| acqf, doi: Hero/Button Row content at layout width | built in: the Hero follows `--juizi-content-width` like every other block |
+| Preheaders 16px / 400 for Hero and Content Row | `--juizi-preheader-font-size`, `--juizi-preheader-font-weight` |
+| One title size for Hero, Content Row and Carousel titles | `--juizi-title-font-size`, `--juizi-title-line-height` |
+| One description size for Hero and Content Row | `--juizi-description-font-size` |
+| Rounded cards with a shadow (Content Row, carousel) | `--juizi-card-radius`, `--juizi-card-shadow` |
+| 20px gutter on edge-to-edge blocks, content held to the layout width (Hero, Content Row, carousels) | built in: every block has a full-width outer layer with `--juizi-gutter` and an inner layer at the one shared `--juizi-content-width` |
+| Hero/Button Row content at layout width | built in: the Hero follows `--juizi-content-width` like every other block |
 
 Left in the projects (site-specific): header, navigation, footer, search and
 listing styling, breadcrumbs, per-page id overrides, carousel dot styles, and

@@ -3,7 +3,7 @@
  * so they work with the current colour system (config/colors.js):
  *
  * - `var(--turquoise`       → `var(--turquoise)` (missing parenthesis)
- * - `white-outline`         → `outline__white`   (nithecs button styles)
+ * - `white-outline`         → `outline__white`   (older button styles)
  * - `primary-filled`        → `solid__primary`
  * - `solid__x` / `outline__x` and plain values are returned unchanged.
  *

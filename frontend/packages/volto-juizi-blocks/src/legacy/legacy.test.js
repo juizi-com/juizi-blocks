@@ -36,7 +36,7 @@ describe('legacy colour values', () => {
     expect(normalizeColorValue('#ffffff')).toBe('#ffffff');
   });
 
-  it('converts nithecs button styles', () => {
+  it('converts older button styles', () => {
     expect(normalizeButtonStyle('white-outline')).toBe('outline__white');
     expect(normalizeButtonStyle('primary-filled')).toBe('solid__primary');
     expect(normalizeButtonStyle('solid__gold')).toBe('solid__gold');

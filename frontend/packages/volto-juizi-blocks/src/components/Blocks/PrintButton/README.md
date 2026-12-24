@@ -4,8 +4,8 @@ A button visitors click to print the page. The printout has the site's
 header and footer, is laid out for the site's paper, and leaves out the site
 menus, header, footer and the kinds of blocks chosen in the dashboard.
 
-The block id is `printReport`, the id of the Print Report block built for CRA
-(`volto-crasa`), so pages that already have one show this block without being
+The block id is `printReport`, the id of an earlier Print Report block,
+so pages that already have one show this block without being
 edited. Those blocks have no fields, so they use the site's settings.
 
 Shared parts are in the repository's root `README.md`.
@@ -24,7 +24,7 @@ button colours can be narrowed in Colours per block).
 - **Button style** (`buttonStyle`): the site's colours, solid or outlined.
   Empty: the site's print button style.
 - **Position** (`align`): Left / Centre / Right. Empty: right. Right floats
-  the button beside the text that follows it (as CRA's did); left and centre
+  the button beside the text that follows it (as the earlier block did); left and centre
   give it its own line. In the editor a right-hand button doesn't float, so
   the block keeps its height and can be selected.
 
@@ -58,7 +58,7 @@ The print settings travel with the dashboard's Export and import tab (part
 
 ## How printing works (`print.js`)
 
-The browser's own print on the page itself, not a copy in a frame (CRA's
+The browser's own print on the page itself, not a copy in a frame (the earlier
 block used `react-to-print`): the site's styles apply, and no extra
 dependency. On click:
 
@@ -104,11 +104,11 @@ only), but shown to everyone who prints, so it's cleaned before use
 - **Header and footer are fields with placeholders**, with custom HTML only
   under Advanced "for your web team" (2026-11-03): a missing closing tag in
   raw HTML would break every printout with no warning.
-- **Report name from the section** (`[section]`) instead of CRA's list of
+- **Report name from the section** (`[section]`) instead of a list of
   paths in code: works on any site with no setup.
 - **Another logo is an address, not an upload:** the dashboard stores
   settings, not files. Upload the picture to the site, then use its address.
-- **The label stays visible on phones** (CRA's block showed only the icon on
+- **The label stays visible on phones** (the earlier block showed only the icon on
   narrow screens).
 - Text blocks (`slate`), titles and descriptions can't be left out: they
   aren't wrapped in a `.block` element on the page.

@@ -22,7 +22,7 @@ describe('Hero TOC: which headings count', () => {
     expect(isSectionHeading(h('Goals'))).toBe(true);
   });
 
-  it('counts a carousel title but not its slides (the IRR news carousel)', () => {
+  it('counts a carousel title but not its slides (a news carousel)', () => {
     const h = page(`
       <div class="block emblaCarousel">
         <h2 class="embla__title">Latest news</h2>
@@ -93,7 +93,7 @@ describe('Hero TOC: where it looks', () => {
       .map((h) => h.textContent.trim());
   const hasOther = (el) => sectionHeadings(el).length > 0;
 
-  it('searches the whole page in view mode, across VLT background groups (NITheCS associates page)', () => {
+  it('searches the whole page in view mode, across VLT background groups (a long page with several bands)', () => {
     document.body.innerHTML = `
       <main><div id="page-document">
         <div class="blocks-group-wrapper default">

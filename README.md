@@ -293,7 +293,7 @@ Blocks:
 
 Switching a block off only hides it from the chooser: pages that already
 use it keep rendering. Add this check to each site's launch checklist.
-The Hero's Snapshot summary mode was removed: it depended on the NQF
+The Hero's Snapshot summary mode was removed: it depended on a
 `Snapshot` content type and utilities that are not part of this project.
 
 ### Other add-ons' blocks
@@ -393,8 +393,8 @@ grouped as in the block chooser with the Juizi group first.
 - A block's own `restricted` setting is its default. `true` means off by
   default; you can switch it on. A function (e.g. Title once per page,
   Event metadata only on Events) keeps its constraint while switched on.
-  A site's own config may change a block's `restricted` (CRA makes Lead
-  Image available everywhere); its value is then the block's default.
+  A site's own config may change a block's `restricted` (for example, to make
+  Lead Image available everywhere); its value is then the block's default.
 - Text (`slate`), Description, Image and Title are locked on
   (`LOCKED_BLOCKS` in `settings/constants.ts`).
 - Switched-off blocks disappear from the block chooser and the `/` menu.
@@ -630,9 +630,6 @@ name.
 Saved blocks keep their look when the list changes: a built-in overlay the
 site left out is still drawn, and stays in that block's list as a choice so
 the field isn't blank. An overlay removed altogether draws nothing.
-
-IRR's list (`volto-irr-test/src/config/gradients.ts` in the IRR project) is a
-worked example: None, Gradient and six brand gradients.
 
 | Function | Purpose |
 |---|---|
