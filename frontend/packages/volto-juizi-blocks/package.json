@@ -34,7 +34,8 @@
     "echarts": "^6.1.0",
     "embla-carousel-autoplay": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
-    "lucide-react": "^1.48.0"
+    "lucide-react": "^1.48.0",
+    "uuid": "^8.3.2"
   },
   "peerDependencies": {
     "classnames": "^2.2.6",

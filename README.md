@@ -156,6 +156,23 @@ const addons = [
 const theme = '@kitconcept/volto-light-theme';
 ```
 
+**Where the list lives:** what matters is the order Volto loads add-ons in,
+not which file names them. Volto loads each add-on's own `addons` (from its
+`package.json`) just before that add-on. So if the site's add-on lists the
+block add-ons and the theme in its `package.json`, putting `volto-juizi-blocks`
+in `volto.config.js` ahead of it loads juizi-blocks before them. Either list
+every add-on above in `volto.config.js`, or keep `volto.config.js` to the
+site's add-on and give that add-on's `addons` the whole order:
+
+```json
+"addons": [
+  "...the kitconcept / eeacms block add-ons the site uses...",
+  "volto-form-block",
+  "@kitconcept/volto-light-theme",
+  "volto-juizi-blocks"
+]
+```
+
 Volto Light Theme's logos block asks for its own copy of the theme (7.6.0);
 add a pnpm override in the frontend's `package.json` so there is one:
 `"pnpm": { "overrides": { "@kitconcept/volto-light-theme": "<version>" } }`.

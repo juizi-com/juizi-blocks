@@ -1,0 +1,1 @@
+List `uuid`, which the Timeline blocks use, as a dependency instead of relying on Volto's copy. @karel
