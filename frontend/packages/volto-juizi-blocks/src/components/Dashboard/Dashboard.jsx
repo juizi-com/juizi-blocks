@@ -51,7 +51,12 @@ import TransferPanel from './TransferPanel';
 import CalendarSettings, { useCalendarSettings } from './CalendarSettings';
 import messages from './messages';
 
-const colorBlocks = juiziBlocks.filter((block) => block.usesColors);
+const colorBlocks = [
+  ...juiziBlocks.filter((block) => block.usesColors),
+  // Volto's own table block, whose Juizi options have colour pickers
+  // (extensions/tableBlock)
+  { id: 'slateTable', title: 'Table' },
+];
 const themeBlocks = juiziBlocks.filter((block) => block.usesThemes);
 const hasCallout = juiziBlocks.some((block) => block.id === 'juiziCallout');
 const hasGraph = juiziBlocks.some((block) => block.id === 'graphBlock');

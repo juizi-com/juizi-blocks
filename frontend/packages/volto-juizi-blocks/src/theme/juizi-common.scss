@@ -119,6 +119,7 @@
   --juizi-audio-width: var(--juizi-content-width);
   --juizi-pricing-width: var(--juizi-content-width);
   --juizi-calendar-width: var(--juizi-content-width);
+  --juizi-table-width: var(--juizi-content-width);
   --juizi-donation-width: var(--juizi-content-width);
   // The column the page title and text sit in
   --juizi-resource-width: var(--default-container-width, 100%);
@@ -246,6 +247,7 @@ $juizi-optional-padded-blocks: (
   'embla': '.embla__inner',
   'gallery': '.gallery__inner',
   'graph-block': null,
+  'juizi-table': null,
   'juizi-donation-frame': null,
   'juizi-membership-frame': null,
   'juizi-shop-frame': null,
@@ -297,6 +299,12 @@ $juizi-layers: (
     '.juizi-calendar__inner',
     --juizi-calendar-width,
   ),
+  // Volto's table block with a display style (extensions/tableBlock)
+  '.juizi-table':
+    (
+      '.juizi-table__inner',
+      --juizi-table-width,
+    ),
   '.redirect-block-wrapper': (
     '.redirect-block',
     --juizi-redirect-width,

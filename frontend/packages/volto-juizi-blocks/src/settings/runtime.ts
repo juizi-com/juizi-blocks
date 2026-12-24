@@ -45,6 +45,22 @@ let colorConfig: ColorConfig = DEFAULT_COLOR_CONFIG;
 let themedBlocks: string[] = [];
 let juiziBlockIds: string[] = [];
 let installed = false;
+let blockExtensions: BlockExtension[] = [];
+
+/** Juizi additions to another add-on's (or Volto's) block with a switch of
+ * their own in the dashboard. Off until a site switches them on, so an update
+ * never changes how a block it already uses works. */
+export type BlockExtension = {
+  /** Kept in `enabled_blocks` when switched on, so it must be a valid
+   * block id that no block uses. */
+  id: string;
+  blockType: string;
+  /** The block chooser group the block moves to while the extension is on. */
+  group?: string;
+  /** Messages (defineMessages) for the switch. */
+  title: { id: string; defaultMessage: string };
+  description?: { id: string; defaultMessage: string };
+};
 // The site's own VLT themes, from before the settings replaced them.
 let siteThemes: any[] | undefined;
 
@@ -78,8 +94,39 @@ const activeBlockLists = (): BlockLists =>
 
 // Every registered block gets the switch. Repeated on each call so blocks
 // registered by add-ons loaded after this one are covered too.
-const wrapBlocks = () =>
+const wrapBlocks = () => {
   wrapBlocksRestricted(config.blocks?.blocksConfig, activeBlockLists);
+  blockExtensions.forEach(({ id, blockType, group }) => {
+    const block = (config.blocks?.blocksConfig as Record<string, any>)?.[
+      blockType
+    ];
+    if (!block || !group) return;
+    if (isExtensionOn(id)) {
+      if (block.group !== group) block[OWN_GROUP] = block.group;
+      block.group = group;
+    } else if (OWN_GROUP in block) {
+      block.group = block[OWN_GROUP];
+    }
+  });
+};
+
+// Where a block's own chooser group is kept while an extension moves it.
+const OWN_GROUP = '__juiziOwnGroup';
+
+/** Called once per extension by the add-on config. */
+export function registerBlockExtension(extension: BlockExtension) {
+  blockExtensions = [
+    ...blockExtensions.filter(({ id }) => id !== extension.id),
+    extension,
+  ];
+}
+
+export const getBlockExtensions = () => blockExtensions;
+
+/** Whether an extension applies: juizi.blocks is installed on the site and
+ * the extension is switched on in the dashboard. */
+export const isExtensionOn = (id: string) =>
+  installed && blockLists.enabled_blocks.includes(id);
 
 /** Whether juizi.blocks is installed on the site, as the backend last said. */
 export const isInstalled = () => installed;

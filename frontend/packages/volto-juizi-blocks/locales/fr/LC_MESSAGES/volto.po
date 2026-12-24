@@ -5768,6 +5768,256 @@ msgstr "Aéré"
 msgid "juizi-standard"
 msgstr "Standard"
 
+#. Default: "About {name}"
+#: extensions/tableBlock/messages
+msgid "juizi-table-about"
+msgstr "À propos de {name}"
+
+#. Default: "Edit or preview the table"
+#: extensions/tableBlock/messages
+msgid "juizi-table-canvas-tools"
+msgstr "Modifier le tableau ou en voir l’aperçu"
+
+#. Default: "Card colour"
+#: extensions/tableBlock/messages
+msgid "juizi-table-card-colour"
+msgstr "Couleur des cartes"
+
+#. Default: "The text colour follows, so it stays readable."
+#: extensions/tableBlock/messages
+msgid "juizi-table-card-colour-help"
+msgstr "La couleur du texte s’adapte pour rester lisible."
+
+#. Default: "The text is hard to read on this card colour. Choose a darker or lighter one."
+#: extensions/tableBlock/messages
+msgid "juizi-table-card-contrast"
+msgstr "Le texte est difficile à lire sur cette couleur de carte. Choisissez-en une plus foncée ou plus claire."
+
+#. Default: "Colours"
+#: extensions/tableBlock/messages
+msgid "juizi-table-colours"
+msgstr "Couleurs"
+
+#. Default: "Heading above this column"
+#: extensions/tableBlock/messages
+msgid "juizi-table-column-group"
+msgstr "Titre au-dessus de cette colonne"
+
+#. Default: "Optional. Give columns next to each other the same heading and they share it."
+#: extensions/tableBlock/messages
+msgid "juizi-table-column-group-help"
+msgstr "Facultatif. Donnez le même titre à des colonnes voisines et elles le partagent."
+
+#. Default: "Column: {name}"
+#: extensions/tableBlock/messages
+msgid "juizi-table-column-panel"
+msgstr "Colonne : {name}"
+
+#. Default: "Explanation"
+#: extensions/tableBlock/messages
+msgid "juizi-table-column-text"
+msgstr "Explication"
+
+#. Default: "Optional. Visitors open it with an information button beside the column title."
+#: extensions/tableBlock/messages
+msgid "juizi-table-column-text-help"
+msgstr "Facultatif. Les visiteurs l’ouvrent avec un bouton d’information à côté du titre de la colonne."
+
+#. Default: "Column titles"
+#: extensions/tableBlock/messages
+msgid "juizi-table-column-titles"
+msgstr "Titres des colonnes"
+
+#. Default: "Once, above the columns"
+#: extensions/tableBlock/messages
+msgid "juizi-table-column-titles-above"
+msgstr "Une seule fois, au-dessus des colonnes"
+
+#. Default: "Inside every card"
+#: extensions/tableBlock/messages
+msgid "juizi-table-column-titles-inside"
+msgstr "Dans chaque carte"
+
+#. Default: "Column {number} (no title yet)"
+#: extensions/tableBlock/messages
+msgid "juizi-table-column-untitled"
+msgstr "Colonne {number} (pas encore de titre)"
+
+#. Default: "Optional. This table looks as it always has until you choose a style."
+#: extensions/tableBlock/messages
+msgid "juizi-table-display-help-classic"
+msgstr "Facultatif. Ce tableau garde son apparence habituelle tant que vous ne choisissez pas de style."
+
+#. Default: "Edit the table"
+#: extensions/tableBlock/messages
+msgid "juizi-table-edit"
+msgstr "Modifier le tableau"
+
+#. Default: "Has an explanation"
+#: extensions/tableBlock/messages
+msgid "juizi-table-has-explanation"
+msgstr "A une explication"
+
+#. Default: "Column title colour"
+#: extensions/tableBlock/messages
+msgid "juizi-table-header-colour"
+msgstr "Couleur des titres de colonnes"
+
+#. Default: "Behind the column titles. The lines and shaded rows are a light tint of it."
+#: extensions/tableBlock/messages
+msgid "juizi-table-header-colour-help"
+msgstr "Derrière les titres des colonnes. Les lignes et les rangées ombrées en sont une teinte claire."
+
+#. Default: "The column titles are hard to read on this colour. Choose a darker or lighter one."
+#: extensions/tableBlock/messages
+msgid "juizi-table-header-contrast"
+msgstr "Les titres des colonnes sont difficiles à lire sur cette couleur. Choisissez-en une plus foncée ou plus claire."
+
+#. Default: "Line colour"
+#: extensions/tableBlock/messages
+msgid "juizi-table-line-colour"
+msgstr "Couleur de la ligne"
+
+#. Default: "The line under a heading that several columns share."
+#: extensions/tableBlock/messages
+msgid "juizi-table-line-colour-help"
+msgstr "La ligne sous un titre partagé par plusieurs colonnes."
+
+#. Default: "Fill in the top row: it holds the column titles, and visitors need them to follow the table."
+#: extensions/tableBlock/messages
+msgid "juizi-table-no-titles"
+msgstr "Remplissez la première rangée : elle contient les titres des colonnes, dont les visiteurs ont besoin pour suivre le tableau."
+
+#. Default: "Paste a new version"
+#: extensions/tableBlock/messages
+msgid "juizi-table-paste-again"
+msgstr "Coller une nouvelle version"
+
+#. Default: "Go back"
+#: extensions/tableBlock/messages
+msgid "juizi-table-paste-back"
+msgstr "Retour"
+
+#. Default: "Copy your table in Word or Excel, click in this box and paste (Ctrl+V, or Cmd+V on a Mac)."
+#: extensions/tableBlock/messages
+msgid "juizi-table-paste-label"
+msgstr "Copiez votre tableau dans Word ou Excel, cliquez dans ce cadre et collez (Ctrl+V, ou Cmd+V sur un Mac)."
+
+#. Default: "That wasn't a table. In Word or Excel, select the whole table, copy it, and paste it here again."
+#: extensions/tableBlock/messages
+msgid "juizi-table-paste-no-table"
+msgstr "Ce n’était pas un tableau. Dans Word ou Excel, sélectionnez tout le tableau, copiez-le et collez-le de nouveau ici."
+
+#. Default: "Table added: {columns} columns and {rows} rows."
+#: extensions/tableBlock/messages
+msgid "juizi-table-pasted"
+msgstr "Tableau ajouté : {columns} colonnes et {rows} rangées."
+
+#. Default: "Text under the column titles is now each column's explanation. You can change it in the sidebar."
+#: extensions/tableBlock/messages
+msgid "juizi-table-pasted-explanations"
+msgstr "Le texte sous les titres des colonnes est maintenant l’explication de chaque colonne. Vous pouvez la modifier dans la barre latérale."
+
+#. Default: "The merged heading at the top is now the heading above its columns."
+#: extensions/tableBlock/messages
+msgid "juizi-table-pasted-groups"
+msgstr "Le titre fusionné du haut est maintenant le titre au-dessus de ses colonnes."
+
+#. Default: "These columns aren't in the new table, so their headings and explanations were removed: {names}."
+#: extensions/tableBlock/messages
+msgid "juizi-table-pasted-lost"
+msgstr "Ces colonnes ne sont pas dans le nouveau tableau ; leurs titres et explications ont donc été retirés : {names}."
+
+#. Default: "Merged cells were split, with their text repeated in each. Please check them."
+#: extensions/tableBlock/messages
+msgid "juizi-table-pasted-merged"
+msgstr "Les cellules fusionnées ont été séparées et leur texte répété dans chacune. Veuillez les vérifier."
+
+#. Default: "Preview"
+#: extensions/tableBlock/messages
+msgid "juizi-table-preview"
+msgstr "Aperçu"
+
+#. Default: "Keep the table I have"
+#: extensions/tableBlock/messages
+msgid "juizi-table-replace-cancel"
+msgstr "Garder mon tableau actuel"
+
+#. Default: "Replace the table"
+#: extensions/tableBlock/messages
+msgid "juizi-table-replace-confirm"
+msgstr "Remplacer le tableau"
+
+#. Default: "Replace the table on this page with the one you pasted ({columns} columns, {rows} rows)? The text in it now will be replaced."
+#: extensions/tableBlock/messages
+msgid "juizi-table-replace-warning"
+msgstr "Remplacer le tableau de cette page par celui que vous avez collé ({columns} colonnes, {rows} rangées) ? Le texte actuel sera remplacé."
+
+#. Default: "How would you like to start your table?"
+#: extensions/tableBlock/messages
+msgid "juizi-table-start"
+msgstr "Comment voulez-vous commencer votre tableau ?"
+
+#. Default: "Start with an empty table"
+#: extensions/tableBlock/messages
+msgid "juizi-table-start-empty"
+msgstr "Commencer avec un tableau vide"
+
+#. Default: "Type straight into it, and add rows and columns as you go."
+#: extensions/tableBlock/messages
+msgid "juizi-table-start-empty-help"
+msgstr "Écrivez directement dedans et ajoutez des rangées et des colonnes au fur et à mesure."
+
+#. Default: "You can edit everything afterwards, whichever way you start."
+#: extensions/tableBlock/messages
+msgid "juizi-table-start-note"
+msgstr "Vous pourrez tout modifier ensuite, quelle que soit la façon de commencer."
+
+#. Default: "Paste from Word or Excel"
+#: extensions/tableBlock/messages
+msgid "juizi-table-start-paste"
+msgstr "Coller depuis Word ou Excel"
+
+#. Default: "Copy a table you already have and paste it here."
+#: extensions/tableBlock/messages
+msgid "juizi-table-start-paste-help"
+msgstr "Copiez un tableau que vous avez déjà et collez-le ici."
+
+#. Default: "Shade every other row"
+#: extensions/tableBlock/messages
+msgid "juizi-table-stripes"
+msgstr "Ombrer une rangée sur deux"
+
+#. Default: "Cards, row title at the side"
+#: extensions/tableBlock/messages
+msgid "juizi-table-style-cards-side"
+msgstr "Cartes, titre de la rangée sur le côté"
+
+#. Default: "Cards, row title on top"
+#: extensions/tableBlock/messages
+msgid "juizi-table-style-cards-top"
+msgstr "Cartes, titre de la rangée au-dessus"
+
+#. Default: "Table"
+#: extensions/tableBlock/messages
+msgid "juizi-table-style-table"
+msgstr "Tableau"
+
+#. Default: "Juizi options for tables"
+#: extensions/tableBlock/messages
+msgid "juizi-table-switch"
+msgstr "Options Juizi pour les tableaux"
+
+#. Default: "Pasting from Word and Excel, card layouts, column explanations and colours. Switched off, the block is Volto's own again and tables made with these options show as plain tables."
+#: extensions/tableBlock/messages
+msgid "juizi-table-switch-help"
+msgstr "Coller depuis Word et Excel, présentation en cartes, explications des colonnes et couleurs. Désactivé, le bloc redevient celui de Volto et les tableaux créés avec ces options s’affichent comme de simples tableaux."
+
+#. Default: "Table"
+#: extensions/tableBlock/messages
+msgid "juizi-table-title"
+msgstr "Tableau"
+
 #. Default: "Text"
 #: components/Blocks/_shared/messages
 msgid "juizi-text"
