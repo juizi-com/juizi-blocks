@@ -73,5 +73,4 @@ and `-color`, `--juizi-table-accent-color`, `--juizi-table-card-radius`.
 - Volto's "sortable" setting has no effect in the new layouts.
 - Built and tested on Volto 18, with volto-light-theme 7 and without it. Not
   yet tested on newer versions.
-- Pasting was tested with HTML shaped like Word's, not yet with files copied
-  from Word or Excel themselves.
+- Pasting was tested with a real Word document, not yet with one from Excel.
